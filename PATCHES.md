@@ -33,3 +33,6 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Khi Firebase không sẵn sàng, game vẫn chơi ngoại tuyến; chat báo mất kết nối. Anonymous UID gắn với phiên Firebase trong trình duyệt và không phải định danh tài khoản liên thiết bị. Điểm do client tính nên không chống được gian lận điểm nâng; chat chưa có kiểm duyệt, giới hạn gửi chỉ ở client.
 - Giao diện chat khớp bản gốc trong phạm vi tin văn bản: dùng lại panel Kênh thế giới, nút cạnh Hộp thư, màu theo cảnh giới, bong bóng, avatar chữ, ghép tin và ticker gốc. Hiệu ứng danh hiệu cảnh giới lấy từ renderer gốc; không suy diễn VIP, danh hiệu trang bị, số online hay sự kiện. Khoe đồ, micro và trợ lý không được hỗ trợ bởi schema chat hiện tại.
 - Thanh Kênh thế giới nằm ở đáy Sảnh, có nền đặc và chỉ hiện một dòng tin mới nhất (tên, cảnh giới, nội dung). Bấm để mở tab Kênh thế giới trong khung Động phủ của game, không dùng overlay; danh sách 50 tin cuộn độc lập, ô nhập và nút gửi ở cuối. Tab cũng dùng nền đặc. Chữ, màu cảnh giới, icon và hiệu ứng giữ renderer gốc trong phạm vi dữ liệu Firebase; cách bố trí đáy và tab trong game theo yêu cầu chủ game.
+
+## 08/12/2026 — Đổi tên game Nhất Kiếm → Tiên Kiếm
+- Đổi chuỗi hiển thị trên trang chủ, game và README; giữ nguyên repo, key lưu trữ và định danh code.
