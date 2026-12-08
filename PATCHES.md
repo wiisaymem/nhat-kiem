@@ -42,3 +42,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 
 ## 08/12/2026 — Đổi tên game Nhất Kiếm → Tiên Kiếm
 - Đổi chuỗi hiển thị trên trang chủ, game và README; giữ nguyên repo, key lưu trữ và định danh code.
+
+## 08/12/2026 — Tài khoản và lưu tiến độ
+
+- Firebase Auth Email/Password thay hệ tài khoản local; chat và Thiên Bảng dùng UID của nick.
+- Tiến độ theo UID trong Firestore `saves`: đồng bộ khi đăng nhập, bản cloud mới hơn thắng; lưu khi có thay đổi tối đa một lần mỗi 10 giây, thử lưu thêm khi rời trang. Có thể chơi offline trong phiên đã vào game.
+- Save cũ chưa có UID chỉ được nhập khi cloud trống và người chơi chọn Có; nếu từ chối, bản cũ vẫn nằm riêng trên máy. Không chia sẻ save giữa các nick.
+- Bỏ các dòng ghi chú cũ về lưu trữ.
