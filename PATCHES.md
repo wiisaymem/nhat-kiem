@@ -1,5 +1,11 @@
 # Nhật ký bản vá — Nhất Kiếm
 
+## 08/12/2026 — Logo Tiên Kiếm
+
+- Thay logo Nhất Kiếm cũ tại `assets/logo.png` bằng logo **TIÊN KIẾM / ĐOẠT BẢO TU TIÊN / tienkiem.web.app**. Favicon và apple-touch-icon trang chủ dùng chung ảnh này.
+- Trang chủ bỏ tiêu đề và phụ đề dạng chữ trong hero, chỉ còn logo; giữ nguyên tiêu đề tab.
+- Trong game, logo thay chữ ở đầu Động phủ và tiêu đề lớn trong phần giới thiệu Sảnh bí cảnh (khi phần giới thiệu hiện).
+
 ## 08/12/2026 — Đổi tên cảnh giới
 
 Chuẩn hóa theo thuật ngữ tu tiên và bảng anh Nguyễn Hoài Huy đã duyệt. Bậc cuối là **Thiên Tiên** theo yêu cầu của anh.
