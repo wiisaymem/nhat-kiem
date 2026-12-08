@@ -18,3 +18,9 @@ Chuẩn hóa theo thuật ngữ tu tiên và bảng anh Nguyễn Hoài Huy đã 
 | 9 | Lạc Tiên → Thiên Tiên | Nhất Giới Phi Tiên → Nhất Giới Phi Tiên | Phi Tiên ấn → Thiên Tiên ấn |
 
 Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán đồ, không phải tên một bậc), changelog lịch sử trong game và lỗi kỹ thuật hostname chứa **Lạc Giới 2D**. Không đổi các ID, khóa save, ngưỡng, tỷ lệ, chỉ số, công thức hoặc điều kiện mở khóa. Chỉ cập nhật câu chữ mô tả nguồn nguyên liệu, không đổi công thức.
+
+## Trang chủ và đăng nhập Nhất Kiếm
+
+- `index.html` ở gốc: cổng chơi trên điện thoại, ba tab Hướng dẫn / Sự kiện / Liên hệ; trang công cụ cũ chuyển nguyên vẹn sang `rip-tool.html`.
+- `nkHomeAccounts`: map tên tài khoản → `{salt, hash}` (salt ngẫu nhiên, SHA-256 qua WebCrypto). `nkSession`: tên tài khoản đang đăng nhập; đăng xuất chỉ xóa phiên. Không có máy chủ hay đồng bộ thiết bị.
+- `lac-gioi-2d-client/index.html`: kiểm tra `nkSession` ngay đầu head, chuyển về `../` nếu thiếu hoặc localStorage lỗi; không đổi kiểm tra hostname hay khóa save. Đây là chốt phía trình duyệt, không phải kiểm soát truy cập máy chủ.
