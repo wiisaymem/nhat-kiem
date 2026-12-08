@@ -21,3 +21,15 @@ Nguồn: ../lac-gioi-2d-client/index.html (script inline), trừ mục ảnh đ�
 
 ## Hình ảnh
 Đã giải mã PNG thật từ manifest băm của pack0–11 và bundle trong repo. Tích hợp các payload PNG nguyên dạng trong game/assets/sprites.js (Base64, không chứa loader gốc): Lăng Phong idle trái/phải/lên, phi kiếm, atlas Giao Vương (lật hướng), icon Q/R. Chưa tách được atlas đi/đánh/độn, hướng xuống, quái thường, tile, rương; các phần đó dùng hình khối. Có cả payload icon kiếm hlw0 nhưng chưa dùng riêng trong shop. Không tải từ site gốc.
+
+## Đợt atlas và AI — 08/12/2026 (ghi đè các dòng cũ tương ứng)
+
+| Mục | Trước | Theo client gốc / thay đổi |
+|---|---|---|
+| Loài theo khu | Một loại hình khối | QT_ZONE: Trúc, Hỏa, Hỏa, Nhũ, Lộc, Lộc, Lang, Trúc, Xà. Số 5/khu và tọa độ slice vẫn tạm. |
+| HP quái | 42 + 7 × khu | ETYPES + mkEnemy + qtMake + BAL.map.tram: làm tròn HP cơ sở × 0,8 trước, rồi nhân hệ số QT và làm tròn lại: Trúc 43, Nhũ 59, Xà 138, Hỏa 84, Lộc 129, Lang 152. |
+| Tốc/tầm/sát thương/niệm/hồi/tầm phát hiện | 65/26/9/0/1/144 | ETYPES: Trúc và Nhũ 92/38/11/0,4/1/300 (qtMake tăng dmg slime); Xà 82/62/17/0,5/1,35/430; Hỏa, Lộc, Lang 168/56/24/0,36/1,05/470. AI slice truy đuổi, báo đòn, đánh trong tầm, hồi và về điểm sinh; không sao nguyên AI, chưa lunge/độc, giới hạn đi xa 260 tự cân. |
+| Đòn thường/Q/R | Hệ số slice, Q nổ trúng lại, R đánh lúc 1,15s | hlTick/tqTick/tqBoom/tkImpact: 22/13 lượt đi/về; Q 16/30, nổ 22 bán kính 70 chỉ trúng mục tiêu chưa dính kiếm cuối; R tâm/rìa 120/80 + 30 mỗi ấn chưa hết hạn, tiêu ấn, ra đòn sau 1,15 + 0,15s. skHit/skM: dùng 7,5% mỗi bậc kiếm, cảnh giới/Đạo quả, ±10% ngẫu nhiên, bạo kích cơ bản 12/14/20% ×1,6; không gồm bổ trợ ngoài scope. |
+| Rương và LT | 50 rương, 42k +9k/khu +3k/ô; quái 18k +2,5k/khu, boss 600k | Chưa khớp genMap/lootFor/roll và cơ chế vật phẩm. Giữ số tự cân; chưa dùng Độc Nang 2 triệu thay tiền thưởng; chưa thêm Đan Khai Mạch vào vòng chơi. |
+
+Assets thêm: PNG Base64 trong quai.js (sáu atlas 512×512, ô 128×128, lật theo hướng) và thanhtruc.js (1856×928, ô 232×232). Gắn icon hlw0 ở Phàm. Atlas Thanh Trúc dùng khung chạy/đánh, dùng khung chạy cho độn và phối cảnh trái/phải cho hướng xuống; các bundle run/idle_down riêng trả 404. Chưa đối chiếu tile Động phủ/Thất Tinh Môn, rương và HUD còn lại. Icon tcdan được giải mã nhưng chưa dùng.
