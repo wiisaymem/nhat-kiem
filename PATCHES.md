@@ -24,3 +24,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - `index.html` ở gốc: cổng chơi trên điện thoại, ba tab Hướng dẫn / Sự kiện / Liên hệ; trang công cụ cũ chuyển nguyên vẹn sang `rip-tool.html`.
 - `nkHomeAccounts`: map tên tài khoản → `{salt, hash}` (salt ngẫu nhiên, SHA-256 qua WebCrypto). `nkSession`: tên tài khoản đang đăng nhập; đăng xuất chỉ xóa phiên. Không có máy chủ hay đồng bộ thiết bị.
 - `lac-gioi-2d-client/index.html`: kiểm tra `nkSession` ngay đầu head, chuyển về `../` nếu thiếu hoặc localStorage lỗi; không đổi kiểm tra hostname hay khóa save. Đây là chốt phía trình duyệt, không phải kiểm soát truy cập máy chủ.
+
+## 08/12/2026 — Firebase cho Nhất Kiếm
+
+- Tích hợp Firebase compat 10.14.1 (App, Auth, Firestore), tải không chặn game sau cổng nkSession; cấu hình Web App nhat-kiem-web của project nhat-kiem-dc819 được nhúng trong lac-gioi-2d-client/index.html. Không lưu bản save lên Firebase.
+- Chat thế giới dùng lại giao diện sẵn có. Anonymous Auth; tên lấy từ nkSession, cảnh giới từ game, tin tối đa 200 ký tự, giãn 4 giây. Collection chat nhận name/realm/text/t (dấu thời gian máy chủ); hiển thị 50 tin gần nhất, mới ở cuối, khử trùng theo ID trên luồng snapshot.
+- Thiên Bảng dùng bxh, 100 điểm cao nhất, hiển thị tên và cảnh giới. Mỗi UID ghi name/realm/score/t; lấy nguyên công thức offScore(), chỉ ghi khi tăng qua hook persist() và kiểm tra định kỳ, tối đa mỗi 30 giây khi hoạt động. Cố gắng chốt một lần khi ẩn/thoát, không đảm bảo nếu tab đóng ngay hoặc mất mạng.
+- Khi Firebase không sẵn sàng, game vẫn chơi ngoại tuyến; chat báo mất kết nối. Anonymous UID gắn với phiên Firebase trong trình duyệt và không phải định danh tài khoản liên thiết bị. Điểm do client tính nên không chống được gian lận điểm nâng; chat chưa có kiểm duyệt, giới hạn gửi chỉ ở client.
