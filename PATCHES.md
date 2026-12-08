@@ -3,6 +3,12 @@
 ## 08/12/2026 — Thu nhỏ nhân vật người chơi
 
 - Thu nhỏ sprite người chơi: 1.00 → 0.82 (−18%), giữ nguyên camera, va chạm và tầm đánh.
+- Cây, cỏ và đạo cụ cảnh quan: 1.00 → 0.75; giữ nguyên ô va chạm.
+- FX: giảm một nửa mật độ mưa và độ đậm sương/chớp; giảm hạt thời tiết Khai lò.
+- Quái thường bỏ lao/vồ/phun, giữ đánh thường tại chỗ; tu sĩ bỏ lao/né lướt, tốc độ cơ sở 150 → 90.
+- Đòn đánh đẩy quái thường tối đa 12 px qua kiểm tra va chạm; boss và tu sĩ miễn nhiễm.
+- Luyện Khí đan: 3 → 2 linh dược; Thất Tinh Môn tối đa 4 → 6 dược viên. Công thức cảnh giới cao hơn giữ nguyên.
+- Thay mũi tên chỉ hướng cổng rút lui ngoài màn hình bằng icon người chạy xanh lá, giữ hướng; không đổi cổng hay chỉ dẫn khác.
 
 ## 08/12/2026 — Logo Tiên Kiếm
 
