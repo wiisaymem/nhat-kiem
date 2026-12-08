@@ -1,14 +1,23 @@
 # Nhất Kiếm — Slice 1
-Vòng chơi offline: Động phủ → Thất Tinh Môn → quái/rương → rút lui → mua kiếm/đột phá. Tiến trình lưu trong localStorage (nhat-kiem-slice1-v1); lượt đang chơi không lưu. Không có multiplayer, chat, nạp, xếp hạng, Huyết Ảnh Cấm Địa, Đạo đồ hay săn bảo vật E.
+Động phủ → Thất Tinh Môn → đánh quái/mở rương → về cổng và rút lui → mua kiếm/đột phá. Lưu tiến trình bằng localStorage (không lưu lượt đang chơi). WASD, chuột, Q/R/Space, F mở rương, M bản đồ, Tab nhân vật. Không có multiplayer/chat/nạp/xếp hạng, Huyết Ảnh, Đạo đồ hoặc săn bảo vật E.
 
-## Điều khiển
-WASD, ngắm và đánh bằng chuột; Q, R, Space; F mở rương gần; M bản đồ; Tab nhân vật (chậm 50%). Về gần cổng và bấm Rút lui. Có nút cảm ứng.
+## Bảng đối chiếu (08/12/2026)
+Nguồn: ../lac-gioi-2d-client/index.html (script inline), trừ mục ảnh đọc manifest pack0–11. Chuỗi tra bên dưới là tên định danh chứ không phải bản sao hàm.
 
-## Nguồn giá trị
-| Mục | Giá trị và nguồn |
-|---|---|
-| Xác nhận trong client gốc | Tên Phong Hồi Kiếm Luân, sáu kiếm xuyên và thanh cuối nổ; tên Thiên Kiếm Lâm Thế; Kiếm Ấn tối đa 3 trong 6 giây; tên Thất Tinh Môn/Vạn Độc Giao Vương. HUD gốc hiện 10:00. |
-| Theo đề bài/khảo sát, chưa xác minh số gốc | 125 HP, 18 sát thương, 0.42s, tầm 60, tốc 190; Q 3.5s; R 10s/tụ 1.15s/hiệu ứng 0.15s; Độn 3s/0.2s/tốc 560; 90k/18, 220k/22, 420k/27, 950k/30; Khai Mạch 3 triệu LT, +12 HP +4% sát thương, +6% Đạo tâm mỗi lần hỏng tối đa 30%; 9 khu, 50 rương, giữ một ô khi chết. |
-| Tự cân | Lưới 3×3 mở sương theo khu, 5 quái/khu và một boss tại khu 9; sức quái tăng theo khu, boss 930 HP; LT tăng theo khu, boss 600k; xác suất cơ bản 65%; Đạo quả +10 HP / +8% sát thương / +15 tốc chạy; hệ số Q/R và R dùng Kiếm Ấn; giữ phần thưởng đầu tiên làm ô bảo mệnh; cổng rút lui ở điểm vào. |
+| Mục | Số cũ | Tìm thấy trong gốc | Remake / nơi tra |
+|---|---|---|---|
+| Máu, tốc chạy | 125; 190 | 125; 190 cơ bản | Giữ; CHARS.hanlap, let spd=190. Bảng nhân vật ×0,5 → ×0,6 (G.panel). |
+| Kiếm Phàm/Linh/Bảo/Huyền | 90k/18; 220k/22; 420k/27; 950k/30 | Trùng bảng giá và sát thương; CD vũ khí .42/.40/.36/.36, swing .17, tầm 60/64/68/70 | Giữ giá/sát thương trong shop; HLW và bảng gán giá WEAPONS.hlw. Không nhầm CD vũ khí với đòn riêng Lăng Phong. |
+| Đòn thường Lăng Phong | Cận chiến 18, CD .42, tầm 60 | Phi kiếm đi/về; CD .62s, tầm 150, 22/13 trước hệ số; cửa sổ 85–565ms | Đổi sang phi kiếm; HL.basicR, hlBasic, hlTick. Quỹ đạo và va chạm viết lại. |
+| Q | 3,5s | 3,5s; 6 kiếm; tầm 270, vận tốc 950 | Giữ CD; cập nhật tầm/tốc, độ trễ 200ms +70ms/kiếm; TQ/tqQ. Hệ số sát thương và nổ vẫn xấp xỉ. |
+| R | 10s/1,15s/0,15s | Trùng; tầm 230, ellipse 120×80 | Giữ thời gian, giới hạn vùng ngắm/đánh; TK/tkR. Hiệu ứng và sát thương vẫn giản lược. |
+| Độn | 3s/0,2s/560 | Trùng trước bổ trợ | Giữ; actDash. |
+| Khai Mạch | 3 triệu LT; 65%; mất LT kể cả hỏng | REALMS đặt 4 triệu rồi BAL.realmLt ghi đè 3 triệu; p=.85, trần .95; giữ LT khi hỏng | 3 triệu, 85% tối đa 95%, chỉ trừ LT khi đột phá thành công; tdChance/tdConfig, nhánh save.money-=nx.lt. Gốc còn cần Khai Mạch đan; slice chưa tái tạo hệ chế thuốc. |
+| Cảnh giới/Đạo tâm | +12 HP, +4% dmg; +6 điểm % mỗi thất bại, tối đa +30 | Trùng | Giữ; BAL, DT_STEP, DT_MAX. |
+| Đạo quả | +10 HP / +8% dmg / +15 tốc | +12 HP / +6% dmg / +5% tốc | Đổi ba hiệu ứng; DAOQUA.hp/dmg/spd, dqHP/dqM. Slice cố định bộ ba; gốc có pool rộng hơn. |
+| Bí cảnh | 9 khu/50 rương/600s | TZONES 9 khu; RAID_TIME 600; 50 rương cố định chưa xác nhận | Giữ 9/50/600, dùng tên TZONES. Bố trí slice tự dựng. |
+| Quái | 5/khu, HP 42+7×khu, LT 18k+2,5k×khu | ETYPES/qtMake/QT_ZONE có nhiều loài, hệ số máu bản đồ .8 và tỷ lệ spawn; chưa xác nhận 5/khu hay thưởng LT tương đương | Giữ hệ HP, mật độ và LT tự cân của quái thường; chưa tái tạo spawn/loot theo loài. |
+| Vạn Độc Giao Vương | 930 HP/600k LT | qtBossMake: 1500 × .8 = 1200 HP, dmg 26, tốc 118, tầm 86, CD 1,5s; giá Độc Nang 2 triệu không đồng nghĩa thưởng LT trực tiếp | 1200 HP và các thông số trên; giữ 600k tự cân cho thưởng LT. AI độc và rương boss khóa chưa mô phỏng. |
 
-Lưới giúp dễ định hướng; phần thưởng tăng theo độ sâu để tạo lựa chọn đi tiếp hay rút. Renderer dùng hình khối tạm. Client gốc tải assets/d/*.bin, biến đổi dữ liệu với seed rồi giải mã thành PNG bằng createImageBitmap; chưa xuất hay định danh sprite. Mã remake độc lập, gói vào một HTML cho triển khai tĩnh.
+## Hình ảnh
+Đã giải mã PNG thật từ manifest băm của pack0–11 và bundle trong repo. Tích hợp các payload PNG nguyên dạng trong game/assets/sprites.js (Base64, không chứa loader gốc): Lăng Phong idle trái/phải/lên, phi kiếm, atlas Giao Vương (lật hướng), icon Q/R. Chưa tách được atlas đi/đánh/độn, hướng xuống, quái thường, tile, rương; các phần đó dùng hình khối. Có cả payload icon kiếm hlw0 nhưng chưa dùng riêng trong shop. Không tải từ site gốc.
