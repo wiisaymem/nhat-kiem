@@ -1,5 +1,9 @@
 # Nhật ký bản vá — Nhất Kiếm
 
+## 08/12/2026 — Thu nhỏ nhân vật người chơi
+
+- Thu nhỏ sprite người chơi: 1.00 → 0.82 (−18%), giữ nguyên camera, va chạm và tầm đánh.
+
 ## 08/12/2026 — Logo Tiên Kiếm
 
 - Thay logo Nhất Kiếm cũ tại `assets/logo.png` bằng logo **TIÊN KIẾM / ĐOẠT BẢO TU TIÊN / tienkiem.web.app**. Favicon và apple-touch-icon trang chủ dùng chung ảnh này.
