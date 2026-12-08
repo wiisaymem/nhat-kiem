@@ -49,3 +49,7 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Tiến độ theo UID trong Firestore `saves`: đồng bộ khi đăng nhập, bản cloud mới hơn thắng; lưu khi có thay đổi tối đa một lần mỗi 10 giây, thử lưu thêm khi rời trang. Có thể chơi offline trong phiên đã vào game.
 - Save cũ chưa có UID chỉ được nhập khi cloud trống và người chơi chọn Có; nếu từ chối, bản cũ vẫn nằm riêng trên máy. Không chia sẻ save giữa các nick.
 - Bỏ các dòng ghi chú cũ về lưu trữ.
+
+- Tiên Kiếm yêu cầu có mạng; mất kết nối thì tạm dừng, không chơi offline.
+- Mỗi nick chỉ chơi một nơi; đăng nhập mới đẩy phiên cũ qua Firestore sessions.
+- Trang chủ có Thiên Bảng Top 10 theo điểm giảm dần; đọc công khai từ Firestore bxh.
