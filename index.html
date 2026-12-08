@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Công cụ rip Lạc Giới 2D</title>
+<style>body{margin:24px auto;max-width:630px;padding:0 18px;background:#f0f5fb;color:#182c4b;font:17px/1.55 system-ui}button,textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px;margin-bottom:10px}button{background:#234d83;color:white;border:0;border-radius:8px}li{margin:9px 0}</style>
+<h1>Công cụ rip Lạc Giới 2D</h1><p>Lưu các tài nguyên tĩnh công khai của game vào Tệp trên iPhone. Không đọc dữ liệu phiên và không tự gửi file đi.</p>
+<button id="copy">Copy mã bookmarklet</button><textarea id="code" readonly aria-label="Mã bookmarklet"></textarea><p id="result" role="status"></p>
+<ol><li>Bấm <strong>Copy mã bookmarklet</strong>.</li><li>Trong Safari mở trang bất kỳ → Chia sẻ → Thêm dấu trang. Đặt tên <strong>Rip Game</strong>.</li><li>Chọn Dấu trang → Sửa → Rip Game. Xóa địa chỉ cũ rồi dán mã đã copy.</li><li>Mở <a href="https://lacgioi2d.io.vn/">Lạc Giới 2D</a>, vào bằng chế độ guest. Mở Động phủ, vào Thất Tinh Môn, mở Nhân vật, Hành trang, Cửa hàng, Bản đồ và đánh quái.</li><li>Giữ nguyên tab game, mở Dấu trang và chọn Rip Game.</li><li>Giữ màn hình sáng và Safari mở. Khi báo xong, tìm <strong>lac-gioi-rip-YYYYMMDD.zip</strong> trong Tệp → Tải về. Nếu không tự tải, bấm liên kết tải trên bảng tiến trình.</li><li>Kiểm tra nội dung rồi gửi ZIP vào chat Boba hoặc tải lên repo <strong>nhat-kiem</strong> qua Add file hoặc Releases. Repo công khai; ai cũng có thể tải file đã đăng.</li></ol>
+<p>Nên dùng Wi-Fi. Dung lượng dự kiến 20–30 MB, tùy số tài nguyên game đã tải.</p>
+<script>
+const area=document.getElementById('code'), result=document.getElementById('result');
+const scriptURL=new URL('rip.js',location.href).href;
+area.value="javascript:(function(){var s=document.createElement('script');s.src="+JSON.stringify(scriptURL)+";document.documentElement.appendChild(s);})()";
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(area.value);result.textContent='Đã sao chép mã.'}catch{area.focus();area.select();result.textContent='Hãy sao chép thủ công từ ô mã.'}};
+</script></html>
