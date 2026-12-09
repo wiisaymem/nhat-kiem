@@ -891,7 +891,7 @@ Màn ${innerWidth}×${innerHeight}×${(devicePixelRatio||1).toFixed(2)} · ${sta
    oi/yo/Es/Le, o1/Ot/lu/du/fu. Kd/Qd/Rd belong to Lạc Ma Cốc, NOT this map.
    Only source DATA is transcribed; implementation uses Tiên Kiếm's realtime engine.
    Old tram/dam configuration, rendering and drops are not modified here. */
-const HTD_CONFIG={"n":"Huyền Thiên Điện","fee":1000000,"desc":"Cung điện thượng cổ trôi giữa Vạn Tinh Hải, mỗi lần hiện thế lại khiến tu sĩ tranh đoạt đến chết. Dung nham chia điện làm hai: Liệt Hỏa đạo phía bắc thiêu đốt kẻ đứng sát dung nham, Huyền Băng đạo phía nam làm chậm thân pháp và giấu Lam Phách hàn diễm. Huyền Âm lão tổ trấn giữ, bảo rương của lão có thể chứa Huyền Thiên đỉnh. Sáu tu sĩ bot cực mạnh, quái đánh đau gấp rưỡi. Phải hạ ít nhất 3 tu sĩ mới mở được truyền tống.","boost":1.3,"extraCont":1,"extraItems":1,"yard":2,"vault":0.65,"extraScav":1,"extraGuards":2,"houseGuard":0.6,"hpMul":1.35,"tier":2,"river":true,"lava":true,"bonus":0,"noQuest":true,"empty":0.05,"tint":"rgba(26,4,8,.7)","dmgMul":1.45,"drop":1.25,"redMul":0.48,"bots":6,"killReq":3,"time":900,"eDmg":1};
+const HTD_CONFIG={"n":"Huyền Thiên Điện","fee":1000000,"desc":"Cung điện thượng cổ trôi giữa Vạn Tinh Hải, mỗi lần hiện thế lại khiến tu sĩ tranh đoạt đến chết. Dung nham chia điện làm hai: Liệt Hỏa đạo phía bắc thiêu đốt kẻ đứng sát dung nham, Huyền Băng đạo phía nam làm chậm thân pháp và giấu Lam Phách hàn diễm. Huyền Âm lão tổ trấn giữ, bảo rương của lão có thể chứa Huyền Thiên đỉnh. Sáu tu sĩ trấn giữ các lối đi. Phải hạ ít nhất 3 tu sĩ mới mở được truyền tống.","boost":1.3,"extraCont":1,"extraItems":1,"yard":2,"vault":0.65,"extraScav":1,"extraGuards":2,"houseGuard":0.6,"hpMul":1.35,"tier":2,"river":true,"lava":true,"bonus":0,"noQuest":true,"empty":0.05,"tint":"rgba(26,4,8,.7)","dmgMul":1.45,"drop":1.25,"redMul":0.48,"bots":6,"killReq":3,"time":900,"eDmg":1};
 MAPS.ma=Object.assign({},HTD_CONFIG);REALM_REQ.ma=3;GATE.ma={min:3};
 MAPINFO.ma={tag:"Kim Đan+",col:"#8ad0ff",d:"Băng Hỏa lưỡng đạo · Lam Phách hàn diễm. 6 tu sĩ, Huyền Âm lão tổ (2.300 HP). Hạ 3 tu sĩ để mở cổng; 15 phút. Pháp khí và pháp y từ phẩm tím."};
 for(const a of ACH)if(a.k==="maExt"||a.k==="cleanMa")delete a.off;
@@ -982,7 +982,7 @@ function htdSpots(sp,reach){
 }}
 {const old=startRaid;startRaid=function(mpj){
  if(sel.map==="ma"){
-  const err=gateErr();if(err){toast(err);return}if(save.money<cost()){toast("Thiếu linh thạch để vào Huyền Thiên Điện.");return}
+  const err=gateErr();if(err){toast(err);return}if(save.money<cost()){toast("Thiếu linh thạch");return}
  }return old(mpj);
 }}
 {const old=endRaid;endRaid=function(ok,why){if(ok&&htdOn()&&(G.botKills||0)<3){toast("Huyền Thiên Điện: phải hạ ít nhất 3 tu sĩ mới mở truyền tống.");return}return old(ok,why)}}
@@ -1019,7 +1019,7 @@ try{if(state==="lobby")renderLobby()}catch{}
    "sprite tạm (đổi màu từ Vùng Thả Dù) — tạo bởi tools/build_atlas.py".
    Six rows lp/ln/hb/lc/md/bh; 12 cells per row, 80x80; dirs down/up/right,
    each [walk0,walk4,attack0,attack2]. Left mirrors right. Idle uses walk0.
-   Compact PNG 960x480,107705 bytes; export source was downsampled851x2048,
+   Compact PNG 960x480,85211 bytes after matte cleanup; export source was downsampled851x2048,
    rect coordinates rescaled from2048x4930; no source JS copied.
    Magenta export matte removed once at load (not per frame); ~1.84MB canvas.
    Art only: e.ch/skills/name/HP/damage/AI/position/loot remain unchanged.
@@ -1057,6 +1057,11 @@ function htdDrawCult(e,flash){
 // central house guards, ice-node guards and boss guarding chest, not forced exit camping.
 // tram adds zone leaders; dam re-skins existing spawns. Keep ma source density, no old-map edits.
 
+
+/* v16 UI audit: ma reuses Tiên Kiếm map selector, gateErr/gateNote/startRaid,
+   toast/logE, killReq gate opening, warning/HUD countdown, endRaid/result/save.
+   Only map content differs. Fee toast uses existing "Thiếu linh thạch" copy;
+   no new source-style popup/HUD/save path; tram/dam are unchanged. */
 /* end v16 HTD */
 (async()=>{const cl=window.claude;if(!cl||typeof cl.use!="function"){renderAccount(),renderMode(),renderBoard();return}let db=null,user=null,room=null;try{[db,user,room]=await Promise.all([cl.use("db"),cl.use("user"),cl.use("room")])}catch{}if(NET.db=db,NET.user=user,NET.room=room,user)try{NET.uid=await user.id()}catch{}if(db&&NET.uid){try{const sn=await db.doc(`data/users/${NET.uid}/save`).get();if(sn.exists){const d2=sn.data()||{};let c=null;try{c=JSON.parse(d2.v)}catch{}if(c&&typeof c.money=="number"&&(BOOT_EMPTY||(+d2.t||0)>=(+save.t||0))){save=Object.assign(fresh(),{rel:0},c),save.t=Math.max(+c.t||0,+d2.t||0),normalizeSave();try{nkWriteLocal(KEY,JSON.stringify(save))}catch{}typeof sel<"u"&&(!save.unlocked.includes(sel.ch)||!ROSTER.includes(sel.ch))&&(sel.ch="hanlap");try{renderHub()}catch{}}}NET.cloud="on"}catch{NET.cloud="off"}NET.loaded=!0;try{user&&user.can&&await user.can("data.write")===!1&&(NET.canWrite=!1,NET.cloud="ro")}catch{}NET.canWrite&&NET.cloud==="on"&&(cloudSave(),pushBoard()),initChat(db);try{db.collection("players").limit(200).onSnapshot(qs=>{NET.board=qs.docs.map(d2=>Object.assign({id:d2.id},d2.data())),renderBoard()},()=>{})}catch{}}else NET.db=null;if(room)try{room.onPeers(()=>updLobbyNet(),()=>{NET.room=null,renderMode()}),setLobbyPresence()}catch{NET.room=null}state==="lobby"&&(fitBudget(),renderLobby())})();
 (async()=>{try{
