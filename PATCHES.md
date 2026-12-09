@@ -98,3 +98,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Đưa Thiên Bảng thành khối đầu tiên; tài khoản, onboarding và Vào Game nằm bên dưới. Giữ Hướng dẫn và Liên hệ; nút Thiên Bảng ở thanh thông tin cuộn về đầu bảng.
 - Đọc bxh theo score giảm dần, giới hạn 123; chỉ hiển thị số dòng thực có và Top X/123. Huy chương CSS vàng/bạc/đồng cho top 3; danh hiệu riêng lần lượt Thiên Kiêu Đệ Nhất, Vô Song Kiếm Khách, Phong Vân Tử. Mọi nick có danh hiệu cảnh giới đủ 10 bậc với màu realm; danh hiệu tính khi hiển thị, không lưu thêm trường.
 - Danh sách cuộn trong khung, kiểm tĩnh 390 px với 123 dòng mẫu không ghi dữ liệu. Hai script qua kiểm cú pháp; chỉ sửa renderer/query Thiên Bảng và điều hướng tab cần thiết. Không đổi luồng tài khoản, handoff, nkJustDeleted, offline hay ?v=15; không sửa game hoặc Firebase rules/dữ liệu.
+
+### Phụ lục 09/12/2026 — Đính chính vị trí và badge Thiên Bảng
+
+- Đính chính “hiển thị đầu tiên” là công khai luôn, không phải đầu trang. Trả logo và khối tài khoản/onboarding/Vào Game lên trên; Thiên Bảng là panel mở dưới khối Hướng dẫn/Liên hệ, trước footer. Hai bản 9c54e29 và bcbc841 trước đó đều đặt Thiên Bảng trong tab dưới khu tài khoản; nay không cần bấm tab và không cần đăng nhập để xem.
+- Bỏ nút điều hướng Thiên Bảng dạng tab/cuộn; giữ query công khai bxh score giảm dần limit 123, huy chương và danh hiệu top 3, không thêm trường hay đổi rules.
+- Badge cảnh giới lấy khung #hub .hb-rlhead trong CSS game: padding 2px 8px, viền rgba(227,200,142,.35), bo 999px, nền #080a0a99; nhóm realm 5–9 có viền #c8dcff73. Điều chỉnh cỡ chữ 11px, letter-spacing .04em cho mobile; viền realm 0–4 pha màu chữ realm, giữ màu .rlc0–9 ở span trong để không mất khung khi chữ gradient.
+- Giữ nguyên auth/persistence LOCAL, onboarding/handoff, nkJustDeleted, offline, ?v=15 và blob game; chỉ đổi vị trí panel và renderer badge. Hai script kiểm cú pháp trước mỗi commit.
