@@ -223,3 +223,69 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 -130 map ngẫu nhiên qua **chính bộ sinh hình học genMap/fixMap/tileReach** (chỉ stub mái/ảnh, không đăng nhập/không cloud): đủ6tu sĩ,2điểm băng,boss2300. Nhóm100 map kiểm điểm băng và2cửa đều có đường đi khi cửa mật thất đóng; nhóm30 kiểm thêm pháp khí tu sĩ thuộc đúng pool nguồn. Đây là kiểm logic/hình học, không phải chơi trận thật trên iPhone.
 - Lấy game từ Git Data API trees/main?recursive=1 → git/blobs/<sha> base64; sửa trên blob mới nhất; dán nội dung vào CodeMirror và commit bằng giao diện GitHub, **không REST POST**. Cập nhật nút Vào Game gốc sang lac-gioi-2d-client/?v=16; không sửa UI/auth khác. Phụ lục này chỉ nối thêm, không ghi đè lịch sử.
 - Cần kiểm thực tế iPhone390px: chọn cổng ở Kim Đan, phí/trang bị; joystick/đánh/Q/R và tên/HP không che nhau; vượt ba cầu/băng/nham; hai điểm thu; đếm3tu sĩ mở cả2cửa, giếtboss mở rương; rời app/quay lại, thoát/mấtđồ, thử hếtgiờ; kiểm Thất Tinh Môn và Huyết Ảnh vẫn như cũ. Không dùng nick QA hay thay save thật để kiểm thử.
+
+
+### Phụ lục 09/12/2026 tối — tự rà soát và cân đối Huyền Thiên Điện v16
+
+#### Kết luận và phạm vi
+- Chủ giao tự rà/cân đối. Đã rà công thức thật của engine, không lấy số từ trí nhớ: startRaid, BAL/rlEff/balHP/balDmg, WS/skM/skHit, hlTick/lvTick/uyTick/hdiTick, hurtP/hurtE, gearUp/mkEnemy/updEnemy/botTick/botSkill/botShot/bossTick, update, pnTick/ccDot0/pnSlow, appraisal/sell.
+- **Không đổi thêm số chiến đấu sau lượt rà này**: boss2300HP, dmg/cooldown/nham/băng/900s vẫn đứng vững với giả định dưới đây. Không đổi tên/phí/loot/cơ chế; không thêm scale realm. Game chỉ thêm comment lưu kết luận rà; phụ lục này nối sau lịch sử.
+- Tự cân đối đã có: tốc tu sĩ nguồn150×spd×1.12 →90×spd×1.12 (100.8 thường/90.72 thể tu), giảm áp lực đuổi trên mobile; sáu archetype ánh xạ vào bốn avatar/bộ kỹ năng Tiên Kiếm, không phải giữ nguyên code kỹ năng nguồn. Hàn Mặc giữ tên/HP nguồn, không lấy bộ nhân vật người chơi nguồn.
+
+#### Mẫu người chơi và công thức thật
+Mẫu **không phải save của chủ**: Kim Đan realm3, nhân vật đã mở; pháp khí đúng dòng phẩm3 (hlw3 Tử Vân Kiếm/lvw3 Tử Điện chuỳ/uyw3 Tử Yên Phiến/hdw3 Tử Điệp Trâm), a4 Huyền giáp bào phẩm3 còn đủ110AP, block.6; không Đạo quả/Công pháp/ngọc/tinh luyện/trưng bày/linh thú/cầu phúc/phù/đan buff; trời không huyết nguyệt. Không giả định nhân vật nào của chủ hoặc sửa save.
+- HP=CHARS.hp+12×realm, đầu trận P.hp=P.maxhp; realm3 +36HP. Dmg realm×1.12; W_TIER[3]=2 nên skM=1.15×1.12=1.372. Không cộng giả định +12% vào tốc/regen; cảnh giới không trực tiếp tăng hai chỉ số đó.
+- skHit dùng base của animation chứ không lấy số30 trên vũ khí làm mọi hit; sát thương dao động.9..1.1, crit thường12%×1.6, riêng hdiBoom cb=.1. Bảng DPS kỳ vọng đã tính crit, chưa trừ giáp địch; bỏ Q/R, hiệu ứng phụ và mục tiêu lan, giả định các hit ghi rõ trúng.
+
+| Nhân vật | HP Kim Đan / Nguyên Anh / Thiên Tiên | Tốc thường / nam băng px/s | Đánh thường kỳ vọng trước giáp |
+|---|---|---|---|
+| Lăng Phong |161 /173 /233|190 /161.5|(22+13)×1.372×1.072/.62 =83.03DPS; phải trúng cả lượt đi/về|
+| Lôi Vân Tử |161 /173 /233|190 /161.5|30×1.372×1.072/.62 =71.17DPS; chưa Lôi Thể/Q/R/điện lan|
+| Uyển |146 /158 /218|201.4 /171.19|22×(2+1.25)/3×1.372×1.072/.6 =58.42DPS; chỉ đạn chính, bỏ đạn phụ/ấn hoa|
+| Hỏa Điệp |136 /148 /208|224.2 /190.57|(21+21+19)/3×1.372×1.06/.6 =49.29DPS; chỉ một đạn giữa mỗi lượt, bỏ cháy/nổ/đạn phụ|
+
+- a4 không hồi tự nhiên. a7 (phẩm4) có120AP/block.7/regen1.5HP/s; a8 có250AP/block.75/regen2HP/s. Uyển Q có vòng hồi2+n mục tiêu mỗi tick khi đang bật, không coi là regen luôn có. Huyết Ảnh kiếm hút máu bị tier2×.5 (skHit còn×.5 nữa), nhưng mẫu không dựa vào hút máu.
+- Hồi xuân đan45HP/1.6s, giá100.000LT; Ngưng huyết85HP/1.4s,300.000LT; Hoàn hồn160HP/1.2s,800.000LT. Thời gian dùng bị gián đoạn khi trúng đòn; không mặc định được hồi giữa đám quái.
+- Người chơi dash.2s×560=112px, cooldown3s không nâng cấp; hurtP bỏ qua trong dash và trong.55s bất tử sau trúng. Nham/hàn diễm ccDot0 **bỏ qua AP, dash và hurtP**, không tính nhầm được giáp chặn.
+
+#### Bảng quái và tu sĩ
+Dmg dưới đây là raw trước a4/giảm khác, không huyết nguyệt. M.dmgMul1.45 chỉ áp nhánh đánh thường; không nhân thêm vào bossTick/botShot vốn đã TM/TB.
+
+| Loại | HP | Tốc px/s | Đánh thường raw / chu kỳ bình quân gần đúng |
+|---|---|---|---|
+| Tà tu |81|120|17.4–20.01 theo vũ khí /1.925s|
+| Hộ pháp |169|135|30.015–36.54 /1.465s, thêm.15s wind nếu chuỳ|
+| Yêu linh |46|92|11.6 /1.5s|
+| Hổ tinh |257|168|34.8 /1.515s|
+| Mãng xà |311|82|24.65 /1.985s|
+| Tu sĩ sáu vai |321/289/321/513/305/337; Hàn Mặc461|100.8; vai thể tu90.72|42.05–58.87 theo EW; khoảng1.2075s, chuỳ1.3575s|
+| Huyền Âm lão tổ |2300 +150AP|132; rage171.6|59.16; wind.65s, lunge.14s, cd1.3×(.8..1.4), rage cd×.75|
+
+- Giáp tu sĩ theo gearUp: AP110/120/150/180/250; giáp hấp thu.6 dmg tới khi hết AP, không phải giảm60% vô hạn. Có nhánh hồi vùng của avatar Uyển; botBrain chạy về/hồi một lần dưới30% có thể kéo dài giao chiến. Dự toán dùng thêm120HP/tu sĩ làm dự phòng, không gọi đó là HP nguồn.
+- Tu sĩ avatar Lăng Phong: đạn đơn43.22–60.68raw, CD4.5/1.55≈2.90s; quạt3đạn CD10/1.55≈6.45s. Lôi Vân Tử: sét47.51–64.82raw, báo vùng.7s/bán kính62, CD5.5/1.55≈3.55s; chấn55.5raw, wind.5s, CD12/1.55≈7.74s. Uyển: quạt đạn27.51–38.62raw/tia, CD4/1.55≈2.58s; vùng5s hồi6HP/s và slow.6 người chơi, CD16/1.55≈10.32s. Hỏa Điệp không thuộc BOT_ROSTER của engine nên không tự có chiêu bot riêng, chỉ đánh thường — không bịa ra bộ skill nguồn cho vai này.
+- Chu kỳ bảng chỉ là wind+cd trung bình; chase, range, cast, stun, đường đi có thể làm chậm hơn. Không coi DPS lý thuyết tất cả quái cùng đứng chém là trận thực.
+
+#### Bốn chiêu boss, né và môi trường
+- Châm:22×TB1.95×BOTM.6=25.74raw/tia. Khi cập nhật đạn engine nhân PVP.6, triệt /PVP trong công thức tạo đạn; không nhân nhầm .6 hai lần.10/14tia, CD7.5/5s, tốc360. Không có windup riêng cho vòng Châm: sát boss dễ ăn một tia; tầm150–360 của bốn nhân vật cho phép giữ khoảng cách, không nên đứng áp mặt. Không hứa mọi tia đều né bằng phản xạ ở cự ly0.
+- Vũ:24×1.95=46.8raw/vùng,5/7vùng, vòng đầu trễ.95s, vùng60px; CD10/7s. Ở băng tốc161.5 vẫn đi153px trong.95s nếu không cast, hơn bán kính; phải nhìn telegraph, tránh cast đứng vùng.
+- Chấn:36×1.95=70.2raw, bán kính160, wind.75/.55s, CD7/5s. Xung:30×1.95=58.5raw, wind.55/.4s rồi lao720px/s trong.45s, CD9/6s. Dash hồi3s ngắn hơn cooldown chiêu, đi ngang đường lao hoặc dash qua thời điểm nổ. Nếu đứng sát rồi đang cast/slow có thể không chạy bộ ra kịp — đó là tình huống cần dash, không phải đòn chết bắt buộc.
+- a4 tier2 chặn d2×.6×.85=.51d2 khi còn AP, nên các chiêu trên lấy HP lần đầu12.61/22.93/34.40/28.67; melee28.99. Đã chạy chính hurtP: nhân vật thấp nhất136HP+a4 chịu3Chấn riêng liên tiếp còn32.806HP/2.594AP, Chấn thứ4 chết (bỏ inv giữa hit để kiểm). Không có one-shot với bộ tím mẫu. Khi hết AP,2Chấn140.4 có thể giết136HP: vẫn phải né/hồi, không phải đứng tank boss.
+- Hàn diễm6×3.4×2=40.8HP, còn95.2HP cho Hỏa Điệp nếu bắt đầu đầy; một Hồi xuân45 đủ bù môi trường hai điểm. Có thể dừng/rời rồi hồi trước điểm thứ2, không nên thu khi <20.4HP. Nham4HP/s, không phải vùng bắt buộc phải đứng lâu. Phía nam tốc×.85.
+- Hổ168 nhỉnh hơn Lăng Phong/Lôi Vân Tử trên băng161.5; nhưng quái thường không còn lunge, có wind.36s để rời tầm, có dash. Boss rage171.6 cũng có thể đuổi kịp nếu vừa đi lùi vừa spam cast chậm chân: phải ngừng đánh/di chuyển lại, không khẳng định kite bất tử. Huyết nguyệt có thể tăng hurtP×1.2, AP không nhân thêm theo; mức nguy hiểm cao hơn bảng. Dị tượng dt chỉ khởi tạo cho dam, không tự cộng buff/dmg dt cho ma.
+
+#### Timer và tăng cảnh giới
+- Chạy thêm100 seed bằng genMap/fixMap/tileReach thật, stub mái/ảnh và phần ngoài hình học:0 lỗi; mỗi map6tu sĩ/2điểm/boss2300, hai cửa và các điểm đều reachable khi mật thất đóng. Tuyến tham lam spawn→3tu sĩ gần nhất→2điểm→boss→cửa gần nhất130–295ô (6.240–14.160px), trung bình201.41ô; map có38–50địch tổng. Đây là đường ô, không phải bot chơi qua va chạm/đánh thật.
+- Dự toán bảo thủ: lấy45DPS cơ sở (thấp hơn bốn mẫu), chỉ50% thời gian đánh hiệu quả =22.5DPS;3tu sĩ tối đa(513+250AP+120dự phòng) mất117.73s; boss2450 mất108.89s;15quái phụ mỗi con dự toán461effectiveHP (cố tình dư cả AP cho thú) mất307.33s; đường dài87.68s ở tốc161.5; lục đồ60s, thu6.8s, thoát5s, hồi12s: tổng≈705.43s, dư≈194.57s so900.
+- Đây là ngân sách theo giả định, **không phải thời gian clear đo trực tiếp hay bảo đảm mọi map/đứng đánh sai vẫn thắng**. Chỉ3tu sĩ+thoát còn nhẹ hơn; giết sạch38–50địch, lục toàn bộ phòng, né kém hoặc bỏ DPS nhiều có thể hết giờ. Không cần giết boss để thoát, đúng nguồn.
+- Nguyên Anh cùng đồ chỉ×1.16/1.12=1.0357 damage (+3.57%), thêm12HP; tốc/regen không tăng. Realm9 so3:damage×1.2143,HP thêm72. Không trở nên miễn nguy hiểm chỉ bởi tăng1realm. Đồ/buff tốt hơn sẽ farm dễ hơn, hợp tiến trình bí cảnh Kim Đan cố định; không bí mật scale boss theo realm làm mất tác dụng tiến bộ.
+
+#### Kinh tế và quyết định giữ nguồn
+- Không gọi mặt giá3.2m của hàn diễm là tiền chắc chắn: htd_clhd r5 đi qua APP, fake15%, chất lượng đều1..100 → mean qMul1.005, phí giám định cơ sở150k. Không perk/giảm phí/buff bán: EV mỗi món=.85×3.2m×1.005−.15m=2.5836m; hai món5.1672m, trừ phí vào1m còn4.1672m nếu đem ra đủ cả2 (chưa tiêu hao/hỏng/mất trang bị). Đây là EV có điều kiện thoát, có thể ra đồ giả.
+- Đỉnh r6: nhánh15%,fake5%,giám định500k → EV gia tăng .15×(.95×22m×1.005−.5m)=3.075675m, chỉ khi lấy được rương và thoát; không có nghĩa15% trận được nhận tiền22m.
+- Rút giải tích từ chính HTD_TABLES/htdLoot: cultHi≈159.528LT/món mặt giá, bossChest(mult2)≈230.340LT/món mặt giá;3tu sĩ3–4món/con trung bình1.675m và một rương5–6món≈1.267m, **chưa giám định, ô túi, trang bị rơi, phí hay mất trận**. Không cộng tất cả thành lợi nhuận chắc chắn. Túi nhỏ6ô đòi hỏi chọn đồ; không giả định nhặt hết.
+- Riêng phí vào,2hàn diễm EV trên cần xác suất mang đủ ra >19.35% mới hòa1m (bỏ mọi chi phí khác, chỉ là ngưỡng minh họa). Với rơi trang bị/nham/tu sĩ mạnh, đây là khu farm nguyên liệu lời cao/rủi ro, không phải thu nhập an toàn. **Giữ phí, loot và15% đúng nguồn**, không nerf kinh tế trái phạm vi cho phép. Không đổi cửa hàng/thu nhập hai khu cũ.
+
+#### Kiểm lại và giới hạn
+- Kiểm cú pháp22script inline game; comment audit không đổi executable code. Gate thật gateErr/gateOk: realm2 chặn,3/4/9 cho realm; cả weapon/armor r2 bị từ chối, r3 được. Fixture adapter kiểm đúng1m, thiếu tiền chặn,2kills chưa thoát/3kills được; tách bạch fixture với kiểm gate nguyên hàm.
+- Geometry100map như trên; bộ kiểm trước đó130map vẫn là kết quả ở phụ lục trước. Rà bảng số bằng các phép tính JS; chạy hurtP thật trong harness không DOM/cloud để kiểm AP/HP. Không đăng nhập, không QA, không thay Firebase/save. Browser live không nạp Firebase (typeof firebase undefined); không tuyên bố đây là full trận chơi tự động.
+- Phần cân bằng do Boba tự chốt theo rà này, không giao chủ làm lại. Phần chủ chỉ cần xem trên iPhone390px: cảm giác joystick/cast/né, độ rõ telegraph/tên/HP, đẹp và hiệu năng; nếu khác mô hình thực tế có thể tinh chỉnh ma tiếp theo phản hồi. Link vẫn ?v=16; khi deploy dùng cache-buster để đối chiếu byte.
