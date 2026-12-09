@@ -133,3 +133,93 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Thay nút tĩnh VÀO GAME bằng nút canh giữa: khách chưa có phiên hợp lệ thấy “Đăng nhập hoặc Đăng ký”; bấm cuộn/mở form và focus tên tài khoản, không đổi chế độ đăng ký đang chọn (giữ nkJustDeleted). Khách offline vẫn mở được form nhưng không đi vào game.
 - Khi đã có phiên đăng nhập hợp lệ, nút đổi “Vào Game”, giữ đường lac-gioi-2d-client/?v=15; khóa khi chờ onboarding hoặc offline như cũ. Giữ auth persistence LOCAL, handoff và mọi kiểm tra phiên.
 - Giữ thứ tự Logo → tài khoản → Thiên Bảng → Hướng dẫn/Liên hệ → footer; liên hệ Admin/Zalo/mail/tick giữ nguyên. Không sửa game/Firebase/dữ liệu; hai script được kiểm cú pháp trước mỗi commit.
+
+
+### Phụ lục 09/12/2026 — v16: Huyền Thiên Điện
+
+#### Phạm vi và đối chiếu nguồn
+- Chỉ mở **Huyền Thiên Điện** (ma). Không mở coc/ks hay ba bí cảnh khác; không thay cấu hình, loot, dị tượng, tiến trình của Thất Tinh Môn/Huyết Ảnh Cấm Địa. Không sửa game/, domain ngoài GitHub Pages, Firebase rules/dữ liệu hoặc thanh toán; không tạo tài khoản QA.
+- Đọc trực tiếp https://github.com/wiisaymem/pham-nhan-tu-tien/blob/main/index.html — blob nguồn 51be0d31e24b9bfaab611003fd0869a46dc4d146. Lấy dt.ma và dữ liệu liên quan, không lấy art và không chép hàm nguồn.
+- dt.ma → HTD_CONFIG; oi/yo/Es/Le → REALM_REQ/GATE/gateErr/startRaid và đăng ký MAPS.ma; o1/Ot → bộ sinh genMap/mkEnemy của Tiên Kiếm; lu/du/fu → pnGen mới riêng ma + pnTick/pnHarvest hiện có với ID loot riêng. **Kd/Qd/Rd là Lạc Ma Cốc**, không thêm sương độc/khe nứt/phong ấn cổ ma vào ma.
+- Nền game trước sửa: blob a8e046b187ee1a955df60bcf63a2ee608ce364e6. Commit game: b20973e4bfe0acd9ed1aebaf773a061d50bf956b; blob sau commit 7c7d7dbd832f08df1c61fb80dd63884025dcea8f. GitHub chuẩn hóa đoạn thêm sang CRLF; đọc lại khớp toàn bộ bản vá khi chuẩn hóa xuống dòng.
+
+#### Cổng, bản đồ và số nguồn
+- Cổng/card dùng renderMapSel/renderLobby/gateErr của game, không thêm overlay hay nút điều khiển mới. **Kim Đan = REALMS[3]**, REALM_REQ.ma=3; pháp khí **và** pháp y tối thiểu phẩm tím (r3), đúng yo.ma.min=3. Phí **1.000.000 LT**, giữ cố định phí map (không nhân ecoK hay giảm VIP); đan phù/mua thêm/cầu phúc/bảo hiểm nếu chọn vẫn theo chi phí chuẩn bị của engine. Chặn trước chi tiền khi thiếu cảnh giới/trang bị/LT.
+- Dữ liệu ma giữ nguồn: boost1.3, extraCont1, extraItems1, yard2, vault.65, extraScav1, extraGuards2, houseGuard.6, hpMul1.35, tier2, river/lava=true, bonus0, noQuest=true, empty.05, tint rgba(26,4,8,.7), dmgMul1.45, drop1.25, redMul.48, bots6, killReq3. **900 giây** (nguồn dùng Ge=900; đích mặc định600 nên gán time900 riêng ma). Không áp hệ số BAL.map.ma hp1.6/dmg1.2/drop1.3 lên số nguồn.
+- Map vật lý 60×60 ô, T=48 (2.880×2.880 px), khung 3×3 vùng của engine; dung nham hàng19–20 và ba cầu, Liệt Hỏa đạo phía bắc/Huyền Băng đạo phía nam. Sát nham phía bắc (ty<19, lân cận 3×3 có ô4) mất **4 HP/s**; y>21T tốc độ **×.85**. Hai điểm Lam Phách ở ty>23, cách nhau >9T, có Hộ pháp; đứng cách <56px thu trong **3,4s**, mất **6 HP/s** (20,4 HP/điểm nếu không gián đoạn), rời ra giảm tiến độ .4/s, xong rơi 1 món/điểm để nhặt vào túi.
+- Bổ sung chọn điểm băng từ toàn bộ ô hợp lệ/reachable, bù tu sĩ bị bộ sinh mật thất loại để đảm bảo **6 tu sĩ**. Vá riêng ma việc blds2 không ghi vào blds để nhóm Hộ pháp chính điện dùng đúng extraGuards. Đây là sửa độ tin cậy khi tích hợp, không tăng số nguồn. Dự phòng sinh boss/rương khi bộ sinh ngẫu nhiên không chọn được chỗ. Hai khu cũ không đi qua nhánh sửa này.
+
+#### Quái, boss và style
+- Tên nguồn: **Tà tu, Hộ pháp, Yêu linh, Hổ tinh, Mãng xà; Huyền Âm lão tổ**. Tu sĩ giữ BOTNAMES nguồn (Tiêu Dao Tử, Huyền Minh, Lăng Tiêu, Bạch Ngọc Lang, Tử Vân, Hàn Sương Khách, Thiết Thạch, Thanh Mộc, Cửu U, Vân Hạc, Phong Linh, Mặc Trần, Lạc Hà, Kim Ô, Độc Cô Ảnh, Xích Diễm); nhánh **Hàn Mặc** 22%, tối đa một người theo logic nguồn.
+- HP quái cơ sở nguồn: 60/125/34/190/230 ×1.35; sát thương cơ sở12/18/8/24/17; hệ số đánh thường map1.45. Boss **2.300 HP** cố định, dmg34, speed132; không để balBossK nhân HP thêm. Giữ chiêu **Huyền Âm Châm** (10/14 tia, cooldown7.5/5s), **Âm Hồn Vũ** (5/7 vùng,10/7s), **Huyền Âm Chấn Thiên** (7/5s), **Âm Ảnh Xung Kích** (9/6s), nhánh thường/cuồng nộ. Cuồng nộ dưới40% HP, speed×1.3, cd×.75; không tự thêm triệu quái.
+- Style lấy từ **qtMake/drawQuaiThu/drawQuaiPix/HQ** của Huyết Ảnh và boss Vạn Độc Giao Vương/Huyết Liễu Mẫu Thụ, cùng drawEnemy/bossUnder/bossOver/bossRain: dùng wraith cho Tà tu/Hộ pháp/lão tổ, swarm cho Yêu linh, serp cho Mãng xà, sprite Hổ tinh sẵn có; khung tên, thanh HP, telegraph, chớp trúng đòn, vòng nền và hạt đều renderer Tiên Kiếm. Boss dùng bossTick bốn chiêu nguồn, **không** gọi bộ chiêu qtBossTick của Mẫu Thụ. Không tải ảnh/sprite nào từ repo nguồn.
+
+#### Thích nghi engine / tự cân đối — không phải số nguồn
+- Giữ bốn avatar và bộ kỹ năng tu sĩ hiện có của Tiên Kiếm (không mang hệ nhân vật/kỹ năng người chơi nguồn sang): nguồn dao/sword/healer/tank/jade/thuong → hanlap/loivan/hoadiep/uyen/hanlap/loivan; Hàn Mặc → hanlap. HP vẫn theo cơ sở nguồn100/90/100/160/95/105, nhân1.1×1.35×1.35×1.6; Hàn Mặc cơ sở115 và nhân thêm1.25. Sát thương cơ sở tu sĩ29 như nguồn; nguồn phân bố pháp khí giữ50/50 shock/hammer cho thể tu và6/24/25/25/20% phx/blood/frost/shock/hammer cho các tu sĩ khác, không dùng botWk tăng phẩm theo cảnh giới.
+- **Tự cân đối tốc độ tu sĩ** theo tuning mobile hiện tại: 150×spd×1.12 của nguồn → **90×spd×1.12**, thường100.8px/s, thể tu90.72px/s. Không khôi phục lao/né của quái thường đã bỏ ở bản08/12; đánh thường/kỹ năng dùng engine realtime hiện có. Các thay đổi này được ghi comment cạnh mkEnemy adapter.
+- **Chọn hình/kích thước hiển thị**, không phải dữ liệu quái nguồn: wraith scale1/1.2/1.75 cho Tà tu/Hộ pháp/boss, swarm.8, serp1; hue+175° tạo sắc băng, Hổ tinh dùng sprite sẵn. Không đổi collider riêng từ các scale mỹ thuật này.
+- Hệ số đạn boss **×.75 = nguồn Ra.6 / đích BOTM.8** chỉ đổi đơn vị để giữ sát thương Châm nguồn, không là buff/nerf thêm. Các giảm sát thương, giáp, kỹ năng và trang bị của người chơi vẫn là hệ Tiên Kiếm.
+
+#### Loot, rương và thoát
+- 14 bảng loot cơ bản được đối chiếu từng bảng (trùng cấu trúc gốc Tiên Kiếm); ma có hàm rút riêng theo dữ liệu nguồn, không nhận tdDropExtra/tdBossDrop hay luck/realm-drop của khu khác. Base roll: lấp lánh.0005, đỏ.01, vàng.05, ngọc.004; nhân drop1.25, đỏ nhân.48; trọng số thường nhân(1+1.3×phẩm), rương boss 5–6 lượt với multiplier2. Boss chết mở phong ấn rương; nhánh thêm **Huyền Thiên đỉnh15%** độc lập, chỉ roll một lần lúc sinh map.
+- Cổng **Sơn môn/Mật đạo** khóa tới khi hạ ít nhất **3 tu sĩ**. **Không bắt buộc hạ boss**, không cần Bí kíp thất truyền; boss chỉ giữ rương. Đứng truyền tống cơ sở5s; bị đánh trúng ngắt, rời vùng phải làm lại (bảo phù engine có thể giảm thời gian như cơ chế hỗ trợ nguồn).
+- startRaid lưu raidLive={m:'ma',t} và trừ phí bằng persist chuẩn; loot nằm trong túi trận, chỉ vào stash khi thoát thành công. HP0 → THÂN TỬ ĐẠO TIÊU; hết900s → KẸT TRONG BÍ CẢNH, mất đồ trận/trang bị mang theo; ngoại lệ túi bảo mệnh/bảo hiểm giữ cơ chế như nguồn và engine. Đóng trang/ngắt trận dùng cùng xử lý vẫn lạc của hai khu cũ, không tạo migration.
+
+#### Bảng ánh xạ loot
+| Tên nguồn | Khóa nguồn → Tiên Kiếm | Xử lý |
+|---|---|---|
+| Hộ giáp phù | `arm` → `arm` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Linh thảo | `bolt` → `bolt` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Thiết tinh | `copper` → `copper` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Hương trầm | `torch` → `torch` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Phù chỉ | `cap` → `cap` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Ngọc tuỷ | `batt` → `batt` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Hồi xuân đan | `med` → `med` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| La bàn phong thuỷ | `meter` → `meter` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Lôi văn thạch | `relay` → `relay` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Long châu | `gold` → `gold` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Huyết liên | `lotus` → `lotus` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Hỗn Độn Châu | `chaos` → `chaos` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Truyền âm phù | `radio` → `radio` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Trận bàn | `card` → `card` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Tơ thiên tằm | `fiber` → `fiber` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Ngọc giản cổ | `hdd` → `hdd` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Đan lô mini | `laptop` → `laptop` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Phượng hoàng vũ | `phoenix` → `phoenix` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Long cốt | `dragon` → `dragon` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Ngưng huyết đan | `med2` → `med2` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Kim cang phù | `arm2` → `arm2` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Cửu chuyển hoàn hồn đan | `med3` → `med3` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Huyền thiên chân phù | `arm3` → `arm3` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Huyền băng tinh | `turbine` → `turbine` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Yêu đan | `jelly` → `jelly` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Lam Phách hàn diễm | `clhd` → `htd_clhd` | Tạo vật phẩm đúng tên nguồn; 3.200.000 LT, r5; dùng icon clhd Tiên Kiếm, không đổi U Lam cũ |
+| Huyền Thiên đỉnh | `htdinh` → `htdinh` | Có sẵn; 22.000.000 LT, r6; thêm vào rương với xác suất 15% |
+| Chìa khoá ngọc | `key` → `key` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Bàn Cổ phủ | `pangu` → `pangu` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Tạo hoá ngọc điệp | `jdie` → `jdie` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Xích Viêm ngọc | `gatk` → `gatk` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Lôi Quang ngọc | `gcrit` → `gcrit` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Huyền Quy ngọc | `gdef` → `gdef` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Sinh Mệnh ngọc | `ghp` → `ghp` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Kỳ lân giác | `qilin` → `qilin` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Tử kim hồ lô | `gourd` → `gourd` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Bát quái thiên kính | `mirror` → `mirror` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Ngũ hoả thần phiến | `fan` → `fan` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Linh lung bảo tháp | `pagoda` → `pagoda` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Hà đồ lạc thư | `hetu` → `hetu` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Cửu long đỉnh | `ding` → `ding` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Thiên niên linh chi | `zhi` → `zhi` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Ngọc như ý | `ruyi` → `ruyi` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Trấn hồn linh | `bell` → `bell` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Thanh đồng hổ phù | `tiger` → `tiger` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Ngọc tỷ cổ | `seal` → `seal` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Bàn đào | `peach` → `peach` | Có sẵn; giữ tên/giá trị/phẩm theo catalogue hiện có (trùng dữ liệu nguồn ban đầu) |
+| Pháp khí/pháp y/túi tu sĩ và boss | g:<id> → g:<id> | Tái dùng catalogue pháp bảo Tiên Kiếm: club/sword/hammer/blood/frost/shock/phx, a2/a4/a5/a6/a7/a8, big/tech; giữ nhánh rơi trang bị của engine. |
+- Lam Phách là ID riêng để không đổi tên/vật phẩm U Lam của Huyết Ảnh; có thể lưu, bán và dùng các thao tác bảo khố chuẩn. Không sửa công thức đột phá của hai khu cũ chỉ để tiêu thụ món mới.
+
+#### Kiểm tra và phát hành
+- Kiểm cú pháp trước commit:22 script inline game và2 script trang chủ. Kiểm unit vào/thoát (thiếu realm/trang bị/LT bị chặn, đủ1triệu trừ đúng1triệu,2kills không thoát,3kills thoát), hàn diễm3.4s/20.4HP, lava4HP/s, rương r=.149999 có đỉnh/r=.15 không có; boss10tia/5vùng và cuồng nộ.
+-130 map ngẫu nhiên qua **chính bộ sinh hình học genMap/fixMap/tileReach** (chỉ stub mái/ảnh, không đăng nhập/không cloud): đủ6tu sĩ,2điểm băng,boss2300. Nhóm100 map kiểm điểm băng và2cửa đều có đường đi khi cửa mật thất đóng; nhóm30 kiểm thêm pháp khí tu sĩ thuộc đúng pool nguồn. Đây là kiểm logic/hình học, không phải chơi trận thật trên iPhone.
+- Lấy game từ Git Data API trees/main?recursive=1 → git/blobs/<sha> base64; sửa trên blob mới nhất; dán nội dung vào CodeMirror và commit bằng giao diện GitHub, **không REST POST**. Cập nhật nút Vào Game gốc sang lac-gioi-2d-client/?v=16; không sửa UI/auth khác. Phụ lục này chỉ nối thêm, không ghi đè lịch sử.
+- Cần kiểm thực tế iPhone390px: chọn cổng ở Kim Đan, phí/trang bị; joystick/đánh/Q/R và tên/HP không che nhau; vượt ba cầu/băng/nham; hai điểm thu; đếm3tu sĩ mở cả2cửa, giếtboss mở rương; rời app/quay lại, thoát/mấtđồ, thử hếtgiờ; kiểm Thất Tinh Môn và Huyết Ảnh vẫn như cũ. Không dùng nick QA hay thay save thật để kiểm thử.
