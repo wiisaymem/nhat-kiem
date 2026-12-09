@@ -995,6 +995,24 @@ function htdSpots(sp,reach){
    bossTick retains source Châm/Vũ/Chấn Thiên/Xung Kích, rage at <40%, no invented summons.
 */
 try{if(state==="lobby")renderLobby()}catch{}
+/* v16 BALANCE AUDIT 2026-12-09 (ma only; source combat values retained after review).
+   Baseline: realm3, own character-line r3 weapon + full a4 (110 AP, .6 block),
+   no Daoqua/Congphap/gems/gallery/pet/blessing/refine/weather bonus.
+   balHP=12*realm; skM=(1+.075*W_TIER[3])*(1+.04*3)=1.372.
+   HP hanlap/loivan/uyen/hoadiep=161/161/146/136; speed=190/190/201.4/224.2.
+   Basic expected DPS ~83.03/71.17/58.42/49.29 if stated hits land;
+   45 DPS planning floor, 50% attack uptime, not an observed live clear time.
+   Boss raw Châm/Vũ/Chấn/Xung=25.74/46.8/70.2/58.5; AP first-hit factor .49.
+   Ice costs 40.8 HP for both points (bypasses armor); a 45 HP potion covers this.
+   100 fresh geometry seeds: 6 cult/2 ice/1 boss and reachable exits; route130..295 tiles.
+   Conservative optional-boss route model ~705s incl 15 adds, below900s; not a guarantee.
+   No new HP/damage/cooldown/loot/fee change: preserve2300HP,900s,1m fee,15% branch.
+   Prior explicit mobile adaptation remains cult speed150*spd*1.12 ->90*spd*1.12;
+   six source roles use four Tiên Kiếm avatars/skills (not source skill-code parity).
+   Economy is intentionally rich source material farming; appraisal/fake/fees apply,
+   and death/extraction risk means item face value is not guaranteed profit.
+   Full assumptions, combat/loot calculations and limitations: PATCHES audit appendix.
+*/
 /* end v16 HTD */
 (async()=>{const cl=window.claude;if(!cl||typeof cl.use!="function"){renderAccount(),renderMode(),renderBoard();return}let db=null,user=null,room=null;try{[db,user,room]=await Promise.all([cl.use("db"),cl.use("user"),cl.use("room")])}catch{}if(NET.db=db,NET.user=user,NET.room=room,user)try{NET.uid=await user.id()}catch{}if(db&&NET.uid){try{const sn=await db.doc(`data/users/${NET.uid}/save`).get();if(sn.exists){const d2=sn.data()||{};let c=null;try{c=JSON.parse(d2.v)}catch{}if(c&&typeof c.money=="number"&&(BOOT_EMPTY||(+d2.t||0)>=(+save.t||0))){save=Object.assign(fresh(),{rel:0},c),save.t=Math.max(+c.t||0,+d2.t||0),normalizeSave();try{nkWriteLocal(KEY,JSON.stringify(save))}catch{}typeof sel<"u"&&(!save.unlocked.includes(sel.ch)||!ROSTER.includes(sel.ch))&&(sel.ch="hanlap");try{renderHub()}catch{}}}NET.cloud="on"}catch{NET.cloud="off"}NET.loaded=!0;try{user&&user.can&&await user.can("data.write")===!1&&(NET.canWrite=!1,NET.cloud="ro")}catch{}NET.canWrite&&NET.cloud==="on"&&(cloudSave(),pushBoard()),initChat(db);try{db.collection("players").limit(200).onSnapshot(qs=>{NET.board=qs.docs.map(d2=>Object.assign({id:d2.id},d2.data())),renderBoard()},()=>{})}catch{}}else NET.db=null;if(room)try{room.onPeers(()=>updLobbyNet(),()=>{NET.room=null,renderMode()}),setLobbyPresence()}catch{NET.room=null}state==="lobby"&&(fitBudget(),renderLobby())})();
 (async()=>{try{
