@@ -341,3 +341,76 @@ Theo chỉ thị cuối: chỉ nội dung ma mới, lối chơi/menu/cổng/HUD/
 - Chặn thoát khi chưa đủ ba tu sĩ giữ pattern toast có tên khu như nhánh cổng khác; không tạo component mới.
 - Chỉnh comment dung lượng ảnh sang85.211byte sau cleanup. Không thay asset hay số chiến đấu.
 Commit game kiểm câu chữ:64e0adc671f672faec4ab042f1f79583e3437f59; blobeb36ba2e84638ef9d2e676b3fa59260caf4e117c.22 script kiểm cú pháp đạt, mã trước HTD_CONFIG giữ nguyên từng ký tự so với bản đã triển khai trước đợt polish. Nguyên tắc chung cho các đợt sau được ghi nhận, KHÔNG triển khai thêm bí cảnh nào ở đợt này.
+
+
+## PHỤ LỤC v17 · 09/12/2026 — HTĐ: hoạt họa nội bộ, boss nguồn và điểm giàu
+
+### Phạm vi / nền vá
+- Chỉ Huyền Thiên Điện (ma), hình/loot/quái của khu này. Không mở năm bí cảnh còn lại. Không sửa game/, domain ngoài GitHub Pages, Firebase, thanh toán hay tạo nick QA.
+- Đọc Git Data API trees/main?recursive=1 → git/blobs base64 trên HEAD37c4e5c899b03dfe390d41887c576d371900b1f0 trước sửa; game blobeb36ba2e84638ef9d2e676b3fa59260caf4e117c đúng commit64e0adc671f672faec4ab042f1f79583e3437f59. Kiểm lại trước commit không có thay đổi game chen vào; mỗi lượt hoàn thiện dựa trên blob vừa commit, không ghi đè bản mới của người khác.
+- Code trước HTD_CONFIG và sau phần visual ma giữ nguyên (so ký tự sau chuẩn hóa CRLF). Chỉ thay HTD_CONFIG.drop/redMul, htdLoot và bộ visual/populate riêng ma; hook drawEnemy đã có từ v16, không sửa nhánh vẽ hai khu cũ.
+
+### Verify bốn phản hồi (không suy diễn trải nghiệm thành số liệu)
+1. **Animation có lỗi nhịp thật**, nhưng không phải hoàn toàn thiếu code đổi frame. v16 htdDrawCult lấy hai frame walk, nhân (e.anim||G.time) thêm7; trong khi updEnemy đã tăng e.anim theo dt×8 lúc đi (và dt×14 khi lao). Thành56 lần chọn frame/giây với modulo2, bước chân quá nhanh, có thể alias/đứng pha ở28fps; nhánh đánh lại nhân10. Quái HQ cũ dùng đồng hồ G.time theo giây, drawChar cũ dùng floor(anim) mà không nhân thêm như vậy; nhân vật mới nhận thời gian ms của clip. Không khẳng định đây là đo FPS iPhone của chủ. Kiểm pixel sheet cũ cho18cặp walk đều có khác pixel, nên **không đổ lỗi hai ảnh giống hệt**. ART_MAN hiện hành chỉ có _w_D0..3 cho sáu lớp; ghi chú walk4/8frame ở phụ lục v16 không mô tả đúng bộ key nguồn hiện tại. V17 bỏ hẳn sheet đó.
+2. **Boss dùng hình cũ: đúng**. QT.htd_boss trước đây pix:wraith, ps1.75. Nay dùng boss3 của pham-nhan-tu-tien, chính e.spr mà nguồn chọn cho tier2/Huyền Âm; không dùng sáu lớp nhân vật trẻ làm lão tổ. Đã bỏ descriptor wraith của riêng boss. Không đổi bossTick, hurtP/hurtE, HP2300, AP150, dmg34, speed132, 4chiêu, rage<40%, hồi chiêu hay hitbox.
+3. **Thêm quái: yêu cầu nội dung mới**, không phải khẳng định lỗi. Băng Hồ và Dung Nham Cự Nhân có đủ walk0..3/atk0..3 trong ART_MAN, giữ nguyên tên nguồn; không dùng lại sáu lớp tu sĩ làm quái.
+4. **“Ít quái/đồ hiếm hơn”: chỉ đúng một phần theo code.** Mẫu100map v16: ma37–48địch, TB43,76; dam32–42, TB36,27. Đây là đầu trận, không phải tổng quái cả lượt. Huyết Ảnh có5điểm Huyết Linh Chi, dị tượng/Huyết tế đàn, nhánh tiếp viện sdTick (mốc50/70/87% thời lượng; chu kỳ30/22/16s, số2/3/3, còn điều kiện gần/boss/ô trống) và các nguồn thưởng phụ; ma chỉ2hàn diễm, không có tương đương những cụm quý này. Mỗi ô thường không buff, nhánh Vàng+Đỏ+Hỗn Độn của ma cũ6,9125% vốn lớn hơn dam6,3825%; vì vậy không ghi sai thành tỉ lệ ô thấp hơn. Không bảo đảm tổng loot thực nhận bằng xác suất ô: còn đường đi, giao chiến, dị tượng, túi, giám định và thoát trận.
+
+### Sáu tu sĩ: nhân vật + skin Tiên Kiếm theo chỉ thị mới nhất
+| Vị trí trong mảng sáu tu sĩ sau sinh map | Hình nội bộ |
+|---|---|
+|0|Lăng Phong gốc (hanlap)|
+|1|Lôi Vân Tử (loivan)|
+|2|Uyển (uyen)|
+|3|Hỏa Điệp (hoadiep)|
+|4|Lăng Phong · Bạch Y Kiếm Tiên (bachy)|
+|5|Lăng Phong · Huyết Y Ma Tôn (huyety)|
+- Chỉ hình, không gán lại e.ch, bname/BOTNAMES/Hàn Mặc, HP, tốc độ, gear, AI/vai chiêu hoặc vị trí. Việc vị trí có hình khác vai chiến đấu là chủ đích skin-only, không tự thêm chiêu cho Hỏa Điệp.
+- Dùng ntBody/HLART.body, uyBody, hdiBody và hiệu ứng ngoại trang SKINFX vốn có. Đi/đứng/đánh chọn run/idle/basic hoặc atk đúng API nhân vật. Hướng và lật trái theo bộ gốc; Thanh Trúc/Lăng Phong HD vốn là bộ trái/phải, không bịa khung lưng chưa có. Giữ hướng nhớ riêng từng tu sĩ, hoàn trả TT.lr của context để không nhiễm hướng nhân vật chơi.
+- htdMotion đo dịch chuyển thật, đồng hồ giây delta≤.12, reset clip khi đổi trạng thái; không dùng e.anim làm giây. Uyển/Hỏa Điệp dùng pha chân theo quãng đường/STR gốc. Đánh cho phép clip đi tới khung cuối (Lôi Vân: mốc404ms; Thanh Trúc: mốc450ms), không kẹp380ms. Không đổi thời điểm gây sát thương.
+- Giữ tên/HP/AP, telegraph/hit-flash/botDraw/weapon của renderer chung. Không đọc hoặc thay ngoại trang đang mặc trong save người chơi.
+- Bỏ mọi tham chiếu runtime và đã xóa lac-gioi-2d-client/htd-cultists-pnt-v16.png bằng Delete file web; lịch sử phụ lục cũ không xóa.
+
+### Boss/quái: nguồn và sheet nhỏ
+- Boss: https://github.com/wiisaymem/pham-nhan-tu-tien/blob/cdc3f0ec55a50ad26f4d7c11ac4f3afbd58a55b5/index.html . Trích ma trận kf/Mf/vf + Tf/wf và palette Sf.boss3 của Un('boss3'), không mang toàn bộ game nguồn. Lão tổ áo tím đen/mặt xám/ma quang tím. Nguồn có3frame xuống,3lên,2ngang; trái lật ngang. Không có clip đánh riêng trong bộ này: v17 cho chuyển động7fps khi đi/ra chiêu, giữ telegraph4chiêu để thể hiện đánh, không nhận là có frame tấn công nguồn. Khi ảnh chưa sẵn sàng dùng pixel boss3 nội bộ tương ứng, **không wraith**.
+- Quái: https://github.com/wiisaymem/pham-nhan-truyen/blob/48b0a16d2813c8ee858c808d78ee512547eb082a/js/quaimap.js ; tọa độ js/art.js, cách cắt js/render.js, ảnh assets/atlas.webp2048×4930. Prefix e_banghoho/e_dungthach, mỗi loại8frame (4đi+4đánh).
+- Ghi chú gốc art.js: “sprite tạm (đổi màu từ Vùng Thả Dù) — tạo bởi tools/build_atlas.py”; quaimap.js còn ghi hình Google Flow/tools/art_src/m_*.png. Chép ghi chú để minh bạch, không tự khẳng định giấy phép bên thứ ba.
+- Không đưa atlas5,4MB vào repo. Ảnh trung gian của công cụ bị thu nhỏ; tọa độ được quy đổi theo kích thước thực so2048×4930, không tuyên bố trích nguyên độ phân giải. Boss dựng trực tiếp từ pixel nguồn; quái chuẩn chân theo ax/ay, scale xuất2,3, không lấy ma trận AI/chỉ số nguồn.
+- PNG mới lac-gioi-2d-client/htd-creatures-v17.png **768×288,38.297byte**,3hàng×8ô96px; hàng0Băng Hồ,1Cự Nhân,2boss D0..2/U0..2/R0..1. Matte magenta làm sạch một lần khi nạp canvas (~0,844MiB RGBA), không quét pixel mỗi frame. Bỏ đường kẻ dư ở rìa frame; request cùng origin ?v=17. Upload files web giữ PNG. Mất ảnh có fallback hình cơ sở để không có địch vô hình; không đổi collider.
+
+### Quái thêm — số TỰ CÂN ĐỐI, không phải số nguồn
+| Quái / sprite | HP | dmg cơ sở → raw trước AP (M.dmgMul1,45) | px/s | wind / cd | reach / bán kính cơ sở |
+|---|---:|---|---:|---|---|
+|Băng Hồ / e_banghoho|150|15→21,75; nếu nhánh vồ tiger×1,5:32,625|142|.42s/1.25s|50/16|
+|Dung Nham Cự Nhân / e_dungthach|260|22→31,9|96|.55s/1.5s|60/20|
+- Dùng AI tiger/guard của Tiên Kiếm, không nhập AI nguồn. Không AP/áo/vũ khí/túi riêng, nên không vô tình nhân EW vũ khí lên dmg. mobScale.8 và cách tính r hiện có giữ nguyên. Drop theo bảng tiger/guard của HTĐ.
+- Mẫu Kim Đan gốc125/125/110/100+36HP=161/161/146/136HP; đồ tím đúng dòng, không giả định save chủ. Đòn thường kỳ vọng theo engine bốn mẫu khoảng83,03/71,17/58,42/49,29DPS trước giáp. HP150/260 là khoảng1,8–3,0s /3,1–5,3s trúng liên tục, không phải đo trận thật. Tốc142/96 thấp hơn mẫu người chơi190–224,2; nhóm canh vẫn cần né và hồi. Không tăng boss/tu sĩ để bù mật độ.
+
+### Ba điểm giàu / bảng cũ → mới
+- Chọn3trong4góc (ưu tiên xa spawn), trên ô clearAround, floor0, tileReach khi mật thất đóng; xa spawn>7ô, xa cửa>4ô, xa các rương nền>3ô, cách nhau>12ô, cách hàn diễm≥3ô. Vì vật cản ngẫu nhiên, tọa độ thực là ô hợp lệ gần góc, không hứa cố định mọi seed. Không di chuyển tu sĩ cũ.
+- Mỗi điểm:2Bảo hạp(vault)+1Hộp ngọc(safe), mỗi hộp4món từ htdLoot tương ứng, mul1,3. Ô đầu của safe thay bằng **1món đỏ r5** chọn trong đúng HTD_TABLES.vault (phoenix/dragon/lotus), không chèn đồ khu khác. Tổng9hộp/36ô, trong đó3ô đỏ bảo đảm; không phải thêm36món ngoài số đã đếm. Cộng2hàn diễm là5món r5cố định nếu thu/nhặt được, chưa tính rương boss/roll khác; Huyết Ảnh còn có thưởng phụ nên không gọi đây là bảo đảm lợi nhuận bằng nhau.
+- Mỗi điểm3quái mới canh trong bán kính1,5–3,5ô, trên ô đi được/không trùng địch. Thêm bù tuần tra tới mục tiêu≥52địch đầu trận khi có ô hợp lệ; không rải mọi nơi đều có loot đỏ. Lục/nhặt qua conts, tên hộp/toast/giám bảo/bag/chết-thoát chung, không UI popup mới.
+
+| Hạng mục HTĐ | v16 → v17 | Lý do / đối chiếu Huyết Ảnh |
+|---|---|---|
+|Mật độ đầu trận mẫu|37–48(TB43,76/100) →52–59(TB53,36/100bản cuối)|Thêm9quái canh +bù tới52; mẫu không phải giới hạn toán học mọi seed. Dam32–42(TB36,27), nhưng có tiếp viện theo thời gian|
+|Tu sĩ / boss / hàn diễm|6/1/2 →giữ nguyên|Không thay tiến trình/hp2300|
+|Nhóm hộ pháp trung tâm nền|HTĐ6,dam5 →giữ nền; thêm3nhóm canh kho|Nền:3+extraGuards+1 ngoài; HTĐextraGuards2,dam1|
+|Scav xa/nhà canh/thú nền|xa2–3; nhà.60 vs dam.45; thú.55 vs dam.42 →giữ|Không báo HTĐ nền ít hơn; tăng có chủ đích ở điểm khám phá|
+|Điểm quý tập trung|0 →3,9hộp,3món đỏ cố định|Bù thiếu so5điểm Huyết Linh Chi/dị tượng của dam|
+|drop|1,25→1,6|HTĐ riêng, cùng balLuck có cap engine2,5|
+|redMul|.48→.55|Tăng nhẹ nhánh đỏ, không đổi bảng/giá vật phẩm|
+|Vàng/Đỏ/Hỗn Độn mỗi ô thường, không luck/pet/mul|6,25%/.6%/.0625% →8%/.88%/.08%|Tổng6,9125→8,96%; dam5,75/.575/.0575 tổng6,3825; Huyết Nguyệt×1,4 tổng8,9355 khi cùng giả định khác|
+|Ngọc nhánh riêng mỗi ô|.5%→.64%|Không gộp nhầm vào ba nhánh trên|
+|Rương boss mul2|13,825%→17,92% tổng ba nhánh/ô|Tỉ lệ ô, không phải tỉ lệ cả lượt có món quý|
+|Huyền Thiên đỉnh ở bảo rương|15%→15%|Đặc trưng nguồn giữ nguyên|
+|Phí/cổng/thời lượng/nguy hiểm|1M LT/Kim Đan3+/900s/6HPs hàn diễm/4HPs nham →giữ|Không thay hai khu cũ hoặc kinh tế chung|
+- Số tỉ lệ ở bảng là nhánh roll, trước các giả mạo/giám định và điều kiện mang ra. Buff luck/pet, mul của loại rương và các nguồn thưởng ngoài roll có thể thay kết quả thực tế. Không tuyên bố mọi trận HTĐ phải rơi nhiều hơn mọi trận dam.
+
+### Kiểm / triển khai
+- 22script inline kiểm cú pháp trước mỗi commit game;2script trang chủ đạt. Dán CodeMirror bằng web sau lấy blob, copy ngược toàn editor khớp bản vá khi chuẩn hóa CRLF, không REST POST. Bump nút Vào Game gốc sang lac-gioi-2d-client/?v=17; tham chiếu PNG nội bộ ?v=17, không còn tham chiếu sheet cũ.
+- Harness tách hàm thật bằng AST, không DOM/cloud/save thật; stub mái/ảnh và hệ ngoài hình học.100map bản cuối:0lỗi,6tu sĩ/6hình khác,2hàn diễm,1boss2300,2cửa,3điểm/9hộp; các mục tiêu/quái mới reachable khi mật thất đóng.20map bổ sung kiểm mỗi cụm có≥3quái mới canh:0lỗi. Mẫu đầu bản cuối52–59địch,9–15quái mới; số mẫu không phải phạm vi tuyệt đối.
+-96ca6hình×4hướng×4FPS(28/30/60/120) đi/đánh, clip tới>450ms:0lỗi;3.600ca chỉ số frame boss/quái trong bounds. Kiểm hướng nhớ riêng và hoàn trả cache người chơi. Hai khu cũ cho grid/floor/địch/loot/cửa giống hệt trước/sau trên10seed/khu; không chỉnh nhánh của chúng.
+- Gate fixture dùng gateErr/gateOk/killsOk/cost thật, chỉ stub đầu vào:realm2chặn,3/4/9cho; cảpháp khí/pháp y r2chặn,r3/r4cho;2killschưa mở,3killsmở;chi phí1.000.000LT,900s. Không giả làm test đăng nhập/chơi trọn trận.
+- PNG commit a894d5c0dd0bdc5b5d26d7eb4c24aea75b935728; homepage9ad5cf0bc8d0c5b8f2a8111b2f41ae654506e3e8; xóa sheet cũa511257fd5f906fb21d41d4aea23493d916c3487. Các hash game cuối, PATCHES và kết quả byte live được ghi trong báo cáo nghiệm thu sau build (không ghi trước kết quả chưa thấy).
+- Cần xem thực trên iPhone390px: sáu dáng/ngoại trang, chân bước/đòn đánh/lật trái, tên-HP/telegraph không che nhau; boss áo tím đen thay wraith; hai loài băng/nham; khám phá3cụm kho; FPS khi đông; hạ3tu sĩ rồi thoát, boss và hàn diễm, xoay/app nền/quay lại. Đây là cảm giác/độ đẹp/hiệu năng thực máy, không giao chủ làm lại phép cân số. Không dùng nick QA hay sửa save thật để kiểm.
