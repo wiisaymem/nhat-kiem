@@ -77,3 +77,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Chặn game khi thiếu phiên hợp lệ hoặc thiếu cả save và lựa chọn lần đầu.
 - Xoá tiến trình theo UID và phiên hiện hành, đăng xuất về trang chủ; tài khoản không còn save được hiện lại onboarding.
 - Nút Vào Game dùng `?v=14`; giữ nguyên tuning 08/12.
+
+
+### Phụ lục 09/12/2026 — v15: Xoá nhân vật và tài khoản
+
+- Xác nhận hai lần; kiểm SID, xoá save/Thiên Bảng/phiên trong cùng transaction, dọn local rồi xoá Firebase Auth. Nếu cần đăng nhập lại, nhập mật khẩu ngay trong game; lỗi sau khi xoá cloud được báo riêng.
+- Trang chủ mở form đăng ký sau khi xoá thành công; nút Vào Game dùng `?v=15`.
+- Rules cho chủ UID xoá save, Thiên Bảng và phiên của chính mình. Chủ đích chấp nhận DELETE rồi CREATE lại dòng điểm của cùng UID; kiểm tra điểm không giảm vẫn áp dụng cho UPDATE dòng hiện có. Không dùng backend riêng hay nâng gói.
