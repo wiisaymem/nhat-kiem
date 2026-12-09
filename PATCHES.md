@@ -70,3 +70,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Sau khi đăng ký, nick mới chưa có save đặt đạo hiệu và chọn một trong bốn nhân vật ngay trên trang chủ. Save cũ và nhập save giữ nguyên ưu tiên.
 - Game nhận lựa chọn một lần theo UID, dùng save mới của game và điền nick, ch, hlSeen; không dùng tên mặc định. Có thể đổi nhân vật trong mục Chọn nhân vật.
 - Nút Vào Game dùng ?v=13; không đổi tuning 08/12.
+
+### PHỤ LỤC 09/12/2026 — v14
+
+- Cân khung bốn hình chọn nhân vật theo vùng pixel nhìn thấy, giữ tỉ lệ gốc.
+- Chặn game khi thiếu phiên hợp lệ hoặc thiếu cả save và lựa chọn lần đầu.
+- Xoá tiến trình theo UID và phiên hiện hành, đăng xuất về trang chủ; tài khoản không còn save được hiện lại onboarding.
+- Nút Vào Game dùng `?v=14`; giữ nguyên tuning 08/12.
