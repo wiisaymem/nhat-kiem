@@ -414,3 +414,35 @@ Commit game kiểm câu chữ:64e0adc671f672faec4ab042f1f79583e3437f59; blobeb36
 - Gate fixture dùng gateErr/gateOk/killsOk/cost thật, chỉ stub đầu vào:realm2chặn,3/4/9cho; cảpháp khí/pháp y r2chặn,r3/r4cho;2killschưa mở,3killsmở;chi phí1.000.000LT,900s. Không giả làm test đăng nhập/chơi trọn trận.
 - PNG commit a894d5c0dd0bdc5b5d26d7eb4c24aea75b935728; homepage9ad5cf0bc8d0c5b8f2a8111b2f41ae654506e3e8; xóa sheet cũa511257fd5f906fb21d41d4aea23493d916c3487. Các hash game cuối, PATCHES và kết quả byte live được ghi trong báo cáo nghiệm thu sau build (không ghi trước kết quả chưa thấy).
 - Cần xem thực trên iPhone390px: sáu dáng/ngoại trang, chân bước/đòn đánh/lật trái, tên-HP/telegraph không che nhau; boss áo tím đen thay wraith; hai loài băng/nham; khám phá3cụm kho; FPS khi đông; hạ3tu sĩ rồi thoát, boss và hàn diễm, xoay/app nền/quay lại. Đây là cảm giác/độ đẹp/hiệu năng thực máy, không giao chủ làm lại phép cân số. Không dùng nick QA hay sửa save thật để kiểm.
+
+
+## PHỤ LỤC v18 — 09/12/2026: vá khẩn vào Huyền Thiên Điện và thứ tự thu phí
+
+### Lỗi gốc đã tái hiện
+- `startRaid` gọi `genMap()` trước khi khởi tạo `P` và `G`. Hook v17 gọi `htdV17Populate(sp)` ngay trong `genMap`; dòng `G.htdRich=rich` vì thế ghi vào `G` chưa tồn tại ở lần vào đầu, gây lỗi Safari `undefined is not an object (evaluating 'G.htdRich=rich')`. Nếu đã có trận trước, dòng này có thể ghi nhầm G cũ rồi bị G mới ghi đè.
+- Trước: `G.htdRich=rich;`. Sau: bỏ phép gán thừa, không tạo G giả, không nuốt lỗi bằng try/catch. Không có nơi đọc `G.htdRich`; mã cụm vẫn nằm ở `conts[].htdRich`. Giữ nguyên ba cụm, mỗi cụm hai vault + một safe, chín hộp/36 ô loot, ba ô đỏ bảo đảm và logic quái canh v17.
+
+### Thu phí sau sinh map — chỉ HTĐ
+- Trước: `save.money-=spent`, tiêu trang bị/thuốc, tăng raids và `persist()` đều xảy ra trước `genMap()`. Chủ game xác nhận ba lần bấm v17 đều crash và vẫn bị trừ. Đây là lỗi thứ tự có thật, không phải chỉ lỗi nhãn tiền.
+- Sau: với `sel.map==="ma"`, `htdPrepareRaidMap(mpj)` chạy sau kiểm cổng và trước trừ tiền/tiêu đồ/lưu. Helper giữ nguyên nhánh solo và nhánh seed/spawn multiplayer của engine. Map/spawn thành công được dùng lại đúng một lần; không sinh lần hai. Lỗi sinh map được ném lại để báo lỗi, đồng thời khôi phục M/LB/curBless trước đó; chưa thu tiền/chưa consume/chưa persist. Phí cơ bản không đổi 1.000.000 LT; không thay mô hình phí multiplayer có sẵn.
+- Chặn gọi vào HTĐ thêm khi `state==="raid"`. Tắt auto-retry riêng HTĐ ở `#hbGo`; hai khu cũ giữ nguyên nhánh retry và thứ tự vào trận cũ. Không thay số tiền của bất kỳ save nào.
+- Hai lời gọi tileReach của phần bổ sung riêng HTĐ đổi `true` thành `false`: tham số true cho phép đi xuyên ô5/cửa mật thất đóng. Nay cụm mới, quái mới và điểm hàn diễm chọn theo đường đi khi cửa đóng. Không sửa thuật toán/nhánh sinh hai khu cũ.
+
+### Điều tra 158k / khoản thiếu 17 triệu — không khẳng định lịch sử chưa đọc
+- Save local nhận money kiểu number rồi Object.assign, HUD `#hbMoney` dùng `fmtC(save.money)`; kiểm phí dùng cùng `save.money` và `cost()`. fmtC chia triệu thành `tr`, không bỏ phần triệu: 17.158.000 thành khoảng `17,2 tr`; 158.000 thành `158k`. Không tìm thấy lỗi v17 cắt hàng triệu ở đường này. Nhãn 158k phản ánh giá trị runtime đang đọc, không phải xác nhận số dư cloud hay tài khoản cụ thể.
+- Tìm thấy đường gọi lặp thật: fail() của nút sảnh `#hbGo` tự gọi lại `#deploy.onclick()` một lần khi lỗi trước state raid. V17 có thể thu hai lần cho một lần bấm. Một handler `#deploy.onclick` và các nút chuyển tiếp đã được rà; không tìm thấy bằng chứng đăng ký đôi giải thích riêng khoản thiếu.
+- `cost()` còn cộng đồ phải mua, thuốc thiếu, bảo hiểm, chúc phúc; không được đồng nhất mọi lần trừ với đúng phí cổng. Ba lần bấm được xác nhận có thể dẫn tới tối đa sáu phí cơ bản do retry, nhưng chưa chứng minh nguyên nhân toàn bộ 17.000.000 LT. V16 cũng có fee1.000.000, thu trước genMap và retry này (đọc blob eb36ba2e84638ef9d2e676b3fa59260caf4e117c); chưa có số lần test v16 được xác nhận. Không kết luận 14+3 hay 17 lần vào. Không truy cập/chỉnh save thật hoặc Firebase, không hoàn tiền tự động.
+
+### Rà v17 và kiểm logic trước commit
+- Rà htdLoadV17, htdMotion, htdSpriteFrame, htdDrawCult (ntBody/HLART/UYH/HDI), boss3, htdNewMob, vault population, htdLoot và các hook. Các G.time còn lại nằm trong đường vẽ sau khởi tạo trận; các object ảnh/descriptor/avatar được tạo trước khi dùng. Không tìm thấy thêm phép ghi G trong sinh map theo pattern lỗi này. Không thay PNG hoặc chỉ số/loot đã duyệt; fallback hình vẫn giữ nguyên. Đây là rà mã và fixture, không phải tuyên bố đã chạy Safari iPhone thật.
+- 22 script inline game kiểm cú pháp; bản copy ngược từ CodeMirror khớp bản vá khi chuẩn hóa CRLF/LF trước commit. Không REST POST; commit bằng web editor trực tiếp main.
+- Harness tách hàm thật, dùng save giả và stub DOM/ảnh/bonus/persist, không tài khoản QA/cloud/save thật. Tái hiện v17 lỗi ghi htdRich trên G undefined; bản sửa đi qua bước này tới tạo P/G.
+- 100 seed HTĐ: 0 lỗi các điều kiện 6 tu sĩ/6 skin, 1 boss2300HP, 2 hàn diễm, 2 cửa, 3 cụm/9 hộp; hộp mới/điểm hàn diễm/cửa/quái mới reachable khi mật thất đóng. Đây là kiểm logic mẫu seed, không bảo đảm mọi seed có thể có.
+- Fixture entry dùng prefix startRaid thật tới gán G, selection đã chuẩn hóa, stub các phần DOM/bonus: genMap ném lỗi thì JSON save giả không đổi (tiền/gear/raids), persist0; thành công với đồ đã sở hữu và không extras thì 5M→4M, gen1/persist1/raids1, G tạo thành công, solo900s. Gọi tiếp khi đang raid không thu thêm. Nhánh mpj cũng gen1/persist1 trong fixture, không phải kiểm multiplayer live.
+- Fixture cổng: realm2 bị chặn, realm3 đạt; vũ khí r2/áo r1 không đạt, vũ khí r3/áo r3 đạt; 999.999 LT bị chặn không gen/persist; 0 hoặc2 botKills không thoát, 3 đạt.
+- Hồi quy hai khu cũ 10 seed/khu: grid/floor/enemy/loot/exit snapshot bằng nhau trước/sau trong harness dùng cùng stable insertion sort xác định. Lý do ổn định sort trong harness: comparator gốc `.sort(()=>Math.random()-.5)` không nhất quán, native engine có thể dùng số lần so sánh khác dù cùng seed. Không đổi Array.sort hay thuật toán sort trong game triển khai. Stub mái/ảnh và hệ ngoài hình học như mô tả trên; không nhận là test render/iPhone end-to-end.
+
+### Triển khai và phạm vi
+- Game commit: 43f4914d603e9e872d841cd46a4cd3ffa235e2a5; blob78954e3ed1f3c4bec47f13e942467adc7c571c78, 2.323.238 byte. Nội dung đọc lại từ Git blob khớp bản vá sau chuẩn hóa xuống dòng; byte live/Pages phải kiểm riêng sau build.
+- Trang chủ gốc đổi nút Vào Game sang `lac-gioi-2d-client/?v=18`. PNG `htd-creatures-v17.png?v=17` giữ nguyên vì ảnh không đổi. Phụ lục này nối tiếp, không xóa lịch sử cũ.
+- Không sửa `game/`, domain khác, bí cảnh khác, thanh toán, Firebase hoặc save người chơi. Cần chủ thử lại iPhone/Safari: tải v18, vào HTĐ, kiểm tiền trước/sau đúng phí+extras đã chọn, đi ba cụm, thoát sau ba tu sĩ. Không bấm lại nhiều lần nếu còn lỗi; ghi số dư và lỗi để đối chiếu, không suy diễn số lượt từ chênh lệch tiền.
