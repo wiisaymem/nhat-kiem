@@ -923,9 +923,9 @@ Object.assign(QT,{
  htd_guard:{n:"Hộ pháp",base:"guard",pix:"wraith",ps:1.2,sz:140,hp:1,pc:["100,190,255","220,245,255"],fx:"water"},
  htd_slime:{n:"Yêu linh",base:"slime",pix:"swarm",ps:.8,sz:100,hp:1,pc:["100,190,255","220,245,255"],fx:"water"},
  htd_snake:{n:"Mãng xà",base:"snake",pix:"serp",ps:1,sz:100,hp:1,pc:["100,190,255","220,245,255"],fx:"water"},
- htd_boss:{n:"Huyền Âm lão tổ",base:"boss",pix:"wraith",ps:1.75,sz:230,hp:1,pc:["120,190,255","230,245,255"],fx:"water"}
+ htd_boss:{n:"Huyền Âm lão tổ",base:"boss",sz:154,hp:1}
 });
-// TỰ CÂN ĐỐI presentation only: HQ wraith scale 1/1.2/1.75, swarm .8, serp 1;
+// v17: boss uses the source boss3 pixel sheet; existing HTD mobs keep HQ visuals.
 // blue hue +175deg. Tiger retains Tiên Kiếm's existing Hổ tinh sprite.
 {const old=drawQuaiThu;drawQuaiThu=function(e,flash){if(!e.htd)return old(e,flash);ctx.save();if(!flash)ctx.filter="hue-rotate(175deg)";try{return old(e,flash)}finally{ctx.restore()}}}
 {const old=mkEnemy;mkEnemy=function(x,y,type){
