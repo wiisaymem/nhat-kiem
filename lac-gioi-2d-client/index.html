@@ -1051,11 +1051,11 @@ function htdDrawCult(e,flash){
  if(e.type==='cult'){
   const [kind,outfit]=HTD_AVATARS[Number.isInteger(e.htdSkin)?e.htdSkin%6:0],fy=e.y+3*PX;
   const act=a.attacking?(kind==='hanlap'||kind==='loivan'?'basic':'atk'):a.moving?'run':'idle';
-  const ms=a.attacking?Math.min(a.ms,380):a.ms,wk=e.wk||'club',behind=a.dir==='up';
+  const ms=a.attacking?Math.min(a.ms,620):a.ms,wk=e.wk||'club',behind=a.dir==='up';
   let wa=e.ang+.9;if(e.wind>0)wa=e.ang-1.4;else if(e.lungeT>0)wa=e.atkAng+1.2-e.lungeT/.14*2.6;
   const weapon=()=>WLINE.test(wk)?botWeaponDraw(e,behind?'back':'front'):drawWeapon(wk,e.x,e.y,wa);
   if(behind)weapon();
-  if(kind==='hanlap')ntBody(ctx,outfit,e.x,fy,a.dir,act,ms,flash,a.moving,G.time,1);
+  if(kind==='hanlap'){const tt=window.TTART&&window.TTART.TT,lr=tt&&tt.lr,prior=lr&&lr.get(ctx);if(a.dir==='left'||a.dir==='right')e.htdFacing=a.dir;const face=e.htdFacing||(Math.cos(e.ang)<0?'left':'right');try{ntBody(ctx,outfit,e.x,fy,tt&&!tt.off?face:a.dir,act,ms,flash,a.moving,G.time,1)}finally{if(lr){if(prior)lr.set(ctx,prior);else lr.delete(ctx)}}}
   else if(kind==='loivan'){lvDrawDrums(ctx,e.x,fy-40,1,G.time,a.attacking?.5:0,wRank(wk));if(window.HLART)window.HLART.body(ctx,e.x,fy,a.dir,act,ms,flash,'loivan')}
   else if(kind==='uyen'){const old=UYH.wph;UYH.wph=a.moving?Math.floor((e.htdWalkDistance||0)/UYH.STR*8)%8:null;try{uyBody(ctx,e.x,fy,Math.cos(e.ang)<0?'left':'right',act,ms,flash)}finally{UYH.wph=old}}
   else {const old=HDI.wph;HDI.wph=a.moving?Math.floor((e.htdWalkDistance||0)/HDI.STR*8)%8:null;try{hdiBody(ctx,e.x,fy,Math.cos(e.ang)<0?'left':'right',act,ms,flash)}finally{HDI.wph=old}}
