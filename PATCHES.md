@@ -289,3 +289,44 @@ Dmg dưới đây là raw trước a4/giảm khác, không huyết nguyệt. M.d
 - Kiểm cú pháp22script inline game; comment audit không đổi executable code. Gate thật gateErr/gateOk: realm2 chặn,3/4/9 cho realm; cả weapon/armor r2 bị từ chối, r3 được. Fixture adapter kiểm đúng1m, thiếu tiền chặn,2kills chưa thoát/3kills được; tách bạch fixture với kiểm gate nguyên hàm.
 - Geometry100map như trên; bộ kiểm trước đó130map vẫn là kết quả ở phụ lục trước. Rà bảng số bằng các phép tính JS; chạy hurtP thật trong harness không DOM/cloud để kiểm AP/HP. Không đăng nhập, không QA, không thay Firebase/save. Browser live không nạp Firebase (typeof firebase undefined); không tuyên bố đây là full trận chơi tự động.
 - Phần cân bằng do Boba tự chốt theo rà này, không giao chủ làm lại. Phần chủ chỉ cần xem trên iPhone390px: cảm giác joystick/cast/né, độ rõ telegraph/tên/HP, đẹp và hiệu năng; nếu khác mô hình thực tế có thể tinh chỉnh ma tiếp theo phản hồi. Link vẫn ?v=16; khi deploy dùng cache-buster để đối chiếu byte.
+
+
+## PHỤ LỤC v16 · 09/12/2026 — Huyền Thiên Điện: bố trí và sáu hình tu sĩ
+
+### Phạm vi chốt
+Chỉ khu ma (Huyền Thiên Điện). Pool sáu lớp mới + bốn nhân vật Tiên Kiếm là định hướng cho sáu bí cảnh MỚI; không rải vào hai khu cũ. Thất Tinh Môn và Huyết Ảnh Cấm Địa giữ nguyên, không thêm tu sĩ/đổi hình/đổi số liệu. Không mở năm bí cảnh còn lại.
+
+### Đối chiếu bố trí với hai khu cũ
+Đọc genMap, nhánh TRAM_V2/QT_ZONE và hqGen trong game hiện hành. Cả tuyến dùng lưới 3×3 khu, mỗi khu20×20 ô: bỏ khu xuất phát; khu kề nhẹ (1 Tà tu và0–2 quái nhỏ); khu xa tăng quái/tu sĩ; trung tâm có hộ pháp trong nhà và ngoài sân. Thất Tinh Môn bổ sung hộ pháp khu canh rương ở vùng cao, quần thể quái2–3 theo vùng và hệ số độ khó theo vùng. Huyết Ảnh chủ yếu chuyển hình/loại trên các vị trí sinh sẵn qua hqGen.
+Ma giữ bộ sinh này với config nguồn6 tu sĩ, extraGuards2, extraScav1; tu sĩ rải vòng qua vùng xa, không dồn cả sáu tại spawn. Boss canh rương ở vùng xa; bộ sinh gốc chủ động cách cửa thoát>420px. Hai điểm hàn diễm có thêm hộ pháp canh điểm (ngoài khoảng an toàn spawn/cửa). Không ép thêm quái đứng đè cửa thoát vì lệch pattern an toàn của hai khu cũ. Kết luận: giữ bố trí hiện có, không thay vị trí/số lượng do đổi asset; mật độ cao hơn là config nguồn của ma. Nhánh ma riêng sửa blds2→blds cho hộ pháp trung tâm; không sửa nhánh khu cũ.
+
+### Nguồn và cách trích ảnh (không chép game/code nguồn)
+Repo thuộc chủ game: https://github.com/wiisaymem/pham-nhan-truyen — khảo sát ref48b0a16d2813c8ee858c808d78ee512547eb082a.
+Ảnh: assets/atlas.webp (2048×4930,5.410.528byte, blobfe509c0a1105f884f06b1723ef6d8594c6fa3618).
+Tọa độ: js/art.js, ART_MAN r:[x,y,w,h] và ww/wh/ax/ay; nhận diện lớp ở js/data.js, đối chiếu cách cắt ở js/render.js. Chỉ lấy ảnh và số đo cắt; renderer Tiên Kiếm tự viết lại.
+Ghi chú gốc art.js: **“sprite tạm (đổi màu từ Vùng Thả Dù) — tạo bởi tools/build_atlas.py”**. Ghi nguồn này để minh bạch, không khẳng định quyền của nguồn gốc ngoài lời ghi chú đó.
+Không đưa atlas5,4MB vào nhat-kiem. Công cụ lưu ảnh trung gian thu xuống851×2048; khi trích đã quy đổi tọa độ từ2048×4930 theo kích thước thực, chuẩn hóa chân tại(40,74) trong ô80×80. Có giảm độ nét do ảnh trung gian, cần xem cảm giác trên iPhone; không tuyên bố trích nguyên độ phân giải gốc.
+File mới duy nhất: **lac-gioi-2d-client/htd-cultists-pnt-v16.png**,960×480,72frame, **85.211byte sau làm sạch viền** (bản xuất đầu107.705byte). Upload files giữ PNG, không REST POST. Không chép nguyên atlas hay file JS của game nguồn.
+Bố cục6 hàng ×12 cột; mỗi hướng D/U/R lấy walk0,walk4,attack0,attack2. Idle dùng walk0, hướng trái lật R. Nguồn còn có idle/cast/hurt/die và8frame đi; bản nhẹ này không đưa toàn bộ vào. Nền magenta xuất ảnh được chuẩn hóa ở viền, rồi renderer xóa màu matte một lần khi nạp vào canvas960×480 (~1,84MB RGBA), không đọc/xử lý pixel mỗi frame. Một request ảnh cùng origin, fallback hình Tiên Kiếm nếu không nạp được.
+
+| Thứ tự tu sĩ sau sinh map | Lớp hình nguồn | Prefix | Dáng / hướng |
+|---|---|---|---|
+|1|Lâm Phong · Kiếm tu|lp|nam áo xanh/xám cầm kiếm; D/U/R, trái lật|
+|2|Tô Linh Nhi · Đan tu|ln|nữ áo hồng/xanh; D/U/R, trái lật|
+|3|Hàn Băng · Băng tu|hb|tóc trắng, áo xanh băng; D/U/R, trái lật|
+|4|Lôi Chấn · Thể tu|lc|nam lực lưỡng áo nâu; D/U/R, trái lật|
+|5|Mộ Dung Yên · Phù sư|md|nữ áo đỏ/cam; D/U/R, trái lật|
+|6|Bạch Hồ · Yêu tu|bh|tóc trắng, tai/đuôi hồ ly; D/U/R, trái lật|
+
+Các lớp trên chỉ là hình, **không thay tên hiển thị** BOTNAMES/Hàn Mặc, không buộc đổi e.ch/chiêu của sáu tu sĩ. Mỗi tu sĩ một hình, không trùng trong lượt. Boss Huyền Âm lão tổ giữ HQ wraith xanh lạnh ps1.75 của Tiên Kiếm: sáu lớp là các nhân vật trẻ/nữ/thú nhân, không có dáng lão tổ phù hợp; không ép lớp tóc trắng thành ông lão. Quái phụ giữ sprite Tiên Kiếm hiện hành.
+Hook htdDrawCult chỉ chạy e.htd && type cult && M===ma; bỏ qua thân cũ nhưng giữ ô tên/HP/AP, telegraph, hit-flash và botDraw của Tiên Kiếm. Hình đánh là phản hồi hoạt họa, không đổi hitbox/chiêu/timing AI. Không có buff/nerf do gắn hình.
+
+### Kiểm tra bổ sung
+22 inline script kiểm cú pháp đạt. Harness bộ sinh map thật (chỉ stub hình/terrain hiển thị) chạy thêm100 lượt: không lỗi,6 tu sĩ/6 skin khác nhau,2 hàn diễm,1 boss2300HP, hai điểm và cửa đều tới được khi phòng bí mật đóng; tổng38–50 địch.48 ca vẽ6skin×4hướng×đi/đánh đều trong bounds sheet,12 ca lật trái; nhánh ngoài ma không dùng renderer mới.
+Rà cân bằng giữ kết luận phụ lục trước: tuyến mục tiêu mô hình~705,43/900s, không phải chơi thực tế; không đổi HP/dmg/tần suất/loot/phí lần asset này. Hình preview390px là kiểm hình độc lập, không giả làm ảnh gameplay live. Browser chưa nạp được Firebase SDK nên chưa khẳng định chơi trọn trận/iPhone; phần chủ game còn xem là cảm giác điều khiển/đẹp/hiệu năng thực máy.
+
+### Dấu vết triển khai
+Bản thêm ảnh: b777e7156aef01141799b158df36be272da2b6e6.
+Gắn renderer riêng ma: a3a8e08db71aa4ed53da990f3163e86590740f61.
+Làm sạch matte, ảnh85.211byte: e3ecd49db0f29d7f50240623843d57057a4e6b12.
+Giữ link vào game ?v=16 (nút trang chủ đã bump ở3fde285e89f6fc9f134ad3a085377d0f1293696e). Kiểm Pages byte-for-byte được ghi trong báo cáo kết thúc sau khi build hoàn tất, không ghi trước kết quả chưa quan sát.
