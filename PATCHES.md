@@ -63,3 +63,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Tiên Kiếm yêu cầu có mạng; mất kết nối thì tạm dừng, không chơi offline.
 - Mỗi nick chỉ chơi một nơi; đăng nhập mới đẩy phiên cũ qua Firestore sessions.
 - Trang chủ có Thiên Bảng Top 10 theo điểm giảm dần; đọc công khai từ Firestore bxh.
+
+
+## 09/12/2026 — Tạo đạo hiệu trên trang chủ (v13)
+
+- Sau khi đăng ký, nick mới chưa có save đặt đạo hiệu và chọn một trong bốn nhân vật ngay trên trang chủ. Save cũ và nhập save giữ nguyên ưu tiên.
+- Game nhận lựa chọn một lần theo UID, dùng save mới của game và điền nick, ch, hlSeen; không dùng tên mặc định. Có thể đổi nhân vật trong mục Chọn nhân vật.
+- Nút Vào Game dùng ?v=13; không đổi tuning 08/12.
