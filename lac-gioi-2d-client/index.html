@@ -891,7 +891,7 @@ Màn ${innerWidth}×${innerHeight}×${(devicePixelRatio||1).toFixed(2)} · ${sta
    oi/yo/Es/Le, o1/Ot/lu/du/fu. Kd/Qd/Rd belong to Lạc Ma Cốc, NOT this map.
    Only source DATA is transcribed; implementation uses Tiên Kiếm's realtime engine.
    Old tram/dam configuration, rendering and drops are not modified here. */
-const HTD_CONFIG={"n":"Huyền Thiên Điện","fee":1000000,"desc":"Cung điện thượng cổ trôi giữa Vạn Tinh Hải, mỗi lần hiện thế lại khiến tu sĩ tranh đoạt đến chết. Dung nham chia điện làm hai: Liệt Hỏa đạo phía bắc thiêu đốt kẻ đứng sát dung nham, Huyền Băng đạo phía nam làm chậm thân pháp và giấu Lam Phách hàn diễm. Huyền Âm lão tổ trấn giữ, bảo rương của lão có thể chứa Huyền Thiên đỉnh. Sáu tu sĩ trấn giữ các lối đi. Phải hạ ít nhất 3 tu sĩ mới mở được truyền tống.","boost":1.3,"extraCont":1,"extraItems":1,"yard":2,"vault":0.65,"extraScav":1,"extraGuards":2,"houseGuard":0.6,"hpMul":1.35,"tier":2,"river":true,"lava":true,"bonus":0,"noQuest":true,"empty":0.05,"tint":"rgba(26,4,8,.7)","dmgMul":1.45,"drop":1.25,"redMul":0.48,"bots":6,"killReq":3,"time":900,"eDmg":1};
+const HTD_CONFIG={"n":"Huyền Thiên Điện","fee":1000000,"desc":"Cung điện thượng cổ trôi giữa Vạn Tinh Hải, mỗi lần hiện thế lại khiến tu sĩ tranh đoạt đến chết. Dung nham chia điện làm hai: Liệt Hỏa đạo phía bắc thiêu đốt kẻ đứng sát dung nham, Huyền Băng đạo phía nam làm chậm thân pháp và giấu Lam Phách hàn diễm. Huyền Âm lão tổ trấn giữ, bảo rương của lão có thể chứa Huyền Thiên đỉnh. Sáu tu sĩ trấn giữ các lối đi. Phải hạ ít nhất 3 tu sĩ mới mở được truyền tống.","boost":1.3,"extraCont":1,"extraItems":1,"yard":2,"vault":0.65,"extraScav":1,"extraGuards":2,"houseGuard":0.6,"hpMul":1.35,"tier":2,"river":true,"lava":true,"bonus":0,"noQuest":true,"empty":0.05,"tint":"rgba(26,4,8,.7)","dmgMul":1.45,"drop":1.6,"redMul":0.55,"bots":6,"killReq":3,"time":900,"eDmg":1};
 MAPS.ma=Object.assign({},HTD_CONFIG);REALM_REQ.ma=3;GATE.ma={min:3};
 MAPINFO.ma={tag:"Kim Đan+",col:"#8ad0ff",d:"Băng Hỏa lưỡng đạo · Lam Phách hàn diễm. 6 tu sĩ, Huyền Âm lão tổ (2.300 HP). Hạ 3 tu sĩ để mở cổng; 15 phút. Pháp khí và pháp y từ phẩm tím."};
 for(const a of ACH)if(a.k==="maExt"||a.k==="cleanMa")delete a.off;
@@ -900,12 +900,13 @@ LORE.htd_clhd=(LORE.clhd||"").replaceAll("U Lam hàn diễm","Lam Phách hàn di
 PN_NODE.ice.n=CNAME.icenode="Lam Phách hàn diễm";
 const HTD_TABLES={"crate":[["arm",8],["bolt",30],["copper",28],["torch",20],["cap",18],["batt",10],["med",9],["meter",6],["relay",3],["gold",0.6],["lotus",0.05],["chaos",0.002]],"cabinet":[["cap",18],["meter",18],["radio",14],["relay",14],["card",10],["fiber",10],["hdd",5],["laptop",3],["gold",1],["phoenix",0.07],["dragon",0.06],["lotus",0.07],["chaos",0.004]],"scav":[["arm",8],["bolt",18],["torch",14],["med",22],["batt",15],["radio",12],["card",4],["hdd",2]],"guard":[["arm",8],["med2",5],["arm2",5],["med3",1.2],["arm3",1.2],["med",20],["radio",18],["card",15],["hdd",10],["laptop",6],["gold",3],["phoenix",0.15],["dragon",0.12],["lotus",0.15],["chaos",0.01]],"daily":[["med2",8],["arm2",8],["med3",3],["arm3",3],["relay",10],["fiber",10],["card",10],["hdd",10],["laptop",7],["turbine",5]],"bossChest":[["med3",4],["arm3",4],["med2",5],["arm2",5],["hdd",14],["laptop",14],["turbine",10],["card",10],["fiber",8],["relay",8],["med",6],["arm",6]],"herb":[["bolt",30],["jelly",14],["med",16],["med2",8],["batt",10],["fiber",8],["card",5],["hdd",4],["laptop",2]],"slime":[["jelly",60],["med",15],["batt",10],["gold",0.8]],"tiger":[["med",16],["med2",6],["jelly",14],["card",12],["hdd",10],["laptop",6],["relay",8],["gold",2.5]],"snake":[["med2",8],["arm2",6],["jelly",18],["fiber",12],["hdd",10],["laptop",7],["turbine",4],["gold",3]],"cult":[["arm",8],["med2",5],["arm2",5],["med3",1.2],["arm3",1.2],["med",16],["card",14],["fiber",10],["relay",10],["hdd",12],["laptop",8],["gold",5],["phoenix",0.45],["dragon",0.35],["lotus",0.45],["chaos",0.025]],"cultHi":[["med2",7],["arm2",7],["med3",2],["arm3",2],["med",10],["hdd",14],["laptop",12],["turbine",8],["gold",9],["phoenix",1.4],["dragon",1.1],["lotus",1.4],["chaos",0.09]],"safe":[["med2",4],["arm2",4],["card",20],["hdd",20],["laptop",14],["gold",8],["phoenix",0.3],["dragon",0.25],["lotus",0.3],["chaos",0.02]],"vault":[["med3",2],["arm3",2],["card",14],["hdd",20],["laptop",16],["turbine",12],["gold",10],["phoenix",0.6],["dragon",0.5],["lotus",0.6],["chaos",0.04]]};
 const htdOn=()=>M===MAPS.ma;
-// Source loot weights/rates. No Tiên Kiếm extra-drop tables, realm scaling or luck cap.
+// v17: source item IDs/weights retained; HTD-only rarity rates raised.
+// Apply the same capped player/weather luck as Tiên Kiếm; no realm scaling or foreign loot.
 // Item IDs unchanged except clhd -> htd_clhd, keeping dam's U Lam item untouched.
 function htdLoot(type,count,mul){
  const rows=HTD_TABLES[type]||HTD_TABLES.crate,out=[],pick=a=>a[Math.floor(Math.random()*a.length)];
- const m=(mul||1)*1.25,pet=state==="raid"&&P&&P.pet&&P.pet.k==="toad"?1.1:1;
- const shiny=.0005*m*pet,red=shiny+.01*m*.48*pet,gold=red+.05*m;
+ const m=(mul||1)*HTD_CONFIG.drop*balLuck(),pet=state==="raid"&&P&&P.pet&&P.pet.k==="toad"?1.1:1;
+ const shiny=.0005*m*pet,red=shiny+.01*m*HTD_CONFIG.redMul*pet,gold=red+.05*m;
  const common=rows.filter(([k])=>(ITEMS[k]?.r||0)<4),weights=common.map(([k,w])=>w*(1+1.3*(ITEMS[k]?.r||0))),sum=weights.reduce((a,b)=>a+b,0);
  for(let n=0;n<count;n++){
   const r=Math.random();let k;
@@ -1014,45 +1015,86 @@ try{if(state==="lobby")renderLobby()}catch{}
    Full assumptions, combat/loot calculations and limitations: PATCHES audit appendix.
 */
 
-/* v16 HTD visual pool: image-only extraction from wiisaymem/pham-nhan-truyen,
-   assets/atlas.webp + js/art.js ART_MAN rectangles. Origin note in art.js:
-   "sprite tạm (đổi màu từ Vùng Thả Dù) — tạo bởi tools/build_atlas.py".
-   Six rows lp/ln/hb/lc/md/bh; 12 cells per row, 80x80; dirs down/up/right,
-   each [walk0,walk4,attack0,attack2]. Left mirrors right. Idle uses walk0.
-   Compact PNG 960x480,85211 bytes after matte cleanup; export source was downsampled851x2048,
-   rect coordinates rescaled from2048x4930; no source JS copied.
-   Magenta export matte removed once at load (not per frame); ~1.84MB canvas.
-   Art only: e.ch/skills/name/HP/damage/AI/position/loot remain unchanged.
-*/
-const HTD_CULT_ART={img:null,loading:false,failed:false};
-function htdCultArt(){
- if(HTD_CULT_ART.img||HTD_CULT_ART.loading||HTD_CULT_ART.failed)return;
- HTD_CULT_ART.loading=true;const im=new Image();
- im.onload=()=>{try{const c=document.createElement('canvas');c.width=960;c.height=480;
- const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
- const p=g.getImageData(0,0,960,480),a=p.data;
+/* v17 HTD-only visuals: six internal avatars/outfits; no cross-map override.
+   Monster images: pham-nhan-truyen ART_MAN e_banghoho / e_dungthach, walk0..3/atk0..3.
+   Boss: pham-nhan-tu-tien index.html Un('boss3'), original pixel templates/palette.
+   Compact 768x288 sheet; source credits and extraction limitations in PATCHES.md. */
+const HTD_AVATARS=[['hanlap',null],['loivan',null],['uyen',null],['hoadiep',null],['hanlap','bachy'],['hanlap','huyety']];
+const HTD_V17_ART={img:null,loading:false,failed:false};
+function htdLoadV17(){
+ if(HTD_V17_ART.img||HTD_V17_ART.loading||HTD_V17_ART.failed)return;
+ HTD_V17_ART.loading=true;const im=new Image();
+ im.onload=()=>{try{const c=document.createElement('canvas');c.width=768;c.height=288;
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const p=g.getImageData(0,0,768,288),a=p.data;
  for(let i=0;i<a.length;i+=4)if(a[i]>230&&a[i+1]<35&&a[i+2]>230)a[i+3]=0;
- g.putImageData(p,0,0);HTD_CULT_ART.img=c;
- }catch(_){HTD_CULT_ART.failed=true}HTD_CULT_ART.loading=false};
- im.onerror=()=>{HTD_CULT_ART.failed=true;HTD_CULT_ART.loading=false};
- im.src='htd-cultists-pnt-v16.png?v=16';
+ g.putImageData(p,0,0);HTD_V17_ART.img=c}catch(_){HTD_V17_ART.failed=true}HTD_V17_ART.loading=false};
+ im.onerror=()=>{HTD_V17_ART.failed=true;HTD_V17_ART.loading=false};im.src='htd-creatures-v17.png?v=17';
+}
+function htdMotion(e){
+ const now=Number(G.time)||0,dt=Number.isFinite(e.htdLastTime)?Math.max(0,Math.min(.12,now-e.htdLastTime)):0;
+ const dist=Number.isFinite(e.htdPrevX)?Math.hypot(e.x-e.htdPrevX,e.y-e.htdPrevY):0;
+ e.htdPrevX=e.x;e.htdPrevY=e.y;e.htdLastTime=now;
+ if(dist>.2){e.htdMovedAt=now;e.htdWalkDistance=(e.htdWalkDistance||0)+dist}
+ const moving=Number.isFinite(e.htdMovedAt)&&now-e.htdMovedAt<.15;
+ const attacking=e.wind>0||e.lungeT>0||!!e.cast||!!e.charge||Number.isFinite(e.bAtk)&&now-e.bAtk<.35;
+ const mode=attacking?'attack':moving?'walk':'idle';
+ if(e.htdMode!==mode){e.htdMode=mode;e.htdClock=0}else e.htdClock=(e.htdClock||0)+dt;
+ return {mode,moving,attacking,ms:e.htdClock*1000,dir:dirOf(e.ang)};
+}
+function htdSpriteFrame(e,a){
+ if(e.type==='boss'){const d=a.dir==='down'?0:a.dir==='up'?3:6,n=d===6?2:3;return {row:2,col:d+(a.mode==='idle'?0:Math.floor(e.htdClock*7)%n)}}
+ return {row:e.htdCreature==='banghoho'?0:1,col:a.attacking?4+Math.min(3,Math.floor(e.htdClock*8)):a.moving?Math.floor(e.htdClock*8)%4:0};
 }
 function htdDrawCult(e,flash){
- if(!e.htd||e.type!=='cult'||!htdOn())return false;
- htdCultArt();const im=HTD_CULT_ART.img;if(!im)return false;
- if(!Number.isInteger(e.htdSkin)){const i=enemies.filter(v=>v.htd&&v.type==='cult').indexOf(e);e.htdSkin=Math.max(0,i)%6}
- const d=dirOf(e.ang),dir=d==='down'?0:d==='up'?1:2;
- const attacking=e.wind>0||e.lungeT>0,moving=e.state!=='idle'||Math.hypot((e.wx||e.x)-e.x,(e.wy||e.y)-e.y)>8;
- const frame=attacking?2+(Math.floor((e.anim||G.time)*10)%2):moving?Math.floor((e.anim||G.time)*7)%2:0;
- shadow(e.x,e.y,14);ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y));
- if(d==='left')ctx.scale(-1,1);
+ if(!e.htd||!htdOn()||!(e.type==='cult'||e.type==='boss'||e.htdCreature))return false;
+ const a=htdMotion(e);shadow(e.x,e.y,e.type==='boss'?24:14);
+ if(e.type==='cult'){
+  const [kind,outfit]=HTD_AVATARS[Number.isInteger(e.htdSkin)?e.htdSkin%6:0],fy=e.y+3*PX;
+  const act=a.attacking?(kind==='hanlap'||kind==='loivan'?'basic':'atk'):a.moving?'run':'idle';
+  const ms=a.attacking?Math.min(a.ms,380):a.ms,wk=e.wk||'club',behind=a.dir==='up';
+  let wa=e.ang+.9;if(e.wind>0)wa=e.ang-1.4;else if(e.lungeT>0)wa=e.atkAng+1.2-e.lungeT/.14*2.6;
+  const weapon=()=>WLINE.test(wk)?botWeaponDraw(e,behind?'back':'front'):drawWeapon(wk,e.x,e.y,wa);
+  if(behind)weapon();
+  if(kind==='hanlap')ntBody(ctx,outfit,e.x,fy,a.dir,act,ms,flash,a.moving,G.time,1);
+  else if(kind==='loivan'){lvDrawDrums(ctx,e.x,fy-40,1,G.time,a.attacking?.5:0,wRank(wk));if(window.HLART)window.HLART.body(ctx,e.x,fy,a.dir,act,ms,flash,'loivan')}
+  else if(kind==='uyen'){const old=UYH.wph;UYH.wph=a.moving?Math.floor((e.htdWalkDistance||0)/UYH.STR*8)%8:null;try{uyBody(ctx,e.x,fy,Math.cos(e.ang)<0?'left':'right',act,ms,flash)}finally{UYH.wph=old}}
+  else {const old=HDI.wph;HDI.wph=a.moving?Math.floor((e.htdWalkDistance||0)/HDI.STR*8)%8:null;try{hdiBody(ctx,e.x,fy,Math.cos(e.ang)<0?'left':'right',act,ms,flash)}finally{HDI.wph=old}}
+  if(!behind)weapon();return true;
+ }
+ htdLoadV17();if(e.type==='boss')bossUnder(e);const im=HTD_V17_ART.img;if(!im)return true;
+ const f=htdSpriteFrame(e,a),sc=e.type==='boss'?1.35:1;
+ ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y+3*PX));
+ if(e.type==='boss'?a.dir==='left':Math.cos(e.ang)<0)ctx.scale(-1,1);
  if(flash==='w')ctx.filter='brightness(2.2)';else if(flash==='r')ctx.filter='sepia(1) saturate(5)';
- ctx.imageSmoothingEnabled=false;ctx.drawImage(im,(dir*4+frame)*80,e.htdSkin*80,80,80,-40,-74,80,80);ctx.restore();return true;
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(im,f.col*96,f.row*96,96,96,-48*sc,-88*sc,96*sc,96*sc);ctx.restore();return true;
 }
-{const old=genMap;genMap=function(...args){const sp=old(...args);if(htdOn()){
- enemies.filter(e=>e.htd&&e.type==='cult').forEach((e,i)=>e.htdSkin=i%6);htdCultArt();
- }return sp}}
-// Boss keeps Tiên Kiếm HQ wraith: these six class silhouettes are not elderly patriarchs.
+{const old=qtTop;qtTop=function(e){return e.htd&&htdOn()&&(e.htdCreature||e.type==='boss')?e.y-(e.type==='boss'?103:e.htdCreature==='banghoho'?48:76):old(e)}}
+Object.assign(QT,{htd_banghoho:{n:'Băng Hồ',base:'tiger',sz:96,hp:1},htd_dungthach:{n:'Dung Nham Cự Nhân',base:'guard',sz:144,hp:1}});
+function htdNewMob(x,y,key){
+ const fox=key==='banghoho',e=mkEnemy(x,y,fox?'tiger':'guard');
+ Object.assign(e,{htdCreature:key,qt:'htd_'+key,bname:fox?'Băng Hồ':'Dung Nham Cự Nhân',hp:fox?150:260,maxhp:fox?150:260,dmg:fox?15:22,speed:fox?142:96,reach:fox?50:60,r:fox?16:20,windT:fox?.42:.55,cd:fox?1.25:1.5,wk:null,armor:null,ap:0,bagk:null});return e;
+}
+function htdV17Populate(sp){
+ const reach=tileReach(Math.floor(sp.x/T),Math.floor(sp.y/T),true),near=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const spots=htdSpots(sp,reach),rich=[];
+ const targets=[[6,6],[53,6],[6,53],[53,53]].map(([x,y])=>({x:(x+.5)*T,y:(y+.5)*T})).sort((a,b)=>near(b,sp)-near(a,sp));
+ for(const goal of targets){if(rich.length===3)break;
+  const p=spots.filter(p=>rich.every(r=>near(r,p)>T*12)&&!PN.nodes.some(n=>near(n,p)<T*3)).sort((a,b)=>near(a,goal)-near(b,goal))[0];if(!p)continue;
+  const id=rich.length;rich.push(p);
+  for(const [j,dx,dy] of [[0,0,0],[1,-T,0],[2,T,0]]){
+   const items=htdLoot(j===2?'safe':'vault',4,1.3);if(j===2)items[0]='gold';
+   conts.push({x:p.x+dx,y:p.y+dy,type:j===2?'safe':'vault',items,searched:false,htdRich:id});
+  }
+  let placed=0;for(let ty=Math.floor(p.y/T)-3;ty<=Math.floor(p.y/T)+3&&placed<3;ty++)for(let tx=Math.floor(p.x/T)-3;tx<=Math.floor(p.x/T)+3&&placed<3;tx++){
+   const q={x:(tx+.5)*T,y:(ty+.5)*T};if(!reach[idx(tx,ty)]||near(q,p)<T*1.5||near(q,p)>T*3.5||hitsWall(q.x,q.y,22)||enemies.some(e=>near(e,q)<T))continue;
+   enemies.push(htdNewMob(q.x,q.y,(placed+id)%2?'dungthach':'banghoho'));placed++;
+  }
+ }
+ G.htdRich=rich;
+ let k=0;for(const p of spots){if(enemies.length>=52)break;if(enemies.some(e=>near(e,p)<T*2))continue;enemies.push(htdNewMob(p.x,p.y,k++%2?'dungthach':'banghoho'))}
+ enemies.filter(e=>e.htd&&e.type==='cult').forEach((e,i)=>e.htdSkin=i%6);htdLoadV17();
+}
+{const old=genMap;genMap=function(...args){const sp=old(...args);if(htdOn())htdV17Populate(sp);return sp}}
 // Placement audit: shared 3x3 generator, safe spawn/near zones, distant cult zones,
 // central house guards, ice-node guards and boss guarding chest, not forced exit camping.
 // tram adds zone leaders; dam re-skins existing spawns. Keep ma source density, no old-map edits.
