@@ -465,3 +465,74 @@ Commit game kiểm câu chữ:64e0adc671f672faec4ab042f1f79583e3437f59; blobeb36
 - Hai script inline kiểm cú pháp trước commit; harness browser 390px dùng Auth/Firestore và storage giả, không nick QA: khách mặc định LOCAL; lựa chọn false gọi SESSION; toggle lưu đúng key; Đăng ký vẫn hiện nhập lại mật khẩu; user giả với sessionStorage trống phục hồi sid, lời chào và nút đúng trong profile. Không tràn ngang, không lỗi JS ở ba fixture. Không coi fixture là đăng nhập tài khoản thật/iPhone thật.
 - Commit trang chủ: `d7ea7bdd7bd6e8dd810a8b0aec90ff44e080b88a`. Chỉ sửa root index và nối phụ lục này bằng web editor trực tiếp main, không REST POST. Thiên Bảng top123/orderBy score desc, Hướng dẫn/Liên hệ/footer/màu danh hiệu giữ nguyên; không sửa game, console/rules Firebase hay save thật.
 - Cần kiểm live sau Pages build và chủ thử iPhone/Safari: đóng/mở tab khi bật/tắt ghi nhớ, đăng nhập/đăng ký nick của chủ, kiểm offline và onboarding. Không tạo tài khoản test để nghiệm thu.
+
+
+## PHỤ LỤC v19 — 09/12/2026 đêm: mở Lạc Ma Cốc bằng tài nguyên nội bộ
+
+### Phạm vi duyệt mới và nguyên nhân
+- Áp dụng chỉnh lớn sau đề án: quái cùng Huyết Ảnh Cấm Địa; boss cùng sprite/khung Vạn Độc Giao Vương của Thất Tinh Môn, mạnh hơn; đúng 4 tu sĩ bốn lớp gốc. BỎ phương án 6 tu sĩ/ngoại trang, boss4 và bộ bảy chiêu từ repo khác. Không thêm PNG, không nhập atlas/sprite/code từ repo ngoài vào v19.
+- coc đã có cơ chế nội bộ nhưng bị MAP_OFF_K ẩn; BAL cũ còn hp1,9/dmg1,3/drop1,35. Khôi phục bằng COC19_CONFIG riêng: hpMul1, eDmg1, dmgMul1,45, drop1,6, redMul0,55; không chồng BAL.coc cũ. drop1,6/redMul0,55 ngoài cốc là **tự cân đối**; các con mới có HP/dmg/speed tuyệt đối sau mkEnemy/qtMake. Không đổi BAL hay hai khu cũ/HTĐ.
+- Game nền: commit 43f4914d, blob78954e3ed1f3c4bec47f13e942467adc7c571c78. HEAD trước sửa9742c345f8cd184cf64335efc0227eb22d7e3207 có trang chủ d7ea7bd và phụ lục ghi nhớ đăng nhập; giữ toàn bộ.
+
+### Cổng, tiền và giới hạn
+- 1.500.000 LT cơ bản, 900 giây; REALMS.findIndex theo tên Kim Đan (hiện là3), không dùng index2 của game khác. CẢ pháp khí và pháp y phải vàng r4 trở lên. 3/4 tu sĩ mở cửa ngoài: giữ ngưỡng3 đã duyệt, nay có4 đối thủ; đây là quyết định **tự cân đối** theo đội hình mới.
+- coc đi qua preflight giống fix v18: kiểm realm/đồ/tiền trước genMap, genMap xong và spawn hữu hạn mới trừ tiền, tiêu gear/pots, tăng raids và persist. Lỗi/nil spawn không mất tiền/đồ. Chặn reentry khi state raid; không thêm retry. Phí coc không nhân VIP (như ma); extras đã chọn vẫn được cost() cộng riêng, không gọi mọi hóa đơn là chỉ1,5M.
+
+### Quái — mọi số bảng này là TỰ CÂN ĐỐI, không nhận là thông số repo ngoài
+| Loài nội bộ / QT id / sprite | HP | dmg cơ sở | raw đòn thường trước giáp (dmg×1,45) | px/s |
+|---|---:|---:|---:|---:|
+|Huyết Huỳnh Quần / hhq / swarm|180|16|23,2|125|
+|Huyết Đằng Xà / hdx / serp|240|18|26,1|90|
+|Huyết Vụ Ma / hvm / wraith|200|17|24,65|96|
+|Huyết Ảnh Chu / hac / spider|260|20|29|132|
+|Huyết Liễu Thụ Yêu / hlty / tree|340|22|31,9|78|
+- Cùng QT descriptors, HQ pixel renderer, hành vi base tiger/snake và animation sẵn có của Huyết Ảnh; không thêm e_* ngoài game. Phân các vị trí quái thường của generator theo chu kỳ5 loại; số lượng vẫn theo spawn/secret/điều kiện nguồn nội bộ, KHÔNG đặt một tổng cứng. Mẫu cuối30seed có29–40địch kể cả4tu sĩ+boss, không phải khoảng tuyệt đối.
+- Mốc so sánh HTĐ giữ nguyên Băng Hồ150HP/dmg15, Cự Nhân260HP/dmg22. Tăng độ bền có chọn lọc, quái lớn chậm hơn để chừa nhịp né trên mobile; không đồng loạt nhân1,9HP/1,3damage.
+
+### Bốn tu sĩ — hình gốc, không skin/aura mới
+| Tên bot | Lớp/hình gốc | HP tự cân đối | dmg cơ sở tự cân đối | tốc tự cân đối |
+|---|---|---:|---:|---:|
+|Hàn Mặc|Lăng Phong (hanlap), Thanh Sam gốc|280|22|100,8|
+|Lôi Chấn|Lôi Vân Tử (loivan)|280|22|100,8|
+|Tô Uyển|Uyển (uyen)|250|22|100,8×spd lớp|
+|Diệp Hồng|Hỏa Điệp (hoadiep)|230|22|100,8×spd lớp|
+- AP120 tự cân đối; pháp khí dòng của đúng lớp r4 nếu registry hiện có, bộ chiêu bot của đúng ch được giữ. Xóa đội cult ngẫu nhiên sau sinh map rồi đặt đúng4 lớp, không trùng nội bộ. Tên do bản vá tự chọn theo phong cách Hàn Mặc.
+- Dùng lại htdMotion/đường vẽ bốn lớp với outfit=null, bổ sung nhánh coc19Cult nhỏ; không sửa HTD_AVATARS, registry char/outfit/aura hay hình người chơi. Cache TTART/UYH/HDI vẫn được helper khôi phục như v17. Sáu hình HTĐ không đổi.
+
+### Boss — TỰ CÂN ĐỐI chỉ số, giữ khung chiêu nội bộ Thất Tinh Môn
+- Huyết Viêm Cổ Ma: qt=docgiao, sprite PNG Vạn Độc Giao Vương sẵn có; 3000HP,150AP, dmg30 (raw thường43,5), speed126px/s, wind0,6s, cd thường1,4s, reach86/lunge320/sight520 của qtBossMake. 3000 nằm giữa HTĐ2300 và đề án cũ3400; AP150 và các số tăng trên là **tự cân đối**. Không dùng boss4/e_maton, không tái sử dụng bộ bảy chiêu cũ.
+- Giữ đúng4 nhánh qtBossTick (không thêm chiêu):
+  1. Giao Vĩ Tảo: dưới150px, báo0,7s, raw58,5; hồi6,5s / rage4,5s.
+  2. Vạn Độc Vũ: dưới480px, cast0,3s, 5 dấu / rage8; mỗi dấu nổ sau1+i×0,12s, bán kính58, raw39; hồi8,5s / rage6s. Để lại độc trì4s.
+  3. Độc Long Tức: khoảng120–460px, báo0,9s, phun0,45s / rage0,9s; mỗi đợt5đạn/0,07s, raw23,4 mỗi đạn, đạn sống1,1s. Hồi6s / rage4s; cuối đợt để3 độc trì5s. Độc trì tick11,7raw mỗi0,5s, chịu hurtP/i-frame thông thường, không phải sương địa hình xuyên giáp.
+  4. Triệu Huyết Vụ: ở ngưỡngHP<60% và<30%, mỗi lần báo0,9s rồi tối đa3 Huyết Vụ Ma200HP tại ô không kẹt. Đổi call target docnhu thành hvm để đồng bộ Huyết Ảnh, **tự cân đối**. Không hồi máu boss theo Thi khôi; phương án đó đã bị yêu cầu mới thay thế.
+- Rage<30%: tốc×1,25=157,5; các hồi chiêu/đợt nêu trên giữ khung gốc. Boss bị phong ấn không đánh và hồi đầyHP; phá đủ4nhãn mới thức tỉnh. Không bắt buộc hạ boss để thoát.
+
+### Bản đồ, nhiệm vụ và sương độc
+- Giữ lưới60×60/T48, bố cục3×3, Huyết Chú Môn2ô, khe nứt, sương có từ đầu. Bảo đảm6đống hài cốt và3mảnh lộ đồ ở3đống đầu;3hài cốt tiêu khi mở môn;4nhãn đứng3,2s/nhãn. Lộ đồ chỉ tuyến ít nguy hiểm, không miễn độc; sửa chữ “an toàn” dễ gây hiểu nhầm.
+- Cửa ngoài cần3kills; truyền tống nội cốc sinh ở600s hoặc boss chết, không đòi boss. Giữ độc nuốt cửa ngoài và thời gian truyền tống tùy giá túi nội bộ. Hvan vẫn có nguyền1HP/s và hộ ấn khi truyền tống như nhánh coc cũ; hộ ấn nay vẽ Huyết Vụ Ma nội bộ, không sprite lạc tone. Không có hvan bảo đảm.
+- **Tự cân đối hình học:** riêng coc mở mật thất ngẫu nhiên sau gen, không để đồ nhiệm vụ bị giam sau cửa phụ; Huyết Chú Môn vẫn đóng. Nối mục tiêu với thành phần đi được riêng ngoài/trong cốc, không xuyên ring hoặc tile5; dọn cây/trụ trùng hành lang. Thêm hài cốt còn thiếu ở ô ngoài cốc reachable; dời quái kẹt/đè vùngspawn ra vị trí hợp lệ. Dùng tileReach(...,false), không coi cửa đóng là đi được. Nối xong mới thu phí; thiếu điểm hợp lệ ném lỗi trước thu phí, không retry.
+- Sương địa hình: o=fog−[0,53+0,07sin(G.time×0,157)], o>0,02 mất(3+14o)dtHP. ccFogAt tính ngưỡng chính xác mỗi tick, texture vẫn cache. Reset inFog mỗi tick, độc tràn xử lý trước và bỏ độc địa hình cùng tick; ccDot trừHP trực tiếp, bỏ nhánh giảm nửa bpPoi cũ, không dùng AP/dash/inv.
+- Cảnh báo540s;600s co vòng Chebyshev quanh29,5: k=min(1,(elapsed−600)/300),R=30,5−20k; ngoài vòng mất(6+9k)dtHP. R tại600/750/900 là30,5/20,5/10,5; raw10,5HP/s ngoài vòng ở750s,15HP/s ở900s. Không biến lộ đồ thành miễn độc.
+
+### Loot — ID/tên/giá có sẵn, không tạo mới
+- macot Cổ Ma chỉ cốt4.400.000; lkchau Liệt Không châu4.000.000; dhdang Dẫn Hồn đăng3.600.000; mahach Cổ Ma huyết tâm26.000.000; hvan Huyết Viêm phong ấn30.000.000; haicot Hài cốt cổ tu0; lodo Cổ Huyền lộ đồ(mảnh)0 LT. Không đổi giá/chỉ số ITEMS của các khu khác.
+- Giữ ánh xạ coc nội bộ: REDS_C=REDS+[macot,lkchau,dhdang]; SHINY_C=SHINY+[mahach]; haicot/lodo là mission. ccLoot nội cốc giữ drop2,3/redMul0,62/LB1,7; đồ thường lấy TABLES loại hộp, trọng số w×(1+1,7r) cho r<4, balLuck/pet/mul vẫn tác động như core. Không chồng drop1,35 BAL cũ. Ví dụ guard có arm8/med2=22/arm2=22/med3=7,32/arm3=7,32/med20/radio48,6/card66/hdd61/laptop36,6 sau nhân trọng số.
+- Prize giữ nhánh nội bộ:6% chia đều mahach/hvan(3%mỗi món),14% SHINY,40% REDS_C,40% GOLDS+NEW_G; chọn đều trong pool. Hvan không có trong pool roll thường, không thêm chắc vào boss/chest. Đây là tỷ lệ nhánh prize, không hứa tỷ lệ lợi nhuận hay mọi trận phải nhặt được.
+
+### Kiểm trước commit (fixture cô lập, không nick QA/save thật)
+-22script inline parse Acorn8.14 trước commit; copy ngược toàn editor so bản vá khi chuẩn hóa CRLF/LF rồi parse lại22script. Không REST POST.
+-30seed coc cuối:0lỗi4tu sĩ/4lớp, boss3000HP150AP/docgiao,6bones,4eyes,3container lodo, môn2tile đóng5/mở0. Kiểm cont/enemy/eyes/exits/gate reachable theo miền ngoài/trong khi môn đóng và nối liền khi mở. Đây là mẫu30seed, không bảo đảm mọi seed vũ trụ.
+-10seed/khu tram/dam/ma: snapshot grid/floor/enemy/loot/exit/spawn trước/sau bằng nhau. Harness lấy hàm/declarations thật từ AST, dùng loot roll thật, HXA.postGen hình học thật, ponds đúng3/0/0/4. Stub canvas/roof/ảnh, biến thể cây HXA không ảnh hưởng hình học, hệ ngoài map/cloud/save/bonus; stable insertion sort chỉ trong harness vì comparator random core không nhất quán, KHÔNG đổi Array.sort game triển khai. Không nhận đây là end-to-end toàn gameplay.
+-8fixture entry: realm2chặn,3/4đạt; r3weapon hoặc r3armor chặn; tiền1.499.999 chặn; gen ném lỗi/nullspawn không đổi JSONgear/money/raids,persist0; thành công5M→3,5M,gen1/persist1/raids1,tiêu mỗi gear1,G.t900; state raid gọi lại không thu thêm. Stub selection hợp lệ, ownedgear/noextras/DOM/bonus/persist, không đọc tiền thật.
+-9fixture độc ở0/539/540/600/750/900s: công thứcHP khớp;540cảnh báo,600sinhtruyềntống; giáp120/dash/inv/bpPoi đều không giảm sương;750ngoàivòng chỉ10,5HP chứ không cộng thêmđộcđịahình. Float32 fog được tính đúng sai số lưu trữ.
+-Fixture nhiệm vụ:2boneschặn/3tiêu mở,4nhãn×32tick0,1s giảiấn; outer0/2killskhóa/3mở;innerkhôngcầnbossvàreachable. Sáu fixture boss sealed/tail/rain/breath/call/rage đạt, raw58,5/39/23,4 đúng core tier2, gọi3hvm200HP, rage157,5.
+-Loot:10.000fixture phân tầng prize cho300hvan+300mahach;10ô trọng số guard lấy đúng món; pool thường khônghvan. Đây là kiểm ranhgiới/nhánh, không phải10.000trận live.
+-Fixture HTML gốc/bản vá chạy trong iframe sandbox390×844 với storage trongRAM, bỏ auth/cloud và chặn mạng ngoài asset. Vào raid thành công, tiền giả3,5M,boss3000,bốnch,giao diệnkhôngtrànngang;đặt4tu sĩcạnhngườichơichạyframekhôngnhậnlỗiJS. Không đăng nhập/tạo nick, không ghi save thật. Không khẳng định đã đo FPS/Safari iPhone thật hoặc kiểm bằng mắt mọi frame.
+-Mô hình712/695/1184s của đề án cũ dùng quái/boss khác, KHÔNG coi là dự báo v19 mới. Giữ900s và đường thoát không đòi fullclear; không hứa quét sạch trong900s.
+
+### Triển khai, giới hạn và nghiệm thu điện thoại
+-Game commit f0300dedf4a6e1ae541e675801e7a3441943d061;blobf221e1e42744610cdcf16e58a4056eb0ed198c76,2.330.009byte. SHA2564ea21403b74075b5e06e3970985f1993dc25cfa367f37edc7590b49b641dedd4. Git blob đọc lại khớp nội dung editor/bản vá sau chuẩn hóa xuống dòng; live phải kiểm từngbyte riêng sau Pages build.
+-Không PNG mới. Root index.html chỉ đổi một href động phủ lac-gioi-2d-client/?v=18→?v=19; không đổi form/login/ghi nhớ, không sửa Firebase console/rules,save,game/,domainkhác,thanh toán. Phụ lục nối tiếp không xóa lịch sử.
+-Hash PATCHES/root và Pages/live byte verify ghi ở báo cáo nghiệm thu sau khi quan sát, không ghi trước kết quả.
+-Thứ tự chủ thử iPhone/Safari390px:1mởtrangchủkiểmkhách/ghinhớ/lờichào/nútv19;2kiểmcổngđồvàng+KimĐanvàsốdư;3vàomộtlầnđốichiếuphí+extras,đibộ/né/quáiHA/bốnđúnghìnhgốc;4gom3bones/phámôn/4nhãn/lộđồkhôngmiễnđộc;5tùychọnboss4chiêu/dấuné/triệuhvm;6thửthoát3tu sĩhoặcđợi600sraởnộicốckhônggiếtboss;7xoaymáy/đưanềnquaylại/FPSđôngquái. Không bấm lặp nếu lỗi; ghi lỗi và sốdư để đốichiếu. Đây là nghiệm thu cảm giác/hiệu năng thiết bị, không giao chủ làm lại phép kiểm số.
