@@ -126,3 +126,10 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Header giữ bố cục nguồn nhưng không bịa mùa, điểm cá nhân hay trạng thái online: thay bằng Xếp hạng đạo hữu và Top X/123. Giữ 3 ô danh xưng STIER, hiển thị hạng số vàng như nguồn (bỏ huy chương/podium tự thiết kế); điểm đầy đủ theo vi-VN.
 - Giữ badge cảnh giới có khung cạnh tên; dòng điểm và danh xưng bên dưới tên theo hàng nguồn. Top1 q6, top2–3 q5, top4–10 q4; 11–123 không danh xưng. Danh sách cuộn có thể focus, fragment DOM để dựng 123 dòng; không tạo dòng giả.
 - Vẫn công khai, score desc limit123, không tab. Logo → tài khoản/Vào Game → Thiên Bảng → Hướng dẫn/Liên hệ → footer. Giữ mục Liên hệ Admin/Zalo/mail/tick theo phụ lục trên và toàn bộ logic tài khoản; không đổi game/Firebase/?v=15.
+
+### Phụ lục 09/12/2026 — Bảng gọn và nút tài khoản ở giữa
+
+- Bỏ ba ô tóm tắt hạng 1 / 2–3 / 4–10 đầu Thiên Bảng, dọn CSS apb-tiers; giữ nguyên list, danh xưng/màu trong hàng, badge cảnh giới và query công khai score desc limit123.
+- Thay nút tĩnh VÀO GAME bằng nút canh giữa: khách chưa có phiên hợp lệ thấy “Đăng nhập hoặc Đăng ký”; bấm cuộn/mở form và focus tên tài khoản, không đổi chế độ đăng ký đang chọn (giữ nkJustDeleted). Khách offline vẫn mở được form nhưng không đi vào game.
+- Khi đã có phiên đăng nhập hợp lệ, nút đổi “Vào Game”, giữ đường lac-gioi-2d-client/?v=15; khóa khi chờ onboarding hoặc offline như cũ. Giữ auth persistence LOCAL, handoff và mọi kiểm tra phiên.
+- Giữ thứ tự Logo → tài khoản → Thiên Bảng → Hướng dẫn/Liên hệ → footer; liên hệ Admin/Zalo/mail/tick giữ nguyên. Không sửa game/Firebase/dữ liệu; hai script được kiểm cú pháp trước mỗi commit.
