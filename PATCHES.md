@@ -90,3 +90,11 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Áp dụng tông Động phủ/Sảnh cho trang chủ: panel, biểu mẫu, ô nhân vật, nút Vào Game, thông báo và Thiên Bảng; ưu tiên bố cục điện thoại 390 px.
 - Thêm Chức Năng và Nâng Cấp; thay nội dung tab Sự kiện bằng Tiến độ, không công bố sự kiện mới.
 - Giữ nguyên hai script, các ID hiện có, luồng đăng nhập/onboarding, dữ liệu và `lac-gioi-2d-client/?v=15`. Không sửa file game.
+
+### Phụ lục 09/12/2026 — Thiên Bảng đầu trang, Top 123
+
+- Bỏ tab Tiến độ (t1/p1) vừa đổi hôm nay; nội dung vừa bỏ: “Tiến độ tu luyện — Tiến độ lưu online theo nick. Đăng nhập mới sẽ thay phiên chơi cũ của cùng nick.” Bỏ hai mục Chức Năng và Nâng Cấp, dọn CSS riêng của chúng; giữ theme game cho các khối còn lại.
+- Để phục hồi: tại commit trước restyle `9c54e29c180997849be2693c116570d42d858712`, tab t1/p1 tên **Sự kiện**, có 4 dòng: (1) Giftcode: trong game vào Sự kiện → Giftcode. (2) Cửa hàng Nguyên liệu đột phá làm mới hạn mức tuần vào thứ Hai. (3) Bảo hạp M1 – Ngũ Sắc Thiên Y: 3 triệu LT/lượt, 30 triệu LT/10 lượt. (4) Quà khai đạo cho lần nạp đầu. Đây là ghi nhận lịch sử nội dung đã bỏ, không phải công bố sự kiện hiện tại.
+- Đưa Thiên Bảng thành khối đầu tiên; tài khoản, onboarding và Vào Game nằm bên dưới. Giữ Hướng dẫn và Liên hệ; nút Thiên Bảng ở thanh thông tin cuộn về đầu bảng.
+- Đọc bxh theo score giảm dần, giới hạn 123; chỉ hiển thị số dòng thực có và Top X/123. Huy chương CSS vàng/bạc/đồng cho top 3; danh hiệu riêng lần lượt Thiên Kiêu Đệ Nhất, Vô Song Kiếm Khách, Phong Vân Tử. Mọi nick có danh hiệu cảnh giới đủ 10 bậc với màu realm; danh hiệu tính khi hiển thị, không lưu thêm trường.
+- Danh sách cuộn trong khung, kiểm tĩnh 390 px với 123 dòng mẫu không ghi dữ liệu. Hai script qua kiểm cú pháp; chỉ sửa renderer/query Thiên Bảng và điều hướng tab cần thiết. Không đổi luồng tài khoản, handoff, nkJustDeleted, offline hay ?v=15; không sửa game hoặc Firebase rules/dữ liệu.
