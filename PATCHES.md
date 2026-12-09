@@ -105,3 +105,12 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Bỏ nút điều hướng Thiên Bảng dạng tab/cuộn; giữ query công khai bxh score giảm dần limit 123, huy chương và danh hiệu top 3, không thêm trường hay đổi rules.
 - Badge cảnh giới lấy khung #hub .hb-rlhead trong CSS game: padding 2px 8px, viền rgba(227,200,142,.35), bo 999px, nền #080a0a99; nhóm realm 5–9 có viền #c8dcff73. Điều chỉnh cỡ chữ 11px, letter-spacing .04em cho mobile; viền realm 0–4 pha màu chữ realm, giữ màu .rlc0–9 ở span trong để không mất khung khi chữ gradient.
 - Giữ nguyên auth/persistence LOCAL, onboarding/handoff, nkJustDeleted, offline, ?v=15 và blob game; chỉ đổi vị trí panel và renderer badge. Hai script kiểm cú pháp trước mỗi commit.
+
+### Phụ lục 09/12/2026 — Danh xưng và màu lấy từ game
+
+- Bỏ ba danh hiệu tạm Thiên Kiêu Đệ Nhất, Vô Song Kiếm Khách, Phong Vân Tử. Dùng nguyên văn STIER của Giám Bảo Bảng trong `lac-gioi-2d-client/index.html` (`renderApBoard`/`tierOf`): hạng 1 Giám Bảo Thiên Tôn (.q6), hạng 2–3 Giám Bảo Đại Tông Sư (.q5), hạng 4–10 Giám Bảo Danh Gia (.q4); hạng 11–123 không có danh xưng xếp hạng phụ.
+- Copy màu .q4 vàng #f0b23a, .q5 đỏ #ff4a4a và bóng đỏ, .q6 gradient ngũ sắc chuyển động 3 giây (tôn trọng giảm chuyển động). Chỉ scope CSS cho nhãn trang chủ.
+- Thiên Bảng theo score trong game không có danh xưng xếp hạng riêng; tái sử dụng bộ danh xưng/hạng của Giám Bảo Bảng cho phần trình bày BXH trang chủ. Đây không phải trao danh hiệu mùa hoặc đọc danh hiệu đang trang bị: bxh chỉ có name/realm/score/t. Không ghi dữ liệu hay suy diễn title từ save.
+- Đã kiểm thêm repo pham-nhan-tu-tien: bộ Mo/vo của Giám Bảo Bảng có cùng ba danh xưng và màu; nguồn áp dụng cuối cùng vẫn là nhat-kiem/STIER. Giữ badge cảnh giới, huy chương, query123, bảng mở công khai và logo/tài khoản ở trên; không sửa game, Firebase hay ?v=15.
+- Theo yêu cầu bổ sung: thứ tự mới Logo → tài khoản/đăng ký/onboarding/Vào Game → Thiên Bảng mở công khai → Hướng dẫn/Liên hệ → footer; không đưa bảng lên trên tài khoản.
+- Mục Liên hệ thay toàn bộ nội dung cũ bằng đúng dòng “Admin: Nguyễn Hoài Huy”; giữ tên mục và style panel, không thêm thông tin khác.
