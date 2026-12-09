@@ -330,3 +330,14 @@ Bản thêm ảnh: b777e7156aef01141799b158df36be272da2b6e6.
 Gắn renderer riêng ma: a3a8e08db71aa4ed53da990f3163e86590740f61.
 Làm sạch matte, ảnh85.211byte: e3ecd49db0f29d7f50240623843d57057a4e6b12.
 Giữ link vào game ?v=16 (nút trang chủ đã bump ở3fde285e89f6fc9f134ad3a085377d0f1293696e). Kiểm Pages byte-for-byte được ghi trong báo cáo kết thúc sau khi build hoàn tất, không ghi trước kết quả chưa quan sát.
+
+
+## PHỤ LỤC v16 · 09/12/2026 — Đồng bộ thông báo/cấu trúc Tiên Kiếm
+Theo chỉ thị cuối: chỉ nội dung ma mới, lối chơi/menu/cổng/HUD/save/thông báo vẫn thuộc Tiên Kiếm. Rà startRaid, gateErr/gateNote, killEnemy, exLocked/killsOk, toast/logE, timer warning và endRaid/result: ma dùng lại trực tiếp, không đưa popup/menu/HUD/save của game nguồn sang.
+- Vào khu dùng câu chung: “Đã vào Huyền Thiên Điện. Hạ 3 tu sĩ để mở truyền tống.”
+- Hạ địch/tu sĩ dùng logE và bộ đếm chung. Đủ ba tu sĩ dùng toast chung: “Đã hạ đủ tu sĩ! Truyền tống trận đã mở.”
+- Cảnh báo còn một phút, đếm ngược, hết giờ “KẸT TRONG BÍ CẢNH”, thất bại “THÂN TỬ ĐẠO TIÊU”, bảng kết quả/giám định/kho/raidLive theo engine cũ.
+- Chỉnh câu kiểm tra thiếu phí riêng ma từ “Thiếu linh thạch để vào Huyền Thiên Điện.” về đúng nhãn hiện có “Thiếu linh thạch”. Mô tả ma bỏ chữ “bot cực mạnh, quái đánh đau gấp rưỡi”, thay “Sáu tu sĩ trấn giữ các lối đi.”; đây chỉ là câu chữ trình bày, dmgMul1.45 và mọi số liệu giữ nguyên.
+- Chặn thoát khi chưa đủ ba tu sĩ giữ pattern toast có tên khu như nhánh cổng khác; không tạo component mới.
+- Chỉnh comment dung lượng ảnh sang85.211byte sau cleanup. Không thay asset hay số chiến đấu.
+Commit game kiểm câu chữ:64e0adc671f672faec4ab042f1f79583e3437f59; blobeb36ba2e84638ef9d2e676b3fa59260caf4e117c.22 script kiểm cú pháp đạt, mã trước HTD_CONFIG giữ nguyên từng ký tự so với bản đã triển khai trước đợt polish. Nguyên tắc chung cho các đợt sau được ghi nhận, KHÔNG triển khai thêm bí cảnh nào ở đợt này.
