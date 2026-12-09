@@ -114,3 +114,15 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Đã kiểm thêm repo pham-nhan-tu-tien: bộ Mo/vo của Giám Bảo Bảng có cùng ba danh xưng và màu; nguồn áp dụng cuối cùng vẫn là nhat-kiem/STIER. Giữ badge cảnh giới, huy chương, query123, bảng mở công khai và logo/tài khoản ở trên; không sửa game, Firebase hay ?v=15.
 - Theo yêu cầu bổ sung: thứ tự mới Logo → tài khoản/đăng ký/onboarding/Vào Game → Thiên Bảng mở công khai → Hướng dẫn/Liên hệ → footer; không đưa bảng lên trên tài khoản.
 - Mục Liên hệ thay toàn bộ nội dung cũ bằng đúng dòng “Admin: Nguyễn Hoài Huy”; giữ tên mục và style panel, không thêm thông tin khác.
+
+### Phụ lục 09/12/2026 — Bổ sung liên hệ theo yêu cầu
+
+- Giữ dòng đầu “Admin: Nguyễn Hoài Huy”; ba dòng dưới lần lượt icon Zalo và số 0369482284 (tel:0369482284), icon mail và nguyenhoaihuy0409@gmail.com (mailto:nguyenhoaihuy0409@gmail.com), icon tick và nguyên văn “mọi đóng góp ý kiến xin gửi về mail cho mình, cảm ơn các bạn đã ủng hộ”.
+- Icon SVG nội tuyến nhẹ, không emoji/thư viện/asset ngoài, chữ căn hàng và ngắt dòng ở 390 px. Không tạo link zalo.me. Giữ nguyên script, bảng và mọi luồng tài khoản.
+
+### Phụ lục 09/12/2026 — Đưa giao diện Giám Bảo Bảng ra Thiên Bảng trang chủ
+
+- Tái tạo cấu trúc renderApBoard (.apb, .apb-hd, .apb-me, .apb-tiers, ol.board.apl, .rk/.bn/.bs), CSS nền/viền/bo 14px lớp phủ --u-card/--u-line cuối game; đổi tên khung thành Thiên Bảng.
+- Header giữ bố cục nguồn nhưng không bịa mùa, điểm cá nhân hay trạng thái online: thay bằng Xếp hạng đạo hữu và Top X/123. Giữ 3 ô danh xưng STIER, hiển thị hạng số vàng như nguồn (bỏ huy chương/podium tự thiết kế); điểm đầy đủ theo vi-VN.
+- Giữ badge cảnh giới có khung cạnh tên; dòng điểm và danh xưng bên dưới tên theo hàng nguồn. Top1 q6, top2–3 q5, top4–10 q4; 11–123 không danh xưng. Danh sách cuộn có thể focus, fragment DOM để dựng 123 dòng; không tạo dòng giả.
+- Vẫn công khai, score desc limit123, không tab. Logo → tài khoản/Vào Game → Thiên Bảng → Hướng dẫn/Liên hệ → footer. Giữ mục Liên hệ Admin/Zalo/mail/tick theo phụ lục trên và toàn bộ logic tài khoản; không đổi game/Firebase/?v=15.
