@@ -446,3 +446,22 @@ Commit game kiểm câu chữ:64e0adc671f672faec4ab042f1f79583e3437f59; blobeb36
 - Game commit: 43f4914d603e9e872d841cd46a4cd3ffa235e2a5; blob78954e3ed1f3c4bec47f13e942467adc7c571c78, 2.323.238 byte. Nội dung đọc lại từ Git blob khớp bản vá sau chuẩn hóa xuống dòng; byte live/Pages phải kiểm riêng sau build.
 - Trang chủ gốc đổi nút Vào Game sang `lac-gioi-2d-client/?v=18`. PNG `htd-creatures-v17.png?v=17` giữ nguyên vì ảnh không đổi. Phụ lục này nối tiếp, không xóa lịch sử cũ.
 - Không sửa `game/`, domain khác, bí cảnh khác, thanh toán, Firebase hoặc save người chơi. Cần chủ thử lại iPhone/Safari: tải v18, vào HTĐ, kiểm tiền trước/sau đúng phí+extras đã chọn, đi ba cụm, thoát sau ba tu sĩ. Không bấm lại nhiều lần nếu còn lỗi; ghi số dư và lỗi để đối chiếu, không suy diễn số lượt từ chênh lệch tiền.
+
+## PHỤ LỤC — 09/12/2026 tối: ghi nhớ đăng nhập ở trang chủ
+
+### Hiện trạng trước sửa
+- `index.html` gốc đã dùng Firebase Auth compat 10.14.1, app `nhat-kiem-online`, `setPersistence(LOCAL)` và `onAuthStateChanged`. Khối khôi phục chỉ sync khi `sessionStorage.nkPlaySid` còn và trùng localStorage: tab/lần truy cập mới có thể còn Firebase user nhưng không phục hồi được giao diện.
+- Form Đăng nhập/Đăng ký có sẵn trong Tài khoản/Động phủ; nút lớn “Đăng nhập hoặc Đăng ký” chỉ cuộn đến form đối với khách.
+
+### Thay đổi trang chủ
+- Khách thấy thẳng form Đăng nhập/Đăng ký, thêm checkbox “Ghi nhớ đăng nhập” mặc định bật. Không còn nút chính ở cuối khối tài khoản. Lối đăng ký và nhập lại mật khẩu được giữ nguyên.
+- Sau đăng nhập/khôi phục hợp lệ: Động phủ hiện “Xin chào, <nick>!”, nút “Vào Game” ngay trong `#profile` và Đăng xuất. Không tự chuyển trang. Nút vào `lac-gioi-2d-client/?v=18`, cao tối thiểu 48px; khóa khi offline hoặc chưa tạo đạo hiệu/chọn nhân vật. Khách không thấy nút này.
+- Key lựa chọn riêng: `nkHomeRememberLogin`, chuỗi `true`/`false` trong localStorage. Không có key mặc định coi là bật. Checkbox giữ lựa chọn qua reset form. Không đổi key save `bctb-con-khu-la-phong-test-v1`.
+- SDK đang dùng compat, nên bật gọi `firebase.auth.Auth.Persistence.LOCAL`, tắt gọi `.SESSION` qua `auth.setPersistence`; đây là tương đương browserLocalPersistence/browserSessionPersistence của modular SDK. Áp dụng khi khởi tạo Auth và trước đăng nhập/đăng ký. SESSION chỉ sống theo phiên tab; không xóa mật khẩu vì không lưu mật khẩu trong key lựa chọn.
+- Khôi phục dùng Firebase user + nick/chủ save cũ, đọc server `sessions/<uid>` và so sid với localStorage; nếu hợp lệ thì tái tạo sessionStorage sid và sync trước khi hiện profile. Không cần sessionStorage tồn tại từ trước, không chiếm lại phiên đã bị thiết bị khác thay. Giữ kiểm nick/email và các chốt đồng bộ/onboarding.
+- Không sửa game: nếu game tự đặt lại LOCAL thì persistence sau khi vào game vẫn theo code game hiện có; checkbox task này điều khiển trang chủ, không tuyên bố đã đổi policy trong game.
+
+### Kiểm tra / phạm vi
+- Hai script inline kiểm cú pháp trước commit; harness browser 390px dùng Auth/Firestore và storage giả, không nick QA: khách mặc định LOCAL; lựa chọn false gọi SESSION; toggle lưu đúng key; Đăng ký vẫn hiện nhập lại mật khẩu; user giả với sessionStorage trống phục hồi sid, lời chào và nút đúng trong profile. Không tràn ngang, không lỗi JS ở ba fixture. Không coi fixture là đăng nhập tài khoản thật/iPhone thật.
+- Commit trang chủ: `d7ea7bdd7bd6e8dd810a8b0aec90ff44e080b88a`. Chỉ sửa root index và nối phụ lục này bằng web editor trực tiếp main, không REST POST. Thiên Bảng top123/orderBy score desc, Hướng dẫn/Liên hệ/footer/màu danh hiệu giữ nguyên; không sửa game, console/rules Firebase hay save thật.
+- Cần kiểm live sau Pages build và chủ thử iPhone/Safari: đóng/mở tab khi bật/tắt ghi nhớ, đăng nhập/đăng ký nick của chủ, kiểm offline và onboarding. Không tạo tài khoản test để nghiệm thu.
