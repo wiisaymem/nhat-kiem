@@ -84,3 +84,9 @@ Giữ nguyên Đạo quả **Thương Đạo Thông Thần** (hiệu ứng bán 
 - Xác nhận hai lần; kiểm SID, xoá save/Thiên Bảng/phiên trong cùng transaction, dọn local rồi xoá Firebase Auth. Nếu cần đăng nhập lại, nhập mật khẩu ngay trong game; lỗi sau khi xoá cloud được báo riêng.
 - Trang chủ mở form đăng ký sau khi xoá thành công; nút Vào Game dùng `?v=15`.
 - Rules cho chủ UID xoá save, Thiên Bảng và phiên của chính mình. Chủ đích chấp nhận DELETE rồi CREATE lại dòng điểm của cùng UID; kiểm tra điểm không giảm vẫn áp dụng cho UPDATE dòng hiện có. Không dùng backend riêng hay nâng gói.
+
+### Phụ lục 09/12/2026 — Đồng bộ giao diện trang chủ
+
+- Áp dụng tông Động phủ/Sảnh cho trang chủ: panel, biểu mẫu, ô nhân vật, nút Vào Game, thông báo và Thiên Bảng; ưu tiên bố cục điện thoại 390 px.
+- Thêm Chức Năng và Nâng Cấp; thay nội dung tab Sự kiện bằng Tiến độ, không công bố sự kiện mới.
+- Giữ nguyên hai script, các ID hiện có, luồng đăng nhập/onboarding, dữ liệu và `lac-gioi-2d-client/?v=15`. Không sửa file game.
