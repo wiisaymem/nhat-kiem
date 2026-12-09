@@ -949,9 +949,9 @@ Object.assign(QT,{
   let draw=Math.random();for(const [k,w] of choices){draw-=w;if(draw<0){e.wk=k;break}}
  }return e;
 }}
-// Source projectile normalisation is Ra=.6, whereas Tiên Kiếm BOTM=.8.
-// Adapt units only: restore the source .6/.8 ratio, not an added difficulty multiplier.
-{const old=bossTick;bossTick=function(e,dt,d,a){const n=qis.length,r=old(e,dt,d,a);if(e.htd)for(let j=n;j<qis.length;j++)qis[j].dmg*=.75;return r}}
+// Source projectile normalisation Ra=.6 matches current Tiên Kiếm BOTM=.6.
+// Use the actual engine constant rather than assuming an older multiplier.
+{const old=bossTick;bossTick=function(e,dt,d,a){const n=qis.length,r=old(e,dt,d,a);if(e.htd)for(let j=n;j<qis.length;j++)qis[j].dmg*=.6/BOTM;return r}}
 function htdSpots(sp,reach){
  const a=[];for(let ty=3;ty<MH-3;ty++)for(let tx=3;tx<MW-3;tx++){
   if(!clearAround(tx,ty)||floor[idx(tx,ty)]!==0||reach&&!reach[idx(tx,ty)])continue;
