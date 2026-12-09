@@ -1061,7 +1061,7 @@ function htdDrawCult(e,flash){
   else {const old=HDI.wph;HDI.wph=a.moving?Math.floor((e.htdWalkDistance||0)/HDI.STR*8)%8:null;try{hdiBody(ctx,e.x,fy,Math.cos(e.ang)<0?'left':'right',act,ms,flash)}finally{HDI.wph=old}}
   if(!behind)weapon();return true;
  }
- htdLoadV17();if(e.type==='boss')bossUnder(e);const im=HTD_V17_ART.img;if(!im)return true;
+ htdLoadV17();if(e.type==='boss')bossUnder(e);const im=HTD_V17_ART.img;if(!im){if(e.type==='boss')drawChar('boss3',e.x,e.y,e.ang,a.moving,G.time*7,flash);else if(e.htdCreature==='banghoho')drawBeast(e,flash);else drawChar('guard',e.x,e.y,e.ang,a.moving,G.time*7,flash);return true;}
  const f=htdSpriteFrame(e,a),sc=e.type==='boss'?1.35:1;
  ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y+3*PX));
  if(e.type==='boss'?a.dir==='left':Math.cos(e.ang)<0)ctx.scale(-1,1);
@@ -1082,7 +1082,7 @@ function htdV17Populate(sp){
   const p=spots.filter(p=>rich.every(r=>near(r,p)>T*12)&&!PN.nodes.some(n=>near(n,p)<T*3)).sort((a,b)=>near(a,goal)-near(b,goal))[0];if(!p)continue;
   const id=rich.length;rich.push(p);
   for(const [j,dx,dy] of [[0,0,0],[1,-T,0],[2,T,0]]){
-   const items=htdLoot(j===2?'safe':'vault',4,1.3);if(j===2)items[0]='gold';
+   const items=htdLoot(j===2?'safe':'vault',4,1.3);if(j===2){const rare=HTD_TABLES.vault.filter(([k])=>ITEMS[k]?.r===5).map(([k])=>k);items[0]=rare[Math.floor(Math.random()*rare.length)]||'phoenix'}
    conts.push({x:p.x+dx,y:p.y+dy,type:j===2?'safe':'vault',items,searched:false,htdRich:id});
   }
   let placed=0;for(let ty=Math.floor(p.y/T)-3;ty<=Math.floor(p.y/T)+3&&placed<3;ty++)for(let tx=Math.floor(p.x/T)-3;tx<=Math.floor(p.x/T)+3&&placed<3;tx++){
