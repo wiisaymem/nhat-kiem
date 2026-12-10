@@ -1170,3 +1170,72 @@ HuyếtTếĐàn có nguồn nguyênliệu côngthức kế nhưng capHuyếtẢ
 ### 8. Quy trình và checklist chủ game
 Chỉcommitbảnhoànchỉnhsauhồiquy;thứtựgame→phụlụcnày→hrefrootv26. Mỗilầnrefetchtree main/kiểmtracúpháp;khôngWIP,khôngPOSTGitDataAPI. RootdiffchỉhrefVàoGame,auth/remembergiữnguyên. Đối chiếuPagesvớiblobcommittừngbytevàlinkv26báocáoriêng.
 TestiPhone:reloadtrangchủ→VàoGamev26→kiểmcổngHóaThần/cặpđỏ/4tr→farmquái→nébão/trụ/khe→đủ4boss→nhặtLM/HV/rương→thoátđàn→xemtiếnđộ/cơduyên→khoebảovậtmới. Thửẩn/hiệnappkhiRAMcònkhôngmấtphílần2;OSgiếthẳnappvẫngiớihạnresumecũ,khônghứukhôiphụctrận.
+
+
+## Phụ lục v27 — Thiên Uyên Biên Thành (10/12/2026)
+
+### Phạm vi và quyết định đã duyệt
+Game commit: 1f6e5ae1c9a01e05c0b6f766479674412783a838. Một tầng Thiên Uyên, trạm Luyện Hư (REALMS[6]); không dựng Vạn Mộc. Hư Không chỉ một tầng Hoá Thần, không dựng T2 Luyện Hư. Quy hoạch v25 hai tầng Thiên Uyên realm 7/8 được thay bằng một tầng realm 6 theo quyết định mới; không đổi sáu khu cũ. Mọi số tự cân dưới đây là **phân bố tạm chờ đợt rà tổng**.
+
+### Đối chiếu nguồn → game
+Nguồn đọc trực tiếp blob 51be0d31e24b9bfaab611003fd0869a46dc4d146 của wiisaymem/pham-nhan-tu-tien/index.html: object **dt.tu**, không phải dt.ty; phần mở rộng _zu0=zu. Nguồn https://github.com/wiisaymem/pham-nhan-tu-tien/blob/main/index.html .
+- Nguồn một khu, 900 giây, ba boss Dị Tộc Thống Lĩnh / Dị Tộc Huyết Vệ / Dị Tộc Đại Tế Ti; diệt đủ ba mở cổng. Game giữ tên, một tầng 60×60, ba boss và cổng sau ba boss; phải đứng tại đàn thoát đủ thời gian mới nhận đồ.
+- Nguồn boss dùng boss2/boss3/boss1, 7200 HP, 46 dmg, tốc độ 138. Game dùng sprite engine nội bộ tương ứng, không lấy ảnh hay sprite nguồn. Tự cân mỗi boss 9000 HP / 300 AP / 60 dmg / tốc độ128, wind .75, cd2.1, reach80, sight560; hệ số dmg khu1.65, đòn thường thô99. Cao hơn Hư Không 8000/280/56 và Ma Tổ6200/240/50. Ba boss tổng27000HP+900AP, không phải một boss9000 cho cả lượt.
+- Nguồn dịch chuyển khi mục tiêu xa230 trong5s (cuồng nộ3.5s), báo .9/.7s, cd18/14s, giới hạn900. Game giữ cơ chế và số này bằng blink/FX sẵn có.
+- Nguồn Dị Tộc Tiễn3/5 viên, tốc430, spread.13, cd10/8. Game giữ số viên/tốc/cd, thêm báo hướng .8s để né trên điện thoại; sát thương cơ sở24 thay17 nguồn, nhân hệ số hiện hành. Báo đòn dùng lớp hiệu ứng boss có sẵn.
+- Nguồn lá chắn khi nhận7hit/2.5s, 5%HP,2s,cd20: giữ; ở HP9000 là450 khiên. Hộ Pháp hỗ trợ bán kính460,8s,dmg×1.3,tốc×1.2,cd×.8,cd10; Dược Sư chữa mục tiêu dưới70%, hồi25%HP,cd8: giữ cơ chế. Ba nhóm Tiên phong/Hộ Pháp/Dược Sư dùng hệ cult/native có sẵn.
+- Nguồn phí5tr, hpMul1.6/dmgMul1.55/boost1.35,bots9,lgw1 và điều kiện thế giới/phi thăng không sao chép nguyên xi: đổi sang cổng tiến trình native đã duyệt dưới đây, chơi raid hiện hữu, không bắt phòng nhiều người, không thêm Firestore. Không nhập catalog bảo vật nguồn mới.
+- Tự cân 60 lính thường780HP/36dmg;12 tinh anh1100HP/42dmg;9 quân cult720HP/180AP/36dmg;3boss =84 địch. Tinh anh là bố trí v27, không gán tên nguồn không có.36 hòm thường×5 ô và3 hòm boss×(6 ô thường+3 vật liệu bảo đảm)=207 ô. Thành trung tâm dùng nền/tường/đường native; bốn cổng thành thông, không dùng asset ngoài.
+
+### Cổng và bảng xương sống cập nhật
+| Khu | Cảnh giới/điều kiện | Phí và thời lượng | Đầu ra tiến trình |
+|---|---|---|---|
+| Thất Tinh Môn, Huyết Ảnh Cấm Địa, HTĐ, Lạc Ma Cốc, Côn Khư Sơn | Giữ nguyên bảng v25 và code trước v27 | Không đổi | Không đổi |
+| Hư Không Tiết Điểm | Hoá Thần, một tầng thực tế v26; không có T2 Luyện Hư | 4tr,900s; giữ nguyên | r6 cũ và cơ duyên10boss giữ nguyên |
+| Thiên Uyên Biên Thành — THỰC TẾ v27 | Luyện Hư index6 trở lên, **cả pháp khí và pháp y r6 trở lên** | **8tr LT**,900s,1 tầng60×60; không giảm phí cổng này theo VIP | r6 tốt hơn Hư Không, r7 và nguyên liệu đến Thiên Tiên |
+| Vạn Mộc Linh Lâm — DỰ KIẾN | Thiên Tiên index9, cả hai ô r7 trở lên | Slot25tr; chưa có nội dung/cổng chơi thực tế | Giữ reserve v25, không dựng trong v27 |
+Cổng chỉ thu phí sau khi sinh map hợp lệ. Resume cùng lượt không thu lại. Phí phụ tuỳ chọn/vật tư hiện có không được gộp giả thành phí8tr. BLESS_MUL.tu16 là tự cân, không đổi bonus khu khác.
+
+### Nguyên tắc ăn khớp chuẩn tiếp — loot + đột phá + cổng kế
+Không sửa LT, vật phẩm yêu cầu, tỉ lệ hay mini-game đột phá. Code REALMS xác nhận:
+- Luyện Hư→Hợp Thể: **dtthai**, ty_can×5 + dv_tinh×3;100tr LT;22%.
+- Hợp Thể→Độ Kiếp: **dkchau**, dl_tinh×3 + lk_moc×2 + cu_sa×2;140tr;17%.
+- Độ Kiếp→Thiên Tiên: **ptan**, tm_ngoc×4 + tv_vu×3;200tr;12%.
+Không nhầm dkchau thành công thức bước Luyện Hư→Hợp Thể; không dùng con số90tr ghi nhầm ở tài liệu cũ thay100tr hiện hành.
+Nguồn nguyên liệu cũ giữ nguyên. Do phân bố trước đó không tạo tuyến Luyện Hư khép kín tới cổng dự kiến, Thiên Uyên bổ sung trọn bảy vật liệu trên; không tái cân khu cũ. Các gap bước thấp trong v26 vẫn chờ rà tổng, không tuyên bố đã sửa toàn game.
+
+**Mỗi xác boss, cả ba boss dùng cùng bảng độc lập:**
+- ty_can chắc chắn1; thêm1 với40%.
+- dv_tinh30%, dl_tinh20%, lk_moc20%, cu_sa20%, tm_ngoc15%, tv_vu12%; mỗi nhánh độc lập, mỗi lần trúng thêm1.
+- Trang bị độc lập: r5=25%,r6=24%,r7=2%; có thể cùng trúng, không phải tổng51% loại trừ nhau. Pool native đúng nhân vật; không thêm tier.
+**Hòm riêng bảo đảm:** boss1 ty_can2+dv_tinh1;boss2 dl_tinh1+lk_moc1+cu_sa1;boss3 tm_ngoc2+tv_vu1. Ngoài ra mỗi hòm có6 ô bảng thường. Muốn nhận phải nhặt và thoát thành công; chết/hết giờ không trả đồ.
+Ba lượt đủ ba boss và nhặt toàn bộ bảo đảm cho ít nhất ty15,dv3,dl3,lk3,cu3,tm6,tv3: đủ vật liệu **một lần thử từng bước** đến Thiên Tiên, không phải chắc chắn đột phá thành công. Thất bại cần farm lại; vẫn phải đủ LT. Cần chừa túi: bảo đảm12 ô vật liệu mỗi lượt, không tự gửi vào kho nếu không nhặt; túi lớn12ô/vòng20ô native còn nguyên. Có thể ưu tiên vật liệu và bỏ đồ thấp.
+
+**Bảng thường mỗi ô:** q=m×balLuck(); p=1.1 khi pet cóc native đang hoạt động, còn lại1. Các ngưỡng tích luỹ r6 .004qp; r5 đến .064qp; r4 đến .244q. Bởi vậy xác suất r6=.004qp, r5=.060qp, r4=.244q−.064qp, phần còn lại TABLES thấp hơn4; thuốc đổi cấp theo pattern engine. Khi balLuck=1,không pet: ô thường m1 r6 .4%/r5 6%/r4 18%; hòm m1.2: .48%/7.2%/21.6%; ô xác boss m2: .8%/12%/36%. Xác boss có5 hoặc6 ô thường native ngoài các nhánh đặc biệt. Bonus may mắn/pet chỉ tác động bảng thường, không đổi24%/2% đặc biệt.
+Một lượt ba boss có xác suất ít nhất một r6 đặc biệt **56.1024%**, so với mốc Hư Không khoảng16%/4boss; r7 đặc biệt ít nhất một **5.8808%**. Không tính ô bảng thường vào các xác suất này.
+
+**Cơ duyên chính thức tại Sự kiện:**
+- Hư Không một mục riêng, giữ10boss hạ+thoát/1lượt r6, bộ save.hk26 không đổi.
+- Thiên Uyên mục riêng, save.tu27 tương thích ngược; mỗi **25 boss hạ và thoát thành công** tích1lượt chọn pháp khí HOẶC pháp y r7 đúng nhân vật. Hai bộ đếm độc lập.25 là tự cân theo mốc dự kiến v25 và tier cao hơn mốc10 của Hư Không; phân bố tạm chờ đợt rà tổng.50boss bảo đảm chọn đủ hai ô:17 lượt đủ3boss=51boss, không cần dựa may mắn rơi2%. Đếm chỉ lúc thoát, không đếm kill rồi chết.
+- Sửa cosmetic Hư Không: nhãn Sự kiện không đè dòng đếm;0lượt nút thật sự disabled/aria-disabled và mờ, có dòng trạng thái; có lượt mới sáng. Không đổi logic v26. Hai mục dùng nguyên evc/ev-hd/ttl/note/whBtns/sbtn/pri, màu/font/nút/popup tím native. CSS chỉ scoped bố cục một cột, nhãn static, wrap và nút cao44px. Không đưa cơ duyên ra màn khác.
+
+**Ngoại lệ catalog cần thiết:** kiểm kê không có pháp y r7 để kín cổng Vạn Mộc. Chỉ thêm ARMORS.tu27_hmy “Thiên Uyên Hồng Mông pháp y”,r7,AP340,block.75,regen2,giá shop0,craft:true,tu27Only:true; kế thừa td_thaihu và né12% giảm thêm30%, dùng icon native. GEARVAL60tr. Đây là món tự thiết kế v27, không bịa là đồ nguyên văn nguồn; mọi giá trị là phân bố tạm chờ đợt rà tổng. Thấp hơn đích r8 và nối r6→r7; không thêm tầng hiếm. Pool vòng quay loại tu27Only nên nguyên pool v26; shop tối đa r4, không bán món mới. Native75+7món nguồn+5bảo vật Hư Không không bị sửa thông số. Chat chỉ nối snapshot catalog mới cuối ngân hàng, không đổi chỉ số món cũ/TK26/TK23.
+
+### Kiểm tra hợp lý
+- Chuỗi khép kín: farm Thiên Uyên → vật liệu ba bước + LT riêng → Thiên Tiên, đồng thời r6 cải thiện và r7pair từ50boss → đủ slot dự kiến Vạn Mộc. Vạn Mộc vẫn chưa mở; không hứa hiện có nút vào khu chưa xây.
+- 900s: đo fixture60s đòn thường realm6/r6, không Q/R/pet: Hàn101.47,Lôi113.47,Uyển203.23,Họa133.45 dmg/s. Chỉ số là đánh mục tiêu đứng yên, nhân vật bất tử **chỉ trong phép đo**, không phải thắng tự động hay số đo iPhone. Với ba boss27900HP+AP, còn lá chắn/heal/buff và đường đi, cần tập trung boss/nhặt chọn lọc; không thiết kế clear toàn84địch trong900s.900s là ngân sách chiến thuật tạm, cần chủ game test sinh tồn thật.
+- Kinh tế: phí8tr tương đương9.6–10.7phút ở mốc Hư Không .75–.83tr/phút. Mô hình10seed hòm cho trung bình123.92825tr giá trị danh nghĩa; mô phỏng100000 mẫu nhánh xác boss **dùng6ô (cận trên của5–6ô thực tế)** cho15.0664252tr/boss; tổng169.1275256tr. Giả định chỉ hiện thực80% giá trị,75%lượt thành công, trừ8tr thì khoảng1.16–1.29tr/phút ở15–13.5phút/lượt. Đây là mô hình cận trên, không phải thu nhập bảo đảm hay log thật; chưa trừ thuốc/sửa/giám bảo, chưa tính giá bán vật liệu hay quà chọn r7. Tất cả phân bố tạm chờ đợt rà tổng.
+
+### Harness trước commit, không đăng nhập thật
+Fixture cô lập trong iframe không mạng/CSP connect-none, RAM save, không Firebase; production không thay auth. PRNG seed1–10; comparator Math.random trong sort được chuẩn hoá ở fixture cho cả bản cũ/mới (không đổi production). Pixel-read bị công cụ riêng tư chặn nên fixture dùng canvas trắng; không tuyên bố đã test mỹ thuật sprite/FPS/Safari thật.
+1. Snapshot đầy đủ sáu khu cũ×10seed: **60/60 JSON y hệt trước/sau**; reset đầy đủ trạng thái giữa seed. Thiên Uyên1–10 lặp hai lần ổn định,84địch/39hòm mỗi seed; kiểm boss3,kills0,cổng đóng ban đầu. Hash seed1–10:3107158b,a6dce9b8,be1b455f,10f963a1,43abc07b,4ab774e4,b0776764,eb1a6597,9c1398b5,d3165013.
+2. Chat mock: gửi thường,khoe đồ,TK26,TK23,emoji,lọc CW22_BLOCKED,101khoe liên tiếp không giới hạn ngày; không gửi tin thật. Món pháp y mới encode70byte và decode đúng. Bốn nhân vật có pool vòng quay/công thức/cảnh giới/mốc đăng nhập nguyên v26.
+3. Cổng: realm5,thiếu từng ô r6,7,999,999LT đều không thu phí/không sinh raid;realm6/7/9 hợp lệ thu8tr;resume cùng G không thu lại. Cố tình lỗi genMap không thu phí/không ghi save.
+4.100000roll **mỗi boss**: r5=25023/24754/25062;r6=24267/24438/23833;r7=1995/1947/2001. ty tổng140033/140174/139866 gồm100000bảo đảm mỗi boss;dv29907/30051/30036;dl20018/20132/20167;lk19996/19862/19877;cu19832/20202/19970;tm15030/15042/15068;tv11930/12098/12062. Khớp dao động thống kê thiết kế, không ép số ngẫu nhiên bằng đúng kỳ vọng.
+5.100000roll mỗi nhánh bảng thường m1/m1.2/m2: r4=17754/21782/35952;r5=5892/7293/12002;r6=408/458/829.16fixture ngưỡng, không item undefined. Khiên450,heal300→480,buff/hết buff,3/5tiễn/báo.8s/blink,ba boss→một đàn,đường đến đàn,không trả loot khi ngoài đàn/kill rồi thua,drop idempotent đều qua. Win thật qua tiến trình đàn trả đồ/count; chọn r7 hai ô cho4nhân vật,không cho claim lần3,không chạm HK.
+6. Layout DOM touch390×844 và390×476 mô phỏng bàn phím: scrollWidth390,không tràn ngang;hai thẻ cơ duyên343px,nút150.5×44,nhãn không giao nhau,0lượt disabled opacity.45,có lượt bật. Cổng/HUD/đàn/nút nhặt46px/popup trong viewport;popup ở476px cao404.594 vừa màn. Hai lần công cụ ảnh bị chặn credential-masking dù retry, nên đây là kiểm hình học DOM và draw runtime blank-assets, **không phải ảnh chụp Safari thật**.40frame update/draw và30frame đàn không lỗi.
+7.22script inline game đều new Function thành công trước commit; buffer editor đầy đủ được đọc lại qua copy event CodeMirror và đối chiếu. GitHub giữ CRLF như bản gốc: blob game13914f212ef5772c0b0febb4647ab9c59aa70bce,2,499,555byte,SHA256 6fbd9ff35f0864a7faad2e06303a8004c6d22499b40825c85e091fdde55f840a. So với buffer LF chỉ khác xuống dòng, nội dung test y hệt.
+8. Live Pages ?v=27 đã HTTP200 và cùng byte count/SHA256 với blob trên;12/12 pack0..11 HTTP200. Guard thiếu phiên chặn boot ready đúng như v26; không đăng nhập thật. Trang chủ chỉ chuyển URL Vào Game26→27 trong commit riêng sau phụ lục này; kết quả commit cuối/live được ghi ở báo cáo bàn giao, không giả tạo hash chưa phát sinh.
+
+### Chủ game test iPhone
+Mở từ trang chủ v27 rồi thử standalone;realm6+hai ôr6/phí8tr;vào lại sau iOS tắt ngầm không trừ lần2;né blink/tiễn,khiên,hồi máu;hạ đủ3boss và thoát đàn mới nhận đồ/count;thử chết/hết giờ;Sự kiện hai mục riêng/0lượt mờ/có lượt chọn;popup khi bàn phím mở;chat thường+khoe cũ/emoji. Lưu ý fixture không thay thế test cảm giác chiến đấu, hiệu ứng native và khôi phục tiến trình thực trên iOS.
