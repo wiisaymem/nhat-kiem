@@ -1030,3 +1030,143 @@ Mô hình THAM KHẢO, không phải farm người thật: giả sử lấy ra20
 5. Kiểm tabPhápBảo riêng, giá/giải NgũSắc không đổi; khoe đồđỏ/hỗnđộn và đọc chỉ số popup.
 
 V25 giữ nguyên hotfix v24.1/TK26 và204 entry từ điển snapshot bất biến. Tin thường đã được chủ game xác nhận gửi thật ởv24; khoe đồ đã thu gọn, vẫn chờ xác nhận máy thật, không tự coi permission-denied đã hết.3slot phó bản mới chỉ ở bảng, không triển khai nội dung.
+
+
+---
+
+## PHỤ LỤC v26 — HƯ KHÔNG TIẾT ĐIỂM (10/12/2026)
+
+### 1. Phạm vi và nguyên tắc tiến trình
+- Dựng bí cảnh thứ tư, một tầng 60×60, theo chỉ thị chủ game: không dựng T2 Luyện Hư. Thiên Uyên Biên Thành và Vạn Mộc Linh Lâm chỉ giữ slot DỰ KIẾN. Không thêm cảnh giới/thang trang bị, không đổi cơ chế đột phá, không đổi balance năm bản đồ cũ.
+- Nguyên tắc chuẩn từ v26: mỗi phó bản N phải cung cấp (a) nguyên liệu cho bước đột phá kế tiếp, (b) trang bị đủ cổng phó bản N+1. Phân biệt công thức runtime với thiết kế chứng vật nhận diện/Đạo quả ở v25: phần thiết kế đó chưa được triển khai, v26 không tự thu thêm chứng vật hay Đạo quả.
+- Mọi con số tự chọn dưới đây là **phân bố tạm chờ đợt rà tổng**; không cam kết tốc độ farm người thật hoặc tự sửa nguồn cũ để làm đẹp bảng.
+- Không đụng Firestore/rules/Console, thanh toán, thư mục game/, domain khác, auth/remember trang chủ, wheel/Ngũ Sắc Thiên Y, thành tựu 7/14/21, shop trần r4, logic chat v25. Save chỉ thêm hk26={bosses,claimed}, thiếu trường tự hiểu 0.
+
+### 2. Nguồn đối chiếu nguyên văn và chuyển thể
+Nguồn: https://github.com/wiisaymem/pham-nhan-tu-tien/blob/51be0d31e24b9bfaab611003fd0869a46dc4d146/index.html ; object dt.hk và Au/Qc/Ou/Iu/ju/Bu cùng xử lý generic boss6. Lấy Git tree/blob base64; không lấy sprite/ảnh/hiệu ứng từ repo nguồn.
+
+Nguyên văn dt.hk.desc:
+> Nút không gian nơi Nhân Giới chạm vào thượng giới, bị vây giữa hư không vô tận. Phong bạo không gian quét qua theo từng đợt: đứng ngoài Định Không Trụ sẽ bị xé thân. Khe nứt không gian đóng mở thất thường, bước vào là bị cuốn sang nơi khác. Hư không thú thoắt ẩn thoắt hiện, lách ra sau lưng con mồi. Hư Không Thú Vương canh giữ tiết điểm giữa bản đồ, ba hộ vệ canh ba góc: phải hạ cả 4 boss thì truyền tống mới mở. Cần Hoá Thần, pháp khí và pháp y Thiên phẩm (đỏ) trở lên. 15 phút.
+
+| Chi tiết nguồn | v26 chuyển thể |
+|---|---|
+| dt.hk: fee=4000000,time=900,boost=1.3,dmgMul=1.55,bots=6 | Giữ các mốc này. REALMS Hóa Thần thực tế index5, kiểm tra cả pháp khí/pháp y r5+, không chỉ một ô. Không giảm phí HK bằng VIP; đan/bảo hộ/phúc lành chọn thêm tính riêng theo engine. |
+| Một mặt bằng, Thú Vương giữa và ba hộ vệ ba góc | Một tầng 60×60; bốn boss đúng tên; hạ cả bốn mới mở duy nhất đàn truyền tống. Không đưa T2 trong bảng v25 thành nội dung. |
+| Hư Không Thú Vương; Hư Ảnh Ma Quân; Tinh Hà Cự Thú; Liệt Không Yêu Hoàng | Giữ nguyên tên và vai trò. Không thêm Trấn Ma quan/elite vì nguồn HK không có. |
+| Hư không thú xuất hiện sau lưng, nguồn còn có quái thường/6 tu sĩ | 8 thú,56 hộ vệ thường,6 tu sĩ nội bộ,4 boss =74 địch ban đầu; tu sĩ dùng tên/lớp engine có sẵn, không giả là NPC mới từ nguồn. |
+| Iu: t/z/b/s | Hư Không Trảm / Không Gian Phong Toả / Thuấn Không / Triệu Hư Thú. Thú Vương tzb; Ma Quân tb; Cự Thú zs; Yêu Hoàng tz. Boss đổi nhịp dưới50%HP. |
+| Generic boss6: Hư Không Chấn Thiên, Hư Ảnh Xung Kích | Chuyển thành hai chiêu riêng Thú Vương, có báo trước, không chạy chồng bộ chiêu generic cũ. |
+| Au:7 Định Không Trụ,7 khe nứt | Giữ số lượng. Trụ cố định để bảo đảm chạy kịp; khe ngẫu nhiên seed, tránh điểm vào và vị trí đặc biệt. Đường trống, không nhà/đá chặn; không thêm secret gate. |
+| Ou: bão đầu75s,báo7s,bão9s,nhịp95s; sau675s nhịp55s; mất8/12HP mỗi giây | Giữ các mốc, khoảng nghỉ tính từ hết đợt để không dồn bão khi frame chậm. Trụ bán kính ellipse90 (trục y chia1.3), Bách Pháp Ma Khải giảm nửa như nguồn. Bão dừng cùng pause/mất mạng. |
+| Mô tả dt nói bị cuốn nơi khác, nhưng code Ou giết tức thì khi vào tâm khe24px, trừ lúc dash | Ghi rõ khác nguồn: chọn chuyển vị không gian, KHÔNG chết tức thì trên điện thoại. Báo2s, mở7–13s, đóng3–7s; hút trong120px, tối đa150px/s; chạm tâm chuyển về trụ, mất8%HP tối đa nhưng không xuống dưới1, hồi3s, dash tránh. Đây là tự cân, không tuyên bố code nguồn vốn an toàn. |
+| ju: đủ4 boss mới thoát, rương Thú Vương | Rương chỉ mở sau Thú Vương chết; đồ chỉ thành tài sản khi nhặt rồi thoát đàn đủ thời gian5s. Hết giờ/chết không cộng tiến độ, không tự phát quà ngoài túi. |
+| Nguồn có hư không thạch/tinh thần sa/hạch/liệt phiến/chi tâm | Thêm5 bảo vật ITEMS, không phải trang bị: hkthach r4 900000; tinhsa r4 860000; hkthd r5 5600000; kgla r5 5400000; tdtam r6 40000000. Giữ tên/giá/rank nguồn. hkthach khác hk_thach nguyên liệu đột phá10tr; không nhập nhằng hai ID. |
+| Nguồn có cơ duyên/đồ hiếm, bảng v25 dự kiến chọn r6 mỗi10boss | Thực thi cơ duyên chọn pháp khí/pháp y r6 mỗi10 boss đã THOÁT thành công; dùng gear native, không tạo tầng đồ mới. |
+
+Sprite chỉ nội bộ: guard/tiger/boss3/boss2/boss5 (fallback sẵn có), theme ma nội bộ đổi nền tím; hiệu ứng vòng/cảnh báo vẽ canvas. Icon năm bảo vật alias kshn/mkth/tmquan/lkchau/mtha nội bộ, không sao chép hình nguồn.
+
+### 3. Cổng, bố trí, quái và số tự cân
+- Hóa Thần5+, pháp khí r5+, pháp y r5+,4.000.000LT;900giây. Validate trước sinh và trừ phí; map lỗi/điểm vào không hợp lệ không mất phí. Vào lại trận còn trong RAM dùng wrapper v20, không sinh/trừ lần hai dù tiền đã0. Không hứa resume sau iOS giết hẳn tiến trình: v20 chỉ giữ trận khi RAM còn; save người chơi vẫn theo hệ cũ.
+- Tile48; vào (7.5,52.5); boss giữa(30.5,28.5), ba góc(9.5,10.5),(49.5,10.5),(49.5,49.5). Đàn dưới node170px sau4boss. Kiểm reachability trước thu phí.
+- 7 trụ tại tâm tile (18.5,8.5),(40.5,8.5),(8.5,30.5),(22.5,40.5),(49.5,30.5),(16.5,53.5),(45.5,53.5). Bố trí tự chọn vì thử sinh ngẫu nhiên có seed cần12.8s, vượt7s báo bão; bản cuối xa trụ nhất927px ~4.9s tại190px/s. Không có vật cản kín gây kẹt lối.
+- Hộ vệ56×620HP,30dmg,96speed; thú8×850HP,36dmg,128speed. Sáu tu sĩ520HP,150AP,32dmg; dùng lớp/gear AI engine. So ks123địch, HK74địch: giảm mật độ để chừa thời gian bốn boss và né bão, không copy hpMul1.6 nguồn nhân lần nữa.
+
+| Boss | HP / AP / dmg cơ sở / speed | Chiêu và lý do |
+|---|---|---|
+| Hư Không Thú Vương |8000 /280 /56 /128| tzb, Chấn Thiên, Xung Kích; mốc cao hơn ks Ma Tổ phân thân6200HP/240AP/**50dmg**, KHÔNG phải240dmg. HP+29%,AP+16.7%,dmg+12%. |
+| Hư Ảnh Ma Quân |5400 /240 /46 /126| tb, nhanh/gây áp sát; ít HP hơn vua để đủ thời gian. |
+| Tinh Hà Cự Thú |5200 /220 /45 /108| zs, vùng khoá + triệu thú; chậm bù quái phụ. |
+| Liệt Không Yêu Hoàng |5700 /250 /48 /118| tz, đạn/vùng ép góc. |
+
+Các HP/AP/dmg/mật độ/vị trí trên tự cân cho giai đoạn Hóa Thần, không phải số gốc nguồn; **phân bố tạm chờ đợt rà tổng**. Nguồn vua3900HP/34dmg, hộ vệ2900/2800/3100HP và35/33/36dmg không bê nguyên vào tiến trình mới.
+- Tất cả boss melee reach80,wind0.75s,cd2.1s; dmgMul1.55: vua86.8dmg raw trước giáp so ks75; hộ vệ46.5,thú55.8. Đòn thường vẫn engine.
+- Trảm báo0.75s,10/14 đạn theo phase,speed340,life1.5; công thức21×TB×PVP×BOTM=40.95 raw ở fixture. Hồi6.5/5s.
+- Phong Toả báo thi triển0.75s rồi3/4vùng,r64,báo1.1s,14×TB=27.3raw; hồi8/6s.
+- Thuấn Không báo0.8/0.6s,điểm quanh người90×72,nghỉ chém0.55s sau chuyển,hồi12/9s. Không nhảy vào tường.
+- Triệu thú mỗi22s,phase vua có một đợt; cap4thú triệu,420HP/28dmg; không phát thêm gear boss. Cap tự chọn tránh quá tải mobile.
+- Chấn Thiên báo0.75s,đánh gần155px,32×TB=62.4raw,hồi9/7s. Xung Kích khoá hướng0.8s,440px/s trong0.35s,34×TB=66.3raw,mỗi lao một hit,hồi10/8s. Các cảnh báo thêm là tự cân cho điều khiển cảm ứng.
+
+### 4. Logic loot — phân biệt trang bị, bảo vật, vật liệu
+Mọi tỷ lệ tự cân mới là **phân bố tạm chờ đợt rà tổng**. Các nhánh nói độc lập có thể cùng trúng; tỷ lệ một slot không phải tỷ lệ cả rương. Chưa nhặt/thoát thì chưa nhận.
+
+**Rơi thêm từ từng boss (ngoài loot xác cơ bản5–6slot):**
+- Mỗi boss16% một trang bị đỏ r5, pool GEAR25_RED: hlw5,s25_rs1,s25_rs2,a8,a9,td_clgiap; wConv chuyển dòng vũ khí theo lớp như engine.
+- Vua8%, mỗi hộ vệ3% một trang bị hỗn độn r6, pool GEAR25_CHAOS: s25_hdk,s25_hds,s25_hdg,s25_hdg2,s25_hdt. Đây là TRANG BỊ, không nhầm chi tâm r6 bảo vật.
+- Mỗi boss độc lập15% lm_tinh và15% hv_tinh (hai roll riêng).
+- Mỗi hộ vệ thêm50% một hkthd/kgla chia đều theo nguồn; vua không có nhánh phụ này.
+- Toàn bộ4boss: xác suất có ít nhất1 trang bị đỏ =1−0.84^4=50.212864%; có ít nhất1 trang bị r6=1−0.92×0.97^3=16.034084%. Không phải bảo đảm đủ cả vũ khí/áo.
+
+**36 rương/tủ/két thường,4slot mỗi cái**: hk26Loot với q=1.2×1.7×balLuck. Không pet/luck thêm thì mỗi slot: bảo vật r6 0.102%, bảo vật đỏ1.224%, vàng10.2%,ngọc0.816%; còn lại bảng thường r<4, trọng số tier như engine. Pool r6=SHINY+tdtam; đỏ=REDS+hkthd/kgla; vàng=GOLDS+hkthach/tinhsa. Pet toad nhân1.1 riêng nhánh r6/đỏ; ngọc giữ nhánh cuối; không sửa bảng loot toàn cục. Đan/hộ giáp thấp tự nâng med3/arm3 theo giai đoạn. Mỗi container thêm roll độc lập3% đỏ (nửa cặpHK,nửaREDS),10% vàng (60%cặpHK,40%GOLDS).
+- Loot xác dùng q=2×1.7×balLuck: cơ bản mỗi slot r6 0.17%,đỏ2.04%,vàng17%,ngọc1.36% ở baseline. Các tỷ lệ này là BẢO VẬT; trang bị boss16/8/3% nằm nhánh riêng bên trên.
+
+**Rương phong ấn Thú Vương**:6slot thường + một prize + một bảo vật đỏHK chắc chắn + **1 lm_tinh +1 hv_tinh chắc chắn**; thêm độc lập25% một món chaos/pangu/jdie và35%tdtam theo nguồn. Prize gốc Bu:5%tdtam,8%SHINY,53%nhóm đỏ,34%nhóm vàng; khi đưa vào rương vua, prize chọn tdtam được đổi thành đỏHK đúng source executable, để nhánh35%chi tâm không bị mô tả sai thành40%. Slot cơ bản vẫn có thể trúng chi tâm:35% chỉ là NHÁNH RIÊNG, không phải tổng xác suất cả rương có chi tâm. Các món chaos/pangu/jdie là bảo vật, không tính vào8%gear r6.
+
+**Cơ duyên bảo đảm**: chỉ boss trong lượt thoát thành công mới cộng. Mỗi10boss chọn một lần: pháp khí r6 dòng nhân vật hoặc Thái Hư Tiên Y td_thaihu r6. Sau3lượt đủ12boss có lượt chọn đầu;5lượt=20boss đủ chọn hai ô. Không tiêu LT, không RNG, không tạo vật phẩm mảnh giả; claimed ngăn nhận lặp. UI44px, wrap390px.
+
+**Nguyên liệu đột phá và chuỗi kín:**
+1. Farm4boss, mở rương, NHẶT lm_tinh/hv_tinh, đủ chỗ túi; giữ lại không bán.
+2. Thoát đàn thành công mới giữ đồ/cộng cơ duyên. Rương1+boss4×15% => kỳ vọng1.6 mỗi loại/lượt đầy đủ. Tối đa5lượt thành công và thu đủ rương có5LM+5HV, đủ công thức5LM+4HV cho MỘT lần chế **Luyện Hư linh châu (htchau)**. Không phải Hóa Thần châu; ID htchau dễ gây nhầm tên.
+3. Engine REALMS[6]: Luyện Hư,70trLT,htchau,p0.28. Không sửa công thức/mini-game/xác suất/LT; đủ nguyên liệu một lần không bảo đảm đột phá thành công. Chứng vật nhận diện/Đạo quả mới ở bảng v25 vẫn CHỈ thiết kế.
+4. Cùng5lượt đã có20boss thoát => chọn đủ pháp khí/pháp y r6 cho **điều kiện GEAR** Thiên UyênT1 dự kiến. Chưa có content/cổng Thiên Uyên; còn phải đạt Hợp Thể index7 và12tr theo kế hoạch. Hóa→Luyện đã có nguồn đúng vùng; Luyện→Hợp Thể cần vật liệu/phân vùng sau, không tuyên bố toàn bộ tiến trình tương lai đã chạy kín.
+
+### 5. Bảng xương sống cập nhật (thay trạng thái thiết kế, không ghi đè phụ lục v25)
+| Cảnh giới | Khu / trạng thái v26 | Cổng | Cung cho bước sau |
+|---|---|---|---|
+|Phàm Nhân0|Thất Tinh,giữ nguyên|0LT,gear≤r3|linh thảo/đan Luyện Khí|
+|Luyện Khí1|Thất Tinh/Huyết Ảnh,giữ nguyên|capThấtTinh1;HuyếtẢnh0.4tr|vật liệuTrúcCơ phải dự trữ trước cap|
+|Trúc Cơ2|HuyếtẢnh,giữ nguyên|0.4tr,cap2|KimĐan;đồr3/vàng tới HTĐ/Cốc|
+|Kim Đan3|HTĐ/Cốc,giữ nguyên|1tr+r3 /1.5tr+r4|đỏ2%/3%boss,login7/14 bổ sung|
+|Nguyên Anh4|ks,giữ nguyên|2.5tr+cặpr5|đỏ12%/boss;gear6 0.5/0.5/2%;không đổi|
+|Hóa Thần5|**Hư Không MỘT TẦNG ĐÃ DỰNG**|4tr+cặpr5,900s|gear6 8%vua/3%hộvệ,cơduyên10boss/slot;LM/HV choLuyệnHư|
+|Luyện Hư6|Hư KhôngT2 **DỰ KIẾN,KHÔNG TRIỂN KHAI**|slot8tr+cặpr6,không mở cổng|slotr6/r7hiếm,vật liệuHợpThể còn chờphân vùng|
+|Hợp Thể7|Thiên UyênT1 **DỰ KIẾN**|12tr+cặpr6|slotr7/chọn1slot25boss,không content|
+|Độ Kiếp8|Thiên UyênT2 **DỰ KIẾN**|18tr+cặpr7|slotr7/r8hiếm,vật liệuThiênTiên,không content|
+|Thiên Tiên9|Vạn MộcT1/T2 **DỰ KIẾN**|25tr+cặpr7,r8khuyếnnghị|slotendgame/chọnr8mỗi50boss,không content|
+
+### 6. KIỂM TRA HỢP LÝ
+**6.1 Chuỗi khép kín — ĐẠT cho phần v26, CÒN GAP lịch sử/tương lai được nêu rõ**
+- Cổng HK đòi cặpđỏ có đường trước: ks12%/boss,HTĐ2%,Cốc3%; thành tựu7ngày pháp khí đỏ/14ngày áo đỏ,craftáo đỏ; vòngquay1%đỏ/0.1%gear6 chỉ nguồn phụ, không bắt buộc. Không khóa cổng bằng jackpot r6.
+- Hóa→Luyện: nguồnLM/HV vùng phù hợp đã bổ sung HK, bảo đảm một bộ5/4 sau≤5lượt THÀNH CÔNG có nhặt/giữ. Đồr6 đủ cổng tương lai có chọn haiô sau20boss; không nhầm r6bảo vật với r6gear.
+- T2 không dựng theo chỉ thị; Luyện→HợpThể chưa phân vùng thực tế, vì vậy chỉ khép kín nguyên liệu bướcHóa→Luyện và điều kiệnGEAR ThiênUyên, không nói đã mở đượcThiênUyên hiện nay.
+
+**6.2 Cân bằng, thời lượng — ĐẠT trong mô hình có điều kiện; chờ test iPhone thực**
+- Đo actual engine đòn thường60s,4nhânvật,r5/r6,realm5,khôngQ/R,khôngpet/extra,dummyguardAP0,bấtđộng,seed26026; P bất tử chỉ để đoDPS, không dùng kết quả đó khẳng định sinh tồn. DPS r5/r6: HànLập92.67/99.07;LôiVân103.57/109.54;Uyển175.03/185.35;HọaĐiệp120.85/130.46.
+- Lấy yếu nhất r5=92.67,60%thời gian đánh (40%né/chạy): tổngboss24300HP+990AP+12hộvệ/4thú10840HP =36130 /55.602 ≈650s. Cộng75sdi chuyển,45snhặt,40svòngtrụ ≈810/900s,đệm90s. r6yếunhất99.07 cho≈768s. Đây là một lộ trình, KHÔNG quét sạch64quái,không bảo đảm người chơi kỹ năng thấp; nhặt20%giátrị là giả định kinh tế riêng.
+- Vòng4boss~7334px,đườngthẳng~39s tại190px/s;75sđã chừa vòngné. R5a8 cònAP250,block75%×hệsốtier0.85=63.75%: hitvua86.8 còn~31.465HP khi cònhộthể;hếtAP chịuđầy,máu185 không thể đứngăn3hit. Cần né telegraph/đan, không thiết kế vôđịch.
+- Trụ cố định xa nhất927px/190≈4.9s<7s cảnhbáo. Đã loại bảnngẫu nhiên cóđường12.8s. Bão8/12HPs vẫn nguyhiểm nếu bỏtrụ; pause không làm bão chạybù hàngloạt.
+
+**6.3 Loot/economy — ĐẠT theo mô hình, phân bố tạm chờ đợt rà tổng**
+- Gear6 HK≥1/4boss16.03%,ks≈2.98%/3boss;đỏHK50.21%vsks31.85%. HK nguồnchaostốthơn,highergate/fee/bốnđịchmạnh;ksvẫnnguồnđỏvàđườngtrướccổng,không bịxoá/nerf.
+- Tổnggiádanhnghĩa container seed1–10 TRỪLM/HV: trungbình75.7125tr,min39.04tr,max120.8tr;158–162slot gồmquàphụ. Môphỏng100000xác mỗi4boss, giáloot xác không tínhLM/HV:5.63349635+6.77806305+6.76404635+6.7607653=25.93637105tr. Tổngmốc101.64887105tr, không có nghĩa nhặt được hết hay LT tự tăng.
+- Cùng cáchmôhìnhv25:giữ/bán20%giátrị,thànhcông75%,phí4tr,trận15phút => (101.64887105×0.2×0.75−4)/15≈0.7498trLT/phút;13.5phút≈0.8331tr/phút, sátmốcHóaThần0.8tr/phútđãduyệt. Recipegiữkhôngbán,tỷlệrollcơduyênkhôngtínhLT. Chưa trừđan/sửa/giámđịnh/phụphí,không bảođảm mứcnhặt20%mọilượt. So mốcksv25~0.415tr/phút chỉthamkhảo vìbảngcũkhôngcộnglootbossmới.
+- LT70tr/p28%tươngứngkhoảng333phútLT-only ở0.75tr/phút hoặc300phút ở0.833tr;v25dựkiến313. Không phải tổngthờigiangồmchờđồ/mini-game/thấtbại.
+- 36rương×4slot thayvì mậtđộđịchks123 giúpfarm/chọnđồ trong900s; sốrương/slot/bossbonuslàtựcânchovùngcao, không sửa5khu.
+
+**6.4 Rà nhanh vùng cũ — LIỆT KÊ, KHÔNG SỬA v26**
+| Bước / nguồn runtime đã đối chiếu | Kết luận / đề xuất rà tổng |
+|---|---|
+|Phàm→Luyện:thảoThấtTinh|Cóvùngphùhợp;giữnguyên.|
+|Luyện→Trúc:tt_lo3 banđêmThấtTinh28%quái,gv_nang2bossĐộcGiao1–2|Cónguồntrướccap;phảidựtrữtrướckhilênTrúc. Khôngthểquaylạirealm2.|
+|Trúc→Kim:hlchi3,hl_tam1MẫuThụ,ah_phach1 từ5hồntinhdịtượng|HuyếtẢnhcap2phùhợp;giữnguyên.|
+|Kim→Nguyên:hn_hoa3 từHuyếtNguyệt30%,lb_phien3LinhBảoHộPháp1–2|NguồnHuyếtẢnhcap2khôngkhớprealm3;HTĐ/Cốcchưacóphânphốimớiđảmnhận. CHƯAĐẠT,đềxuấtchuyển/đặtnguồnHTĐ/Cốcđợtràtổng.|
+|Nguyên→Hóa:ht_tuy3HuyếtTrì1–2,hk_thach2giámđịnhđỏ+thật30%|Giámđịnhcóđường;HuyếtTrìởvùngcap2lệchgiaiđoạn,kschưathựcphânphốimaterialtheobảng. CHƯAĐẠT,đềxuấtkscunght_tuy.|
+|Hóa→Luyện:lm_tinh5LinhĐiềnhằngngày,hv_tinh4HuyếtVũ30%|LMngoàiphóbản,hvởcap2lệch. v26ĐÃBỔSUNGnguồnHKcảhai;khôngxoánguồncũ.|
+|Luyện→Hợp:ty_can5HuyếtLiễuThụYêuelite60%/thủlĩnh2,dv_tinh3mini-game75%/92%|Tyởvùngthấp,ĐạoVậnngoàiphóbản;CHƯAĐẠTphânvùng. T2dựkiếnkhôngdựng;đềxuấtlượtsauquyếtđịnhvùng.|
+|Hợp→Độ:dl_tinh3luyệnđanCực,lk_moc2MẫuThụrealm≥7,cu_sa2ÂmHồnrealm≥7|Haiđiềukiệnrealmcaobịcapvùngthấpchặn;CHƯAĐẠT. SlotThiênUyênT1tươnglai,khôngsửacap.|
+|Độ→Thiên:tm_ngoc4MẫuThụ/LinhBảorealm≥8,tv_vu3mini-game≥90%realm≥8|NgọcbịcapHuyếtẢnhchặn,LinhVũngoàiphóbản;CHƯAĐẠT. SlotThiênUyênT2/VạnMộccầnràsau.|
+
+HuyếtTếĐàn có nguồn nguyênliệu côngthức kế nhưng capHuyếtẢnh=TrúcCơ: không dùng nó để kết luận các realm cao đã kín. Các gaplịchsửkhôngtựývábalancev26,đúngphạmvi; vìvậy không tuyênbố toàngameđãđạtnguyêntắcv26.
+
+### 7. Harness và giới hạn xác minh
+1. Snapshot50/50:seed1–10×ThấtTinh,HuyếtẢnh,HTĐ,Cốc,ks JSONgrid/floor/enemy/container/loot/exit/trap/SECRET/KSD/CC/G_BOSS giốngv25. Fixture cùngsave/HQZbanđầu,sortổnđịnhchoriêngcomparatorrandom. HK10/10seed sinh lặp ổn định gồmHKD,trụ/khe/boss,cùng74địch/37container,reachabilityđạt. KhôngđổiPRNGproduction.
+2. Chat:209/209snapshot(204cũ+5bảovật)TK26encode/decode;204cũgiốngv25,TK23cũđọclạiđúng,36emoji,lọctừCW22_BLOCKEDrõ/néodấuchặnvàcụmtừlànhchoqua. WriterGIẢ60tin(50thường+10khoe),khôngdailycap;payloadname/realm/t/text,permission-deniedgiữnháp/nhảsending. KHÔNG gửiFirestore/chatthật.
+3. Gatefixture:realm4,thiếuphápkhír5,thiếuphápy r5,tiền3999999đềuchặn,phí0/persist0. Đủ5/6/9vàođúng;20tr→16tr,900s,persist1. ResumeGgiữcùngtrận,tiền0khôngtrừlần2. Lỗisinhmapkhôngtrừphí. KhôngtạoQAaccount.
+4. Loot100000rollMỖIboss:Vuađỏ16102/chaos8168/LM15096/HV15077;MaQuân15893/3046/15020/15076;CựThú15951/2977/15236/15169;YêuHoàng15991/2964/15040/15182. Nhánh50%đỏphụhộvệ50081/50156/49930. Nhánhking100000:chaos25041,tdtam35059;containerbonus100000:đỏ2996/vàng9909;prize100000:tdtam5037/SHINY7934/đỏ53095/vàng33934. Sai sốphùhợplấymẫu,khôngsửaxácsuấtđểkhớpsố. Thêm100000lootxácmỗibosschomôhìnhgiá.
+5. Boss/cơchế:Trảm10/14đạn,cảnhbáođúng;PhongToả3vùng/1.1s;blinkchỉsau0.8s,wind0.55;triệuthú;ChấnThiên62.4,XungKích66.3raw. Bão7s báo,trụ0mấtmáu,ngoài8/12HPs;rift8%HP/cd3;thúblinkwind0.45. Pause3600updategiữG/P/HKD/enemy/container/trapnguyên. Hạbossmởđàn0/0/0/1;gọiwinngoàiđànchặn;đứngđàn5snhậnLM/HVvà4progress;chết0progress.20bosschọnđủw/a,khôngnhậnlần3.
+6. Mobilefixture390×844và390×476(giảlậpviewportkhicóbànphím,KHÔNGphảiiOSkeyboardthật):khôngtrànngang(scrollWidth390),cổng/HUD/popuptrongkhung;popupchi tâm390×398.75ởviewport476. Touchmodecủaengine,loot46×46,bag46,attack88,dash58. RiêngHKbỏscale60%nútTìmđểđạt46px;khôngđổiHUDkhu cũ. Fixtureảnhgiảdùngchosnapshotkhôngđánhgiáchấtlượngsprite;fixtureảnhnative40update/draw+20drawởviewportnhỏkhônglỗi,khôngđăngnhập/kếtnốicloud. Chụpảnhbrowserbịbộmaskriêngtưtừchối,nênkhônggiảlànhìnảnhSafari.
+7. Cúpháp22/22scriptinlinegamevà2/2rootbằngnew Functiontrướcmỗicommit;đọclạitoàneditorquaUIcopykhớpnộidung(normalizeCRLFcủaGitHub),khôngRESTPOST.
+8. BootPages/byteverificationđượcbáocáoriêngsaudeploy;phụlụcnàykhôngtuyênbốkếtquảPageschưaxảyra. TrìnhduyệtfixturekhôngthayđượctestSafari/iPhone,standaloneOSkillhayphiênđăngnhậpthậtdobriefforbid.
+
+### 8. Quy trình và checklist chủ game
+Chỉcommitbảnhoànchỉnhsauhồiquy;thứtựgame→phụlụcnày→hrefrootv26. Mỗilầnrefetchtree main/kiểmtracúpháp;khôngWIP,khôngPOSTGitDataAPI. RootdiffchỉhrefVàoGame,auth/remembergiữnguyên. Đối chiếuPagesvớiblobcommittừngbytevàlinkv26báocáoriêng.
+TestiPhone:reloadtrangchủ→VàoGamev26→kiểmcổngHóaThần/cặpđỏ/4tr→farmquái→nébão/trụ/khe→đủ4boss→nhặtLM/HV/rương→thoátđàn→xemtiếnđộ/cơduyên→khoebảovậtmới. Thửẩn/hiệnappkhiRAMcònkhôngmấtphílần2;OSgiếthẳnappvẫngiớihạnresumecũ,khônghứukhôiphụctrận.
