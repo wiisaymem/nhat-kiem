@@ -767,3 +767,26 @@ Bản này CHỈ sửa flow khoe đồ; phần trang bị/tiến trình, vòng q
 - Không đăng nhập thật, không tạo QA, không gửi Firestore/chat thật. Fixture cô lập network, tắt animation/timer, canvas pixel giả; không phải chứng nhận Safari/iPhone thật hoặc hiệu năng. Gửi tin thường v23 vẫn chờ chủ game xác nhận thiết bị thật.
 - Kiểm tiếp trên nguồn hotfix cuối: 50/50 snapshot (5 khu × seed1–10) giống v22; metadata encode/decode roundtrip đúng cả text và snapshot,4 trường wire; link phẩm chất đúng.
 - Khung chính xác390×844: nút y777..821, scrollWidth390. Writer giả: read-connected=false vẫn gửi1lần, xoá nháp, mở khóa; permission-denied giữ nháp, mở khóa, hiện lỗi. Không phải write thật.
+
+
+## PHỤ LỤC v24.1 — VÁ NÓNG: permission-denied chat khi khoe đồ (10/12/2026)
+
+### Bằng chứng máy thật và giới hạn kết luận
+Chủ game xác nhận các tin thường Hello/Haizz… vừa gửi THÀNH CÔNG ởv24; lỗi chat gốc không còn im lặng. Ảnh kế tiếp permission-denied chỉ xảy ra khi gửi kèm Hồng Mông Bảo Khố, nháp/chip giữ nguyên. Đường gửi đã tới Firestore và bị từ chối; không còn coi exception trước write là chẩn đoán chính của nhánh này.
+
+Đối chiếu code: cùng collection chat, chat.doc() tạo autoID mới cho mỗi lần gửi, row.set(payload) KHÔNG merge; không dùng ID cố định/update. Cùng object cuối chỉ name/realm/text/t; t là serverTimestamp SDK. Marker là nội dung STRING trong text, không thêm field thứ5. Khác đáng kể: khoe đồ v23/v24 gửi toàn mô tả/stats/name/source trong base64, dài hơn nhiều so với tin thường.
+
+KHÔNG có file rules trong cây repo, PATCHES chỉ có mô tả create auth!=null, không có nguyên văn bản đã publish. Không mở Console/không sửa rules. Vì vậy độ dài là SUY LUẬN có cơ sở từ khác biệt payload, chưa khẳng định biết điều kiện server cụ thể. Không dựng rules giả rồi gọi là rules thật. Nếu bản ngắn vẫn permission-denied thì phải lấy nguyên văn rules đã lưu/được chủ cung cấp để đối chiếu, không tự nới rules.
+
+### Sửa chỉ phía client
+- Snapshot tĩnh bất biến nằm trong literal CW26_BANK ở client,197entry native +7entry trang bị đã commit trước lúc có báo lỗi. Tin khoe chỉ mang chỉ mục +title +delta (tôi luyện/độ bền/ngọc/số lượng/field khác), không gửi cả mô tả dài.
+- Token TK26 encode/decode trả đúng snapshot lúc chèn; dictionary là APPEND-ONLY: cấm sửa/xóa/đổi thứ tự entry cũ. Khi đổi base item ởbản sau phải thêm entry mới, index map lấy entry mới nhất, còn tin cũ vẫn trỏ entry cũ. Không đọc catalog mới rồi giả đó là snapshot cũ. Không thêm field save hay dữ liệu Firestore.
+- Người đọc mới vẫn giải TK23 cũ và tin không marker. Clientv24 cũ chưa biết TK26 cần tải lại bản mới; root bumpv24.1 để bustcache.
+- Khung gửi khoe bảo thủ <=200BYTE UTF8 cả lời nhắn+marker (không giả đây là giới hạn rules đã đọc). Lời nhắn quá dài báo rõ và giữ nháp/vật phẩm để rút ngắn; KHÔNG cắt âm thầm. Không thêm quota/ngày hay throttle. Tin thường đi nguyên đường cũ, không sửa payload/method/auth.
+- Hồng Mông Bảo Khố +“kh” còn72byte trong fixture.197entry cơ bản roundtrip đúng, tối đa73byte; toàn204entry có7món mới tối đa77byte. Món+10,2ngọc,35độbền,sốlượng999 còn134byte và roundtrip đúng mọi field.
+
+### Harness
+-204/204 snapshot bank encode/decode bằng nhau; giữ text và đúng4khóa wire; tin thường Hello không title/equipment vẫn text Hello.
+-50/50 snapshot5khu×seed1–10 khớpv22.22/22inline script parse trước commit và copy ngược editor khớp toànfile sau chuẩn hóa newline.
+-Method/ID/payload chung được đối chiếu từ code; autoID SDK, không giả đã kiểm collision thực tế. Contract fixture chỉ kiểm4field/type/khung200byte, KHÔNG được gọi là rules đã publish. Không write/chat/đăng nhập thật.
+-Flow chọn/chèn/Bỏmón/emoji/filter/footer390px giữ hotfixv24. Phần trang bị đã commit35037b91da02ede977cf85cfd4a255ab7f157de3 ngay trước báo lỗi được giữ lại để không rollback save; v25 sẽ hoàn tất tài liệu/entry sau hotfix, không tự đổi balance trong vá nóng này.
