@@ -1301,3 +1301,70 @@ Bản cuối đã parse22script inline trước commit;buffer CodeMirror đọc 
 **Game cuối thay thế hash83b9539:** commit **e80fa4248ad01a90e06b941e81f37435a9b9e887**,blob **ac78acb4c553666f905d478ef927bda3dd18a819**,**2.504.776byte**,SHA256 **cf9d59ba5d0016480cd429c6cb2c6cb03bcbf4253e91fb9ad30344f652039618**.22script parse trướccommit;readbackblob khớp nguyên bản test;bufferLF SHA25693fcc5c3c542da1b60ddf969069a161dcdb6e0b12d11ba34282addff8eb8035d. Re-fetchmain trướccommit,webeditor bútchì,khôngREST POST.
 
 Mốc triển khai cần ghi đúng: chỉ thị vị trí mới tới **sau** khi commitroot **a40383d2d803d52442116d7314d4a7469999bda8** đã đổi26→27. Đã báo rõ mốc này,không giả định root còn26;không sửa auth/remember vàkhông đảo root qua lại. CommitUI bổ sung theo chỉ thị mới;rootv27 giữ nguyên. PATCHES committrướcđínhchính làc8287f3;mọi nội dung lịch sử vẫn giữ nguyên,đínhchính này chỉ nối cuối. KiểmPages cuối vàpack/từngbyte được quan sát lại trong báo cáo bàn giao saucommitphụlụcnày. Giới hạn không đăng nhập/khôngready vàchưa testSafari/iOSthật vẫn giữ;ảnhfixture bị chặncredential-masking dùfreshview+retry nên không nhận là nghiệmthuảnh/FPS. Tất cả số cân mới ởcácmụcThiênUyên/Cốc vẫn là **phân bố tạm chờ đợt rà tổng**.
+
+
+## PHỤ LỤC v28 — Vạn Mộc Linh Lâm · tối 10/12/2026
+
+### 1. Hoàn thành và phạm vi
+Game commit **a54f4a1a5619bba4d8b87c83771f4fa742a6ae28**, blob **cce21d0df29272267ee090abbc04fd1848ae5a03**, 2519556 byte, SHA256 **50aa0b0685e7ee7dbf68e1c9017c202ce20734b7ea9ac9ca696fabc2959cb5a6**. Thêm khu cuối, một tầng60×60,900s; không dựng tầng/cảnh giới/tier giả. REALM_MAX=9, REALMS[9].n='Thiên Tiên', không có bước đột phá sau đó: KHÔNG thêm nguyên liệu đột phá kế. Mọi số tự chọn dưới đây là **phân bố tạm chờ đợt rà tổng**.
+Không đổi nội dung/balance bảy khu v27 (Cốc giữ A+B, Thiên Uyên giữ bản chốt menu); không sửa Firestore/rules/Console,thanh toán,game/,domainkhác,auth/remember,chat,hai vòngquay,thành tựu hay trần shopr4. Save chỉ thêm mm28={bosses,claimed},thiếu hiểu0,độc lập hk26/tu27. Không đăng nhập game/tạoQA/gửichat hay ghiFirestore thật.
+
+### 2. Nguồn nguyên văn → chuyển thể
+Nguồn https://github.com/wiisaymem/pham-nhan-tu-tien/blob/main/index.html ; Git blob **51be0d31e24b9bfaab611003fd0869a46dc4d146**; đúng object **dt.mm**, registry **xi.mm**, các hàm **zu/Xu/Fu/Uu/i1/Qu/Yu/Ju** và bossTick generic. Lấy trees/main?recursive=1 rồi git/blobs base64. Chỉ dùng dữ liệu/cơ chế, KHÔNG lấy hình/sprite/palette/hiệu ứng từ repo nguồn.
+| Nguồn | v28 |
+|---|---|
+|dt.mm: Vạn Mộc Linh Lâm,fee55e5,time900,boost1.35,hpMul1.6,dmgMul1.55,bots6,dev1,lgw1|Giữ tên,900s,boost1.35,6cult. Cổng native9/cặp7/16tr;hpMul=eDmg1 tránh nhânchồng,dmgMul1.75;khôngdev/khôngép phòngchung. Không thêm cloud/server/PvP mới.|
+|Một map,Thụ Hoàng Ngàn Năm,sprboss1,4400HP/40dmg/130speed,giữ3tâm|Một tầng60×60,boss đúng tên;boss1 NỘI BỘ.15000HP/400AP/72dmg/120speed,reach84,sight560,wind.8,cd2.1. HP+66.7%,AP+33.3%,dmg+20% so mỗi bossTU9000/300/60;raw thường126 so99. Tổng chỉ1boss theo nguồn,không giả thành3boss.|
+|zu:6spring r72,10vine r66;Xu:ellipse dy×1.25,hồi8HP/s,slowT≥.25,hút5HP/s|Giữ số lượng/bán kính/tốcđộ;vòng sáng/tối và nhãn nativecanvas. HútHP trực tiếp,có thể chết,không AP/dashmiễn. Pause/mấtmạng/tdPause/fault/over khôngtick.|
+|Fu:3mmtam HOẶC bossdead mở truyền tống;Uu đàn dưới boss170px|Giữ hai đường.12tâm ở12hòm thường đầu;bosschest3tâm. Đàn tại boss.y+170,không tự nhậnloot khi giết. Dù mở bằngtâm vẫn phải đứngđàn đủ exNeed theoengine. Bỏboss thì cơduyên0,không giả cộng1.|
+|xi.mm:vnlm980000r4,thtam6200000r5,tmlc46000000r6,mmtam0missionr4|Thêm đúng4ID/tên/giá/rank,không phải gear;icon alias nội bộ zhi/hl_tam/mtha/tmphu,fallbackmtha. Chat APPEND4snapshot sau210cũ,không đổi indexcũ.|
+|zu:bosschest5–6ô+3tâm+thtam,20%tmlc;hòm4%đỏ(50%thtam/50%REDS),12%vàng(60%vnlm/40%GOLDS)|Giữ hai bonus thường và20%châu;chest6ô,cộng3tâm+1thtam+med3+arm3. Thêm thuốc/phù cuối game theo pattern,không giả nguồn có côngthức độtphá mới.|
+|Nguồn quái phổ thông,6tu sĩ;không registry elite riêng mm|Không bịa elite nguồn.78'Linh Mộc Thụ Yêu'HP950/dmg42/speed90 và12'Linh Mộc Mãng Xà'1300/48/110 là tên/bố trí TỰ CHỌN,dùng qtMake hlty/hdx nội bộ.6cult920HP/220AP/42dmg,speed100.8×CHARS.spd,names/classesKS21 gốc,khôngskinmới.97địch>84TU.|
+
+**Hình học tự cân:** điểm vào(7.5,52.5)T,boss(30.5,25.5)T,T48;6spring cốđịnh(10.5,10.5),(30.5,8.5),(49.5,10.5),(10.5,32.5),(49.5,32.5),(30.5,49.5)T;10vine seeded,tránhspawn5T.72câygrid3/native TH.tram;đường ngang/dọcmod20=9..11;khôngnhà/mậtthất/cửa phụ ép quaylại.42hòm thường×6ô+1hòmboss×6ô,nhiều hơn36×5+3×6củaTU. Tránh vật cản/vị tríđặcbiệt,giãn2T;audit tileReach(false) mọiđịch/hòm/vòng/đàn TRƯỚC phí. Không dùng G/P chưa khởi tạo khi genMap.
+
+**Bốn chiêu boss nguồn chuyển thể** (chỉ ThụHoàng,không chạy chồng bossTickgeneric):
+- Boss1 labels nguồn Độc Chưởng Chấn Địa / Thi Độc Xung Kích giữ nguyên,dù tên mang sắc độc. Chưởng range<180,báo.9s,vùng160,42×TB=81.9raw,cd7/5s. Lao range170..440,khóagóc.9s,tốc520×.45s,mỗiđợt1hit44×TB=85.8raw,cd10/7s.
+- Tier2 generic nguồn còn Huyền Âm Châm / Âm Hồn Vũ: giữ tên,10/14đạn,tốc360/life1.4,22×TB/PVP×BOTM=42.9dmg lưu,cd7.5/5s;5/7vùngr60,cảnhbáo1.1+i×.12s,saucast.9s,24×TB=46.8raw,cd10/7s. Hạ xuống50%HP đổi pha;không tự nhân tốc/melee lần nữa.
+- Telegraphcast/rain/charge vàspriteboss1 dùng renderer nội bộ. Các wind/damage/range/CD/phase thay cho hợpđiệnthoại là tự cân;không nói số nguồn y hệt. Nguồn không cơduyên30boss:đây là chuyển thể theo chuẩn v27.
+
+### 3. Cổng và bảng xương sống thực tế
+| Giai đoạn | Khu/cổng | Đầu ra |
+|---|---|---|
+|Phàm0/Luyện1/Trúc2|ThấtTinh/HuyếtẢnh giữnguyên v27,cap1/2|Các gap lịch sử v26 vẫn chờràtổng|
+|Kim3|HTĐr3/1tr;Cốcr4/1.5tr,giữv27 A+B|Đỏ2/3%boss,login7/14|
+|Nguyên4|ks,cặp5/2.5tr,giữnguyên|r5/r6nguồncũ|
+|Hóa5|HK1tầng,cặp5/4tr,giữnguyên|r6vàLM/HV choLuyện;10boss/chọn6|
+|Luyện6/Hợp7/Độ8|TU1tầng,min6/cặp6/8tr,giữnguyên|Đủ7vậtliệu ba bước tớiThiênTiên;r7 2%/boss;25boss/chọn7|
+|ThiênTiên9 — THỰC TẾ v28|**Vạn Mộc,min9,cả pháp khí và pháp y r7+,16trLT,900s,1tầng60×60**|Nguồn gearr7CHÍNH;không cảnhgiới/thangđồ mới;không nguyênliệu bước10;không r8|
+Không cần r8 để vào.16tr chọn thay25tr:chuỗi4→8→16tr tănggấpđôi;theomốcTU1.14–1.27tr/phút,16tr≈12.6–14.0phútfarm,25tr≈19.7–21.9phút,quá mộtlượt15phút. Không giảm phíVIP riêngmm;extras/vậttư/bảohiểm/cầuphúc cost() có chọn vẫn tínhriêng. BLESS_MUL.mm24 là tự cân. Map lỗi/nullspawn khôngthu;resume cùng G dùtiền0 không sinh/thu lần2. iOSgiếthẳnRAM vẫnkhônghứa phục dựng trận.
+
+### 4. LOGIC RƠI ĐỒ — chuỗi khu cuối, không r8
+Tất cả tỷ lệ mới: **phân bố tạm chờ đợt rà tổng**. Chưa nhặt/thoát chưa thành tài sản;đồbảovật có thể vào kho CHƯAGIÁMĐỊNH theoengine,thuốc/phù vào pouch,safe theoengine;không tự đổi thành LT.
+1. Trước cổng:TUcungnguyênliệu→ThiênTiên;50bossTUhạ+thoát chọn đủ cặp7(17lượtđủ3boss),cộngLT riêng. Không đổiTU đểép quay.
+2. VàoVạnMộc:16tr+cặp7+ThiênTiên. Gom3tâm có thể rời khi chưa giếtboss,nhưngkhông có bosscredit. Muốn farmr7/phầnnhiệmchọn thì hạThụHoàng.
+3. XácThụHoàng có5–6ôthường core,mul2;THÊM chắc1thtam+1med3+1arm3,hairoll ĐỘCLẬP:35%gear6,12%gear7. Pool tu27Pool đúngrank,phápkhí hợpnhânvật;gear7 gồm hlw7/lvw7/uyw7/hdw7 vàtu27_hmy tùyloạipool. Không thêm móngear,giữstats/GEARVAL nguồnengine. 12%/mộtboss soTU2%/boss;toànlượt12%>TU5.8808%/3boss. Không gộp gearr6với bảo vật tmlcr6.
+4. HòmThụHoàng sealed tới khi chết:6ôthườngm1.2+3tâm+thtam+med3+arm3;độc lập20%tmlc.42hòmthường×6ô m1.2,12hòmđầuthêm1tâm;bonus4%/12%nhưnguồn. Nguyênliệu độtphá kế KHÔNG có vìrealmcuối.
+5. Bảngthường: q=m×balLuck,p=1.1khicócđanghoạtđộng,khôngthì1;ngưỡngtíchlũy .008qp/.108qp/.358q. Baselinekhôngpet/luck,m1: bảo vật6=.8%,5=10%,4=25%;m1.2:.96/12/30%;m2:1.6/20/50%. Pool6=SHINY+tmlc,5=REDS+thtam,4=GOLDS+vnlm;nhánhlow TABLES<4,trọngsốengine,cấpmed/armthấp→med3/arm3. Luck/pet chỉ bảngthường,khôngđổi12/35/20%độc lập;khônggọi xácsuấtmộtô làcảrương.
+6. Đứngđàn đủthờigian exNeed native rồi thoát thànhcông mới giữloot và cộngbossmm28 mộtlần. Chết/hếtgiờ/rútlui0credit. Mỗi**30boss**đãthoát chọn1phápkhíHOẶCphápy7 miễnphí tại**MENU CHÍNH CơduyênVạnMộc**,không r8.30>25TU,phầnthưởngkhu cuối;12%drop giúp nguồnchínhtốthơn dùlượtchọnbảohiểmthưa hơn.60bosschọnđủhaio,khôngnhậnlặplượt. Khôngkhuyếnkhích coi30boss là bắtbuộc nhậnr7 vì đã có12%drop.
+7. R8TháiSơ vẫn độc quyềnVạnBảoLuân0.0001%,khôngđổiWSEG/PB25pool,khôngthêmr8ởmap/claim/shop. Chưa đềnghịđườngr8mới.
+
+### 5. Hợp lý thời lượng và kinh tế
+Mộtboss15000HP+400AP,soTU3boss27900HP+AP;97địchkhôngphảimụctiêufullclear900s. Với DPS thấp nhất đoTUv27=101.47,giảđịnh60%uptime,boss≈253s;chọnđánh12thụyêu+2mãng=14000HP thêm≈230s,di chuyển/nhặt/cơchế150s,tổng≈633s<900. Đây là môhìnhthô dùngmốcTU,không phải DPS realm9 đãđo hay bảođảm sống;khôngtính Q/R đểlàmđẹp,sinh tồncầnné/thuốc/giáp,sốđịchgặp khôngbảođảm.
+Môhình loot fixture seed1–10:giádanhnghĩa43hòm TB291441500LT,min191282500,max381350000.100000xácnhánhđặcbiệt TB21418700;5.5ôthường×1560172.8=8580950.4;TỔNG321441150.4LT danhnghĩa. Giảđịnh**chỉhiệnthực20%giátrị,75%lượtthànhcông**,trừ16tr:2.1477tr/phút ở15phút,2.3864trở13.5phút. Chưatrừthuốc/sửa/giámđịnh/phụphí,chưatínhquàchọnr7,khônghứanhặtđượchếthòmhoặcđủ20%vớimọitúi. Gear cógiáđịnhdanhkhôngđồngnghĩamỗiđồbánđúnggiáđó.
+**Đínhchính môhình đểràtổng,KHÔNGsửaTU:**v27ghi'80%hiệnthực'nhưng167.51102585tr,75%,phí8tr chỉra1.14–1.27tr/phút nếu dùng**20%**,không80%. V28ghi đủcôngthức20%×75%đểkhôngnhânnhầm. GiữnguyênmốcTUchủcungcấpvàbalance. GapKim→Nguyên/Nguyên→Hóa,capdựtrữThấtTinh,kínvậtliệu giaiđoạnthấp/Cốckinh tế vẫnchờràtổng theoannex26–27,khôngtuyênbốđãsửatoàngame.
+
+### 6. Harness trước commit và giới hạn
+- Bảncuốicó22inline script newFunctionđạt;editor đọcngược bằngcopyeventkhớpLF,toàn22scriptparseLẠI TRƯỚCcommit. LF SHA256071ede459193aa0d8a275eaef618354ff19765bd647b75109f82d6cc74e17725. BlobGitHubchỉchuẩnhóaxuốngdòngCRLF,LFkhớpbảntest. Refetchmaintrướccommit,webpencil,khôngRESTPOST,khôngWIP.
+- **70/70 JSON y hệt**:7khu×seed1–10,v27gốcsofinal28;grid/floor/spawn/enemyđủstats/loot/cont/exits/traps/SECRET/KSD/CC/HKD/TUD/boss/trees/houses/windows/PN. Cốđịnhsave/HQZvàPRNG,cùngstableinsertion sortCHỈfixture,khôngđổiArray.sortproduction. VạnMộc10/10seedlặpổnđịnh97địch/43hòm/72cây/6spring/10vine,auditreachableđạt.
+- Gatefixture:realm8,thiếutừngô7,15999999LTđềuchặn,persist0/savekhôngđổi.Đủ16tr→0/900s;100tr→84tr,persist1. GenMapnémloitrướcthukhôngđổisave;resumeGtiền0sameraid,phí/raids/persistdelta0. Khôngthêmretry.
+-100000mẫuMỖInhánh:bossgear6=35073,gear7=12043,r8=0,thtam100000. Chesttmlc19859,thtam100000. Bonus thườngthtam1962,vnlm7111(cònREDS/GOLDSđúngnhóm). Bảngthườngm1 r4/r5/r6=24988/9968/811;m1.2=30132/12008/992;m2=50109/19958/1546.0IDlỗi/undefined/r8. Khôngép RNGkhớpkỳvọngtuyệtđối.
+- Bossfixture:.9scảnhbáo0hit→chưởng81.9raw;lao.9scảnhbáo,đợt1hit85.8;châm10/14,mưa5/7. Spring100→108HP/1s,vine108→103HP+slow.25.3600update+tickpaused giữdigestG/P/MMD/enemynguyên.60update/drawblankassetkhôngthrow/fault.
+- Killthật hurtE→sealedfalse,1xác/1đàn/1creditpending;dropidempotent. Gọiwinngoàiđànkhôngover/khôngcredit;đủđànwin1credit,mónthtamnhặtthậtvàsafetheoenginevàokhochưagiámđịnhsave.unap.thtam=1;winlặpcreditvẫn1. Killrồithua0credit. TakeItemthật3tâm→đànmởkhônggiếtboss,win0credit.60bossclaimw/a=true/true,lần3false,4nhânvậtđúngdòng,khôngđộnghk/tu.
+- Chat:210snapshotcũprefixbấtbiến,214/214TK26roundtrip;TK23cũđọclạiđúng. WriterGIẢgửithườngvàkhoer7/tmlc,4keysname/realm/text/t;TK26gear62byte,tmlc69byte. Emoji36giữnguyên,câulànhqua,từtụcrõchặn;permissiondeniedgiữnháp/mởsending. Khôngchat/Firestorethật.
+- Menu3mụcchỉmởkhibấm,hubbanđầukhôngsbPan,khôngoverlaytựbật.390×844menu3cơduyênnằmtrong6ômụcSựkiện,right≤359.5,bottom≤623.11.390×476right≤344.96,bottom≤402.4sauanimation;CSSscopedcy28-threegiảmcỡtrongviewportthấp,khôngthaybalance. BảngVạnMộcrộng358,x16..374,y84..388.02ở476;nhãnkếtthúc190.8trướctên198.8,khôngđè;0lượtdisabled/opacity.45,cólượtbật,cácbộđếmđộclập. scrollWidth390cảhai. TouchHUD476:nútTìm46×46,Đánh88×88,Túi46×46trongkhung. CổngmmhiệnThiênTiên/cặpr7/16tr;đànđượcdrawtrongfixture.
+- FixtureiframeCSPconnect-none,storageRAM,auth/cloudbỏCHỈfixture,RAF/timertắt;pixelread/exportảnhtrắngtheogiớihạnmaskcôngcụ. Bùnodeadmin/logincấutrúcplaceholderẨNchỉfixturevìbrowserlượcchúng,khôngvàotàikhoản. Khôngtuyênbốnghiệmthumỹthuậtnative/FPS/SafariiOSthật/bànphímthật. Hai lô kiểm gộp từngquá20sgiới hạn và bịreloadđãchạylạitừngmapnhỏđủ70/70,bảnkhôngcommitWIP.
+
+### 7. Triển khai và checklist iPhone
+Thứtựgame→phụlụcnày→rootCHỈhrefv27→v28. Mỗicommitrefetchtree,kiểmcúpháptấtcảscriptinline;khôngRESTPOST. HashPATCHES/root,PagesHTTP200,12packvàđốichiếutừngbytevớiblobcommitsẽbáoriêngSAUkhiquan sát,khôngghitrướckếtquả.
+ChủthửiPhone:trangchủVàoGamev28/ghinhớnhưcũ;ThiênTiên/cặp7/hóađơn16tr+extras;vàomộtlần;vòngspring/vinevà4telegraph;gom3tâmhoặcboss→nhặtđồ→đứngđàn;menuchính3cơduyên/0lượtmờ/đếmriêng/khoeđồmới;xoaymáy/bànphímmở/standaloneẩnnền,mấtmạngkhiRAMcònkhôngthuphílại. OSgiếthẳnRAMkhôngphảilưunguyêntrận. Testcảmgiác/FPS/Safari làgiớihạnthiếtbị,chủkhôngcầnlạiharnesssố.
