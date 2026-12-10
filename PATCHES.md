@@ -1239,3 +1239,50 @@ Fixture cô lập trong iframe không mạng/CSP connect-none, RAM save, không 
 
 ### Chủ game test iPhone
 Mở từ trang chủ v27 rồi thử standalone;realm6+hai ôr6/phí8tr;vào lại sau iOS tắt ngầm không trừ lần2;né blink/tiễn,khiên,hồi máu;hạ đủ3boss và thoát đàn mới nhận đồ/count;thử chết/hết giờ;Sự kiện hai mục riêng/0lượt mờ/có lượt chọn;popup khi bàn phím mở;chat thường+khoe cũ/emoji. Lưu ý fixture không thay thế test cảm giác chiến đấu, hiệu ứng native và khôi phục tiến trình thực trên iOS.
+
+
+### Bổ sung v27 chốt tối 10/12 — chỉ thị mới sau bản Thiên Uyên đầu
+
+Phần này nối thêm, không sửa/xoá phụ lục trước. Thay thế riêng các kết luận “không đổi Cốc” và số hồi quy sáu khu của thời điểm trước bằng phạm vi **năm khu nguyên trạng + Cốc chỉnh có chủ đích** dưới đây. Game cuối: **83b953928bfdb24dfae474e61d97c23b9a19c984**, blob f2be0f0d693b379d0cd9c235151a779db736fff3,2.502.219byte,SHA256 970a742e84f6112a5ed956881903aa004dd1392b716e7a853439570774ec9726. Game commit đầu1f6e5ae và phụ lục đầu0ac16af là các mốc trước chỉ thị bổ sung, không phải hash bản game cuối.
+
+#### Chuyên mục chẩn đoán Cốc — không phải lỗi spawn
+Code ccGen tạo Huyết Viêm Cổ Ma ngay lúc genMap, trước đồng hồ chạy: **t=0, x1440,y1460**, tức(30T,30T+20),T48. Boss có mặt nhưng sealed=true; nằm trong nội cốc ô20..39 bị Huyết Chú Môn ngăn. Không phải đợi phút10, không đòi hạ quái/elite/tu sĩ để boss sinh. Cổng vào Cốc vẫn Kim Đan index3+,hai ôr4+,1,5tr.
+- Nhặt3haicot trong Túi nhiệm vụ → tới cửa môn bấm Mở/nhặt để tiêu3 và mở hai tile5→0.
+- Đi bốn trận nhãn (22.5T,22.5T),(37.5T,22.5T),(22.5T,37.5T),(37.5T,37.5T); đứng cách<52px đủ3,2s mỗi nhãn. Sau nhãn4, callback700ms gọi ccAwaken, sealed=false, boss đánh/nhận sát thương. Không có hạn realm phụ, không cần kill.
+- Trước giải ấn, đòn đánh hiện Phong ấn, boss không giao chiến/hồi đầy. Đi ngoài cốc cả900s không khiến boss tự thức tỉnh. Mốc600s chỉ sinh truyền tống nội cốc và sương co, không phải mốc spawn boss;3tu sĩ là điều kiện cửa thoát ngoài, không phải điều kiện boss.
+- Fixture code thật seed1–10 v26: boss có từ0s tại1440,1460 ở cả10seed. Chạy update(1)×900 với HP bất tử chỉ ở fixture: cả10 kết thúc time900/t0, boss vẫn có mặt/sealed nếu không làm nhãn; truyền tống inner=true. Fixture riêng2bones bị chặn,3bones mở,4nhãn×32tick.1s+700ms giải ấn cả10seed.13,5s là tổng thời gian đứng nhãn+callback, **không gồm chạy đường**.
+- Không mâu thuẫn snapshot60/60 lúc trước: snapshot chụp boss tồn tại với cờ sealed, không khẳng định người chơi đã mở môn/phá nhãn. Chưa có bằng chứng bug spawn nên không có “fix spawn” giả. Phản ánh đồ ít **có thể** do chưa gặp/hạ boss nên chưa lấy xác và bảo rương phong ấn; không có log tài khoản để kết luận chắc đó là nguyên nhân ca iPhone cụ thể.
+
+#### Chỉnh Cốc theo yêu cầu anh chủ 10/12 — làm cả A và B
+Anh chủ chấp nhận tổng cao hơn Thất Tinh Môn, chốt **Cả 2** sau lần hỏi A/B. Không áp dụng kết quả A-only trung gian. Mọi số cân mới là **phân bố tạm chờ đợt rà tổng**.
+- Đối chiếu đúng startRaid/cảnh giới, seed1–10: TSM tổng42/39/38/34/36/36/37/36/42/36 (quái thường39/36/35/31/33/33/34/33/39/33),Cốc cũ42/47/45/42/43/43/43/44/39/42. Vì Cốc vốn không ít tổng hơn TSM, A dồn tuyến và B tăng số là hai thay đổi độc lập, không bịa rằng phải tăng mới bằng TSM.
+- **A:** chuyển8quái thường hiện có về sáu điểm hài cốt và đường tới môn; không nhân HP/dmg. Vị trí cách mục tiêu1,5–5T, xa spawn>=6T/đàn>=3T, không trong nội cốc, reachable,clearAround, cách nhau và quái khác>=1,2T. Không đủ vị trí thì ném lỗi trước thu phí.
+- **B:** thêm đúng6quái thường native:hhq/hdx/hvm/hac/hlty/hhq, cũng ở tuyến trên. Dùng nguyên COC19_MOBS: HP180/240/200/260/340/180,dmg16/18/17/20/22/16; AP0. Dùng RNG cục bộ khi tạo sáu con rồi trả RNG chính để không vô tình đổi số ambient spawn. Cốc cuối tổng **48/53/51/48/49/49/49/50/45/48**, đúng cũ+6 từng seed.14vị trí gồm8cũ+6mới,không đè spawn/boss/nhãn.
+- Hài cốt:6đống giữ nguyên,100% cóhaicot như cũ; **số lượng1→2/đống**, tổng bảo đảm6→12. Hai đống đủ4,tiêu3 mở môn còn1. Rơi thêm haicot khi hạ quái thường (không boss/cult):**0→25%** mỗi con, một món nhiệm vụ0LT; không thay đồ thường. Không thể tăng100% xác suất đống thêm nữa nên tăng số lượng và thêm nguồn mới, ghi đúng bản chất. Lộ đồ không phải điều kiện giải ấn: vẫn3mảnh bảo đảm ở3đống đầu,không đổi.
+- Loot chung tăng **10% tương đối**, không phải+10điểm phần trăm, chỉ nhánh roll Cốc. Khi balLuck1/không pet:
+| Nguồn mỗi ô | r6 cũ→mới | r5 cũ→mới | r4 cũ→mới | ngọc cũ→mới |
+|---|---|---|---|---|
+| Quái thường/tu sĩ hoặc nguồn ngoài m1 |.08%→.088%|.88%→.968%|8%→8.8%|.64%→.704%|
+| Ô xác boss m2 |.16%→.176%|1.76%→1.936%|16%→17.6%|1.28%→1.408%|
+| Rương nội dùng ccLoot m1.25 |.14375%→.158125%|1.7825%→1.96075%|14.375%→15.8125%|1.15%→1.265%|
+Nguồn khác giữ mul cũ rồi×1.1; drop hiệu dụng1.6→1.76 ngoài,2.3→2.53 ở ccLoot,redMul.55/.62 và LB1.2/1.7 giữ nguyên. Ô thấp r<4 vẫn theo TABLES/trọng số. Số món mỗi xác giữ core: boss5–6,tu sĩ3–4,beast2–3,scav1–2; không tạo “elite loot” riêng vì Cốc không có registryelite độc lập. Các quân lớn Hắc Cương/Hoàng Linh vẫn theo loại native của chúng. Trang bị đang cầm và nhánh chìa22% ở guard/cult giữ nguyên.
+- Bảo rương boss **không nhân bảng prize**: ccFill5–6ô phần lớn thấp với drop/redMul1e-9 giữ nguyên, cộng1prize:6%đặc biệt (mahach3%/hvan3%),14%SHINY,40%REDS_C,40%GOLDS+NEW_G. Pool và tier không đổi. Trước hạ boss rương vẫn sealed. TD_DROP_MAP và nhánh thêm bảo hạp/nguồn đồ cũ giữ nguyên:bossChest20% vật phẩmTD,16%thượng cổ hạp,cơ hội.08%Hồng Mông hạp native tier2; không bán r5/r6 ở shop.
+- Giữ boss3000HP/150AP/30dmg, phí1,5tr,900s,tầng60×60,cơ chế môn/nhãn/đàn thoát,4tu sĩ và toàn bộ HP/dmg/speed quái cũ. Kinh tế Cốc tăng nhẹ từ nhánh roll; **tổng kinh tế còn tăng do+6địch**, không giả định tổngthu nhập chỉ+10%. Thêm Cốc vào danh sách chờ rà tổng kinh tế, không lấy cảm giác “ngon hơn” làm số LT/phút đã đo.
+
+#### Hồi quy bổ sung cuối
+- Năm khu TSM/Huyết Ảnh/HTĐ/Côn Khư/Hư Không,seed1–10: **50/50 toàn chuỗi JSON y hệt v26**, không chỉ so hash. Thiên Uyên10seed vẫn đúng10hash nêu trên,84địch/39hòm.
+- Cốc10seed: đúng8dời+6mới,6đống×2,3000/150/30 và1,5tr/900s nguyên trạng. Sáu con mới cả60vị trí không kẹt/không đè boss/nhãn. Lặp seed ổn định.
+- Fixture lấy haicot bằng **takeItem thật**:hai đống→4;ccOpenGate tiêu3còn1; BFS đường đi thật trên grid môn đóng/mở,4nhãn đủtick vàcallback700ms;bossawake vàhurtE nhận sát thương ở10/10seed. Đường kiểm89–157tile; quy đổi tốc190px/s+2,2s tìm hòm+12,8snhãn+.7 cho38,18–55,36s trước giao chiến/né/sương. Đây là **ngân sách đường đi tối thiểu**, không phải auto-play sống sót55s; HP bất tử fixture chỉ để kiểm cấu trúc, không đảm bảo mọi người chơi gom đủ khi đứng yên/chết/bỏ qua nhiệm vụ. Có nhiều dư địa trong900s, vẫn giữ thử sinh tồn iPhone trong checklist.
+- Rơi haicot2000kill thật trong fixture:485lần=24,25%, phù hợp25%. Mỗi đống takeItem cộng2 vào quest,không chiếm giả túi đồ bán.
+-100000roll mỗi nhánh mới:r4/r5/r6/ngọc quái thường=8875/973/77/722;xác boss17877/1934/174/1405;rương nội15730/2019/130/1344. Prize100000=5936sp/13951s/40204r/39909g,giữ6/14/40/40;không diễn giải mẫu bằng đúng xác suất tuyệt đối.
+- Chat chạy lại105ghi mock,101khoe liên tiếp,TK26/TK23/emoji/lọc từ đều đạt; không gửi thật. Công thức đột phá và catalogpool vòng quay không đổi.
+
+#### UI cơ duyên chốt cuối — chỉ ở Sự kiện
+Gỡ hẳn block renderer tạo #hk26Progress ở hub, không chỉ CSSẩn. Không auto-popup/overlay cơ duyên trên màn chính. Nhận quà Hư Không chỉ refresh Sự kiện,không dựng lại bảng ở hub. Hai bộ đếm/tỉ lệ/mốc10 và25 nguyên như trên.
+Mỗi mục có sprite mới riêng tự vẽ32×32pixel,hiển thị64×64: Hư Không hình khe tinh thể,Thiên Uyên thành ấn; canvas procedural nội bộ,không tải asset ngoài. Màu lấy CSS q6/q7 native (#ff5a5a/#d47ddc sau resolve),không thêm palette/font/popup mới. Thẻ/nút dùng evc/ev-hd/ttl/note/whBtns/sbtn/pri sẵn có. Bảng chọn nằm trực tiếp trong mỗi thẻ Sự kiện,không overlay con.
+Fixture390×844 và390×476: showHub→hub sạch/lobby đóng→hubGo(event)→hai thẻ343px,hai sprite64px,nút0lượt thật sựdisabled opacity.45→có lượt bật→claim hai loại vẫn ở Sự kiện;không nhảy hub. scrollWidth390,không đè nhãn,hai bộ đếm độc lập. Hai lỗi cosmetic v26 đều sửa; không phải đổi cơ duyên10boss của Hư Không.
+
+#### Cập nhật kiểm kinh tế Thiên Uyên
+Tính lại100000mẫu xác boss dùng đúng random5–6ô (thay cận trên6ô của đoạn trước):trung bình14.52759195tr/boss,tổng danh nghĩa167.51102585tr/lượt gồm hòm. Cùng giả định80%hiện thực/75%thắng/trừ8tr và13,5–15phút cho **1,14–1,27tr/phút**. Vẫn là mô hình,không thu nhập live; chưa trừ thuốc/sửa/giám bảo,không tính bán nguyên liệu/quà chọn. Phân bố tạm chờ đợt rà tổng. Tuyến khép kín nguyên liệu ba bước vàr7pair không thay đổi.
+
+Bản cuối đã parse22script inline trước commit;buffer CodeMirror đọc ngược khớp SHA256LF72b126bc6aa5ee9bc63fdeb39ab7a9bb4b9afcbb299b58b85d7a77cb0c703999;blobCRLF saucommit khớp từng ký tự bản tested. Re-fetch main trướccommit. Trang chủ chưa đổi ở thời điểm ghi phần này;verifyPages cuối và commitroot được báo sau khi thật sự quan sát, không ghi hash tương lai. Không đăng nhập game/nickQA/chatthật/Firestore/Console. Chỉ ba đường dẫn game/PATCHES/root thay đổi trong toàn đợt; thêmcommit game+phụ lục là do chỉ thị mới của chủ sau mốc đầu,không commitWIP.
