@@ -705,3 +705,39 @@ Nguồn sinh scav/guard/slime/tiger/snake ngẫu nhiên theo vùng: vùng gần 
 - Mở lại từ trang chủ v22; kiểm badge+n​​ick theo realm, đổi title/Không dùng title mà màu nick không đổi; Thiên Bảng/hồ sơ/đầu nhân vật không tràn.
 - Gửi thật trên nick chủ: text, emoji giữa câu, đồ vàng và đỏ, popup ở thiết bị/tab nhận, đổi đồ sau gửi vẫn đúng snapshot. Kiểm cả tab chat cũ: chỉ thấy token chữ, cần reload v22 để bấm popup.
 - Kiểm quá3khoe/quá30tin, toast không lộ sẵn bộ đếm; câu nhạy cảm không được ghi. Kiểm kết nối lại/lỗi mạng giữ bản nháp và không tính lượt. Luồng ghi thật/rules server, bàn phím/caret/viewport khi bàn phím mở, màu/độ mượt máy thật là phần chưa kiểm online theo yêu cầu không đăng nhập.
+
+
+## PHỤ LỤC v23 — 10/12/2026 · VÁ NÓNG CHAT (ưu tiên khẩn theo chủ game)
+
+### Phạm vi, chẩn đoán và giới hạn bằng chứng
+- Nền HEAD 114d986e65194005e2207e1856ffa440f6d5cbe7; game v22 blob 5a3cde0666bbaeb08f59942e7e96011cda5b0f5e. Đọc tree main → blob base64 qua Git Data API, sửa bằng nút bút chì, commit trực tiếp main; không REST POST. Đây CHỈ là vá nóng chat, KHÔNG chứa bản trang bị/đăng nhập/vòng quay đang chuẩn bị cho v24.
+- Chủ báo iPhone: bấm Gửi giữ nguyên chữ, không toast, thoát vào lại không thấy tin. Không đăng nhập nick thật để tái hiện; không khẳng định một gốc rễ duy nhất. Code v22 có nhánh !CHAT.connected chỉ cwHead rồi return (không toast), phụ thuộc trạng thái listener đọc trước cả write. Đây là đường im lặng có thật. Nếu khởi tạo phần đồng bộ ném lỗi thì catch ngoài cũng im lặng và CHAT.send chưa được gắn.
+- Đối chiếu blob v21 f962fba928501f9331b4988edc3f5bfc7a04c573: payload cũ đúng 4 trường name/realm/text/t; v22 thêm title/chatVersion/equipment. Không đọc/đổi Firestore rules, không kết luận rules thực sự đã từ chối. Bản vá dùng lại 4 trường cũ; realm là số an toàn, t vẫn serverTimestamp của SDK. Title và snapshot gói thành tuple JSON ngắn + UTF-8/base64 trong marker TK23 ở cuối text; reader giải marker trước khi engine cắt text hiển thị 200 ký tự. Tin cũ không marker và tin v22 có fields riêng vẫn đọc được. Marker là dữ liệu hiển thị, KHÔNG xác thực cấp bậc người gửi.
+- Hạn chế công khai: nội dung wire có metadata dài hơn 200 ký tự (fixture 193–502 ký tự). Không thấy rules nên không cam kết qua một giới hạn độ dài chưa biết; nếu server từ chối, thông báo hiện nguyên mã/message để chẩn đoán tiếp. Không retry ghi mù, không gửi chat thật trong task.
+
+### Đường gửi và thông báo
+- Bọc toàn bộ handler (DOM/input, kiểm sẵn sàng, snapshot/payload/filter, await write và render) bằng try/catch/finally; click Gửi được chặn tại capture và gọi một handler. Không tham chiếu microphone. CHAT.send được gắn ngay sau xác minh user/owner hợp lệ, không chờ thiết lập hết các hook save/rank. Mỗi send vẫn kiểm auth hiện tại + online; không bỏ xác thực.
+- Không dùng CHAT.connected (trạng thái đọc) làm điều kiện chặn write. Bộ gửi chưa khởi tạo/offline đều có thông báo, không return im lặng. Lỗi khởi tạo chat/đồng bộ ngoài cùng cũng hiện rõ. Không đổi cách đăng nhập/ghi nhớ, không sửa rules/console/thanh toán/save/game/ hay domain khác.
+- Trạng thái Đang gửi hiện ngay; sau 8 giây chưa xác nhận thì báo đang chờ, không tự gửi lại. Một promise đang chờ giữ khoá để chống double-click, không phải quota hoặc giới hạn gửi mới. finally mở lại nút khi promise kết thúc; chỉ xoá đúng nháp đã gửi sau write resolve. Write reject giữ nguyên nháp, hiện mã Firestore/message. Nếu write đã resolve nhưng render lỗi thì ghi rõ “Tin đã ghi; lỗi hiển thị”, không giả vờ gửi thất bại.
+- Theo CHỈ THỊ MỚI: bỏ hoàn toàn giới hạn 30 tin/ngày, 3 lần khoe/ngày, key/bộ đếm/reset ngày/toast quota. Không thay bằng giới hạn khác; đường gửi mới không có throttle 4 giây. Dữ liệu localStorage quota cũ không đọc/ghi nữa, không cần xoá save.
+- Giữ CW22_BLOCKED làm danh sách gốc; so token/cụm NFC, không bỏ dấu tiếng Việt, không substring. Các token không dấu dễ trùng từ lành (lon/cac/dit/deo/buoi/dm/cc/vl) không còn dùng làm bằng chứng chặn đơn lẻ; từ tục có dấu/viết tắt rõ vẫn chặn, kể cả chèn dấu chấm giữa chữ. Đây là chủ động ưu tiên không chặn nhầm câu thường, không hứa bắt được mọi cách lách lọc.
+
+### Khoe mọi vật phẩm và popup
+- Picker không còn lọc riêng trang bị hoặc cắt 30 món: gồm đồ đang dùng có sở hữu, gear trong kho, đan phù, stash/nguyên liệu/nhiệm vụ/hộp và bảo vật chưa giám định; khi có trận còn RAM còn đọc túi loot. Mỗi tin một snapshot, không giới hạn số lần khoe/ngày. Không tiêu/bán/giám định vật phẩm khi khoe.
+- Whitelist mở rộng type w/a/b/i/p, count và chỉ số đan phù amt/t/bonus; chỉ ID có thật trong catalog được nhận. Snapshot giữ tên, phẩm, giá, công dụng/lore, số lượng, gear stats/ref/dur/gem tại thời điểm chèn, không HTML/callback. Popup vật phẩm không giả có chỉ số trang bị.
+- Tên link có span q{rank}, không chỉ icon có màu; hỗ trợ phẩm vàng/đỏ/hỗn độn. Nhận diện realm/title và 36 emoji v22 giữ.
+- Sửa lỗi popup có thật: prepPopMask nằm bên trong prepPremium bị ẩn khi xem worldchat; đưa mask nổi ra body khi mở snapshot, tái dùng CSS popup/chức năng đóng, không phụ thuộc pane Chuẩn bị đang mở.
+
+### Harness trước commit (không mạng/dữ liệu thật)
+- 22/22 inline script parse bằng Function; copy ngược toàn editor bằng Ctrl+A/C, so LF/CRLF khớp và parse lại trước commit. Game commit 5fedcc23c35894e6421242b2eefc20d965980aba; blob e0ffb6b739e703f0a62e95b81939040bc6b45d3f, 2.376.644 byte, đọc lại khớp normalized editor.
+- 50/50 JSON snapshot bằng nhau: tram/dam/ma/coc/ks × seed 1–10, bao gồm spawn/grid/floor/enemies/container loot/exits/traps/SECRET/KSD/CC. Seed LCG + stable insertion sort và reset HQZ chỉ fixture, không sửa sort engine.
+- Engine trong iframe, auth/cloud/storage/writer giả, fetch/WebSocket bị chặn, timers/RAF dừng; đọc pixel được thay buffer trắng và canvas export ảnh trắng CHỈ fixture. Fixture dùng script text/plain rồi eval đúng một lần để tránh double listener, không mang shim vào bản deploy.
+- Click Gửi thật trong DOM với CHAT.connected=false vẫn gọi writer giả đúng một lần; 4 keys name/realm/text/t; success xoá nháp/mở nút. Reject permission-denied hiện cả code và message, giữ nháp, sending=0/nút mở lại. Sender=null và realm/title/equipment null không gây exception im lặng. Không có write Firestore thật.
+- Câu thường “Các đạo hữu lớn rồi, đủ đồ chưa”, câu không dấu, “đeo đồ lớn”, “đĩa nhạc” không bị chặn; từ tục rõ và cách chèn dấu chấm bị chặn. Fixture 50 tin thường + 10 khoe liên tiếp đều qua writer giả, không quota.
+- Picker fixture 47 món/4 nhóm w/a/p/i: không snapshot lỗi. Gear a8, bảo vật jdie và đan med roundtrip marker giữ nguyên snapshot/text Unicode; popup có đúng tên/công dụng/chỉ số. Wire chỉ 4 keys. Khoe/nhận diện/emoji cũ không thay schema server.
+- Layout CHROMIUM fixture 390×844: scrollWidth390, popup x0..390/y257..844, parent body, có kích thước thật thay vì bị ẩn. Không tuyên bố đã thử Safari/iPhone hay FPS thật.
+- Root chỉ bump href Vào Game v22→v23. Hash PATCHES/root và kết quả Pages/live từng byte ghi trong báo cáo nghiệm thu sau khi quan sát, không ghi trước.
+
+### Chủ thử iPhone sau khi Pages lên
+- Mở từ trang chủ / Thêm vào Màn hình Chính, gửi câu thường và emoji; thử một vật phẩm vừa loot/nguyên liệu/đan, kiểm màu tên và popup. Nếu còn lỗi, chép đúng dòng trạng thái gồm code/message; không cần tạo nick QA. Không có hạn mức tin/khoe hằng ngày nữa.
+- Phần trang bị, vòng quay PHÁP BẢO RIÊNG, thành tựu, shop tối đa vàng và bảng xương sống/đột phá thiết kế được tách sang v24 theo chỉ thị; vòng ngoại trang không đổi ở v23.
