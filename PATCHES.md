@@ -790,3 +790,243 @@ KHÔNG có file rules trong cây repo, PATCHES chỉ có mô tả create auth!=n
 -50/50 snapshot5khu×seed1–10 khớpv22.22/22inline script parse trước commit và copy ngược editor khớp toànfile sau chuẩn hóa newline.
 -Method/ID/payload chung được đối chiếu từ code; autoID SDK, không giả đã kiểm collision thực tế. Contract fixture chỉ kiểm4field/type/khung200byte, KHÔNG được gọi là rules đã publish. Không write/chat/đăng nhập thật.
 -Flow chọn/chèn/Bỏmón/emoji/filter/footer390px giữ hotfixv24. Phần trang bị đã commit35037b91da02ede977cf85cfd4a255ab7f157de3 ngay trước báo lỗi được giữ lại để không rollback save; v25 sẽ hoàn tất tài liệu/entry sau hotfix, không tự đổi balance trong vá nóng này.
+
+
+## PHỤ LỤC v25 — Trang bị / Vạn Bảo Luân / Đạo tâm / xương sống tiến trình (10/12/2026)
+
+**Phân bố tạm chờ đợt rà tổng.** Chủ game duyệt nguyên tắc xương sống; KHÔNG coi các con số tự cân ở đây là đã được duyệt riêng. Bản đồ mới chỉ reserve slot. Đột phá gắn vùng bên dưới **chỉ là thiết kế, chờ bước sau triển khai**. Không sửa cơ chế đột phá, balance quái, gate 5 khu cũ.
+
+V23 và hotfix v24 đã deploy riêng để sửa chat/khoe đồ trước. Vì lỗi iPhone phát sinh cần vá gấp, khối đồ dự kiến v24 được chuyển số sang v25. V25 giữ nguyên toàn bộ mã hotfix chat v23/v24; không đăng nhập thật, không gửi tin/Firestore thật.
+
+### A. Nguồn và quy ước
+- Nền native: game v24 blob 84dc2c4258ff1da165d3ec0e51df9237546a7c7f. 75 bản ghi w/a/b trước khi thêm (gồm legacy); dòng 9 món ×4 nhân vật và11 pháp y đang thấy đều giữ nguyên tên/stats/icon/rank.
+- Nguồn được phép: wiisaymem/pham-nhan-tu-tien/index.html blob51be0d31e24b9bfaab611003fd0869a46dc4d146. Chỉ copy7 món trang bị còn thiếu, nguyên tên, base stats, tier, canvas icon/sprite trang bị. Không lấy quái/hiệu ứng/asset khác. Passive nguồn viết adapter vào engine nội bộ, không copy engine nguồn.
+- Rank4 Địa phẩm/vàng;5 Thiên phẩm/đỏ;6 Hỗn Độn phẩm/lấp lánh;7 Hồng Mông phẩm/lấp lánh;8 Thái Sơ phẩm/lấp lánh. Thái Hư Tiên Y làr6, Tinh Hà Kiếmr7, Thái Sơ Thiên Quang Kiếm/Tháp làr8. “Cầu vồng” là cách gọi hiệu ứng: engine đã lấp lánh từr6; không tạo tier giả trùngr6. Trong quayr7/r8 thấp hơn hẳnr6.
+- Chỉ số bảng là BASE cố định của item; bonus cảnh giới/kỹ năng/tôi luyện/khảm vẫn do engine hiện có, không tự nhân chỉ số theo cảnh giới.
+- kshn/mkth r4, tmquan/mtgiap r5, mtha r6 (34tr): là ITEMS/bảo vật, KHÔNG phải WEAPONS/ARMORS; giữ nguyên ID, giá trị, loot cũ. Pháp y đỏ native a8/a9/td_clgiap đã có nhưng thiếu đường nhận chắc trước gate; không giả mtgiap là áo đeo.
+
+### B. Đối chiếu đầy đủ20 entry vàng→đỏ→hỗn độn của nguồn
+Không đè entry engine đã có, kể cả nguồn có passive khác: đặc biệt phx/thien legacy giữ hút máu/làm chậm native thay vì thay bằng passive nguồn. Native active line vẫn là nền. Giá, công thức và save legacy không bị đổi.
+
+| Nguồn / tên | Rank nguồn | Chỉ số nguồn | ID game / tên / rank | Icon và quyết định |
+|---|---|---|---|---|
+| blood · Huyết Ảnh kiếm | r4 | {"dmg":29,"cd":0.34,"swing":0.16,"range":68,"arc":2,"knock":180,"leech":0.15} | blood · Huyết Ảnh kiếm / r4 | Giữ icon/stats native; không chép đè. Nhánh legacy WRET; loot cũ quy đổi sang dòng nhân vật cùng rank. |
+| frost · Hàn Băng kiếm | r4 | {"dmg":28,"cd":0.36,"swing":0.17,"range":70,"arc":2.1,"knock":170,"slow":2} | frost · Hàn Băng kiếm / r4 | Giữ icon/stats native; không chép đè. Nhánh legacy WRET; loot cũ quy đổi sang dòng nhân vật cùng rank. |
+| shock · Lôi Minh kiếm | r4 | {"dmg":30,"cd":0.38,"swing":0.18,"range":68,"arc":2.1,"knock":200,"stun":0.7} | shock · Lôi Minh kiếm / r4 | Giữ icon/stats native; không chép đè. Nhánh legacy WRET; loot cũ quy đổi sang dòng nhân vật cùng rank. |
+| phx · Phượng Hoàng Thiên kiếm | r5 | {"dmg":38,"cd":0.32,"swing":0.15,"range":74,"arc":2.2,"knock":230} | phx · Phượng Hoàng Thiên kiếm / r5 | Giữ icon/stats native; không chép đè. Nhánh legacy WRET; loot cũ quy đổi sang dòng nhân vật cùng rank. |
+| thien · Thái Ất Trảm Tiên kiếm | r5 | {"dmg":42,"cd":0.33,"swing":0.15,"range":78,"arc":2.2,"knock":220} | thien · Thái Ất Trảm Tiên kiếm / r5 | Giữ icon/stats native; không chép đè. Nhánh legacy WRET; loot cũ quy đổi sang dòng nhân vật cùng rank. |
+| rs1 · Thiên Lôi Phá Trận thương | r5 | {"dmg":40,"cd":0.36,"swing":0.16,"range":94,"arc":1.5,"knock":250} | s25_rs1 · Thiên Lôi Phá Trận thương / r5 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+| rs2 · Huyết Long Tuyệt Mệnh thương | r5 | {"dmg":44,"cd":0.38,"swing":0.17,"range":98,"arc":1.45,"knock":280} | s25_rs2 · Huyết Long Tuyệt Mệnh thương / r5 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+| hdk · Hỗn Độn Phá Thiên thương | r6 | {"dmg":52,"cd":0.36,"swing":0.16,"range":104,"arc":1.45,"knock":320} | s25_hdk · Hỗn Độn Phá Thiên thương / r6 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+| hds · Hỗn Độn Khai Thiên kiếm | r6 | {"dmg":50,"cd":0.3,"swing":0.14,"range":88,"arc":2.3,"knock":280} | s25_hds · Hỗn Độn Khai Thiên kiếm / r6 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+| a5 · Lôi phù pháp y | r4 | {"ap":150,"block":0.7} | a5 · Lôi phù pháp y / r4 | Giữ icon/stats native; không chép đè.  |
+| a6 · Huyền Vũ giáp | r4 | {"ap":180,"block":0.65} | a6 · Huyền Vũ giáp / r4 | Giữ icon/stats native; không chép đè.  |
+| a7 · Thanh Liên bào | r4 | {"ap":120,"block":0.7,"regen":1.5} | a7 · Thanh Liên bào / r4 | Giữ icon/stats native; không chép đè.  |
+| a8 · Long Lân Thiên giáp | r5 | {"ap":250,"block":0.75,"regen":2} | a8 · Long Lân Thiên giáp / r5 | Giữ icon/stats native; không chép đè.  |
+| a9 · Cửu Long Huyền Thiên giáp | r5 | {"ap":320,"block":0.72,"regen":1} | a9 · Cửu Long Huyền Thiên giáp / r5 | Giữ icon/stats native; không chép đè.  |
+| hdg · Hỗn Độn Bất Diệt giáp | r6 | {"ap":420,"block":0.8,"regen":3} | s25_hdg · Hỗn Độn Bất Diệt giáp / r6 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+| hdg2 · Hỗn Độn Vô Thường giáp | r6 | {"ap":400,"block":0.82,"regen":2} | s25_hdg2 · Hỗn Độn Vô Thường giáp / r6 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+| ring · Tu Di giới | r4 | {"slots":20} | ring · Tu Di giới / r4 | Giữ icon/stats native; không chép đè.  |
+| tech · Càn khôn đại | r4 | {"slots":16} | tech · Càn khôn đại / r4 | Giữ icon/stats native; không chép đè.  |
+| cosmos · Hỗn Nguyên Càn Khôn đại | r5 | {"slots":26} | cosmos · Hỗn Nguyên Càn Khôn đại / r5 | Giữ icon/stats native; không chép đè.  |
+| hdt · Hỗn Độn Vô Cực đại | r6 | {"slots":32} | s25_hdt · Hỗn Độn Vô Cực đại / r6 | Copy nguyên icon + sprite trang bị nguồn; thêm thiếu |
+
+### C. Toàn bộ danh mục native trước bổ sung
+w=pháp khí,a=pháp y,b=túi. Icon: qua icKey(id)/renderer hoặc ICONS fallback nội bộ, không thay asset. WRET là nhánh vũ khí cũ đã được engine thay bằng4 dòng nhân vật; vẫn ghi đủ để không bỏ dữ liệu. Không dùng tên màu suy ra rank. Dòng hiện hànhr0–8 của cả4 nhân vật giữ đủ trong bảng.
+
+| Slot / ID | Tên | Rank/tier | Icon | Toàn bộ tham số số học chiến đấu | Mô tả native |
+|---|---|---|---|---|---|
+| w / club | Mộc kiếm | 0 · Phàm | icKey(club) / engine nội bộ, giữ nguyên | {"dmg":18,"cd":0.42,"swing":0.2,"range":58,"arc":1.9,"knock":170} | 18 sát thương · vung nhanh · đánh bật nhẹ |
+| w / sword | Thanh Phong kiếm | 2 · Bảo | icKey(sword) / engine nội bộ, giữ nguyên | {"dmg":27,"cd":0.36,"swing":0.17,"range":68,"arc":2,"knock":190} | 27 sát thương · tầm xa hơn · vung rất nhanh |
+| w / hammer | Phá Sơn chuỳ | 3 · Huyền | icKey(hammer) / engine nội bộ, giữ nguyên | {"dmg":54,"cd":0.85,"swing":0.32,"range":72,"arc":2.5,"knock":380} | 54 sát thương · chậm · hất văng, ngắt chiêu hộ pháp |
+| w / blood | Huyết Ảnh kiếm | 4 · Địa/vàng | icKey(blood) / engine nội bộ, giữ nguyên | {"dmg":29,"cd":0.34,"swing":0.16,"range":68,"arc":2,"knock":180,"leech":0.15} | 29 sát thương · hút 15% sát thương gây ra thành khí huyết |
+| w / frost | Hàn Băng kiếm | 4 · Địa/vàng | icKey(frost) / engine nội bộ, giữ nguyên | {"dmg":28,"cd":0.36,"swing":0.17,"range":70,"arc":2.1,"knock":170,"slow":2} | 28 sát thương · đóng băng làm địch chậm một nửa trong 2 giây |
+| w / shock | Lôi Minh kiếm | 4 · Địa/vàng | icKey(shock) / engine nội bộ, giữ nguyên | {"dmg":30,"cd":0.38,"swing":0.18,"range":68,"arc":2.1,"knock":200,"stun":0.7} | 30 sát thương · lôi điện làm địch tê liệt 0,7 giây |
+| w / phx | Phượng Hoàng Thiên kiếm | 5 · Thiên/đỏ | icKey(phx) / engine nội bộ, giữ nguyên | {"dmg":38,"cd":0.32,"swing":0.15,"range":74,"arc":2.2,"knock":230,"leech":0.12,"stun":0.5} | 38 sát thương · vung rất nhanh · hút 12% thành khí huyết · thiên hoả làm địch tê liệt 0,5 giây |
+| w / thien | Thái Ất Trảm Tiên kiếm | 5 · Thiên/đỏ | icKey(thien) / engine nội bộ, giữ nguyên | {"dmg":42,"cd":0.33,"swing":0.15,"range":78,"arc":2.2,"knock":220,"leech":0.08,"slow":1.5} | 42 sát thương · tầm xa nhất · hút 8% thành khí huyết · kiếm ý làm địch chậm một nửa 1,5 giây |
+| w / kt_tienloi | Cửu Thiên Tử Lôi Kiếm | 6 · Hỗn Độn/lấp lánh | icKey(kt_tienloi) / engine nội bộ, giữ nguyên | {"dmg":42,"cd":0.35,"swing":0.16,"range":76,"arc":2.15,"knock":205,"stun":0.55,"tdLightning":0.17,"tdShock":14,"critBonus":0.02} | 42 sát thương · tê liệt 0,55s · 17% gọi lôi lan (14 sát thương, hồi 1,2s) · +2% chí mạng |
+| w / kt_cuuhan | Cửu U Hàn Phách Kiếm | 6 · Hỗn Độn/lấp lánh | icKey(kt_cuuhan) / engine nội bộ, giữ nguyên | {"dmg":40,"cd":0.36,"swing":0.17,"range":78,"arc":2.2,"knock":180,"slow":1.8,"tdIce":4,"critBonus":0.03} | 40 sát thương · làm chậm 1,8s · mỗi 4 đòn tích Hàn Ấn có 60% khống chế (boss chỉ bị chậm) · +3% chí mạng |
+| w / kt_nhathac | Nhật Hắc Thiên Kiếm | 7 · Hồng Mông/lấp lánh | icKey(kt_nhathac) / engine nội bộ, giữ nguyên | {"dmg":47,"cd":0.41,"swing":0.19,"range":80,"arc":2.25,"knock":235,"leech":0.1,"tdPierceDmg":20,"critBonus":0.04} | 47 sát thương · hút máu 10% · kiếm khí xuyên tối đa 2 địch (20 sát thương, hồi 1,5s) · +4% chí mạng |
+| w / kt_thanhloi | Thanh Lôi Kiếm | 4 · Địa/vàng | icKey(kt_thanhloi) / engine nội bộ, giữ nguyên | {"dmg":34,"cd":0.33,"swing":0.15,"range":71,"arc":2.05,"knock":180,"stun":0.3,"tdLightning":0.1,"tdShock":8} | 34 sát thương · đánh nhanh · tê liệt 0,3s · 10% lôi lan (8 sát thương) |
+| w / kt_thiennhat | Thiên Nhật Kiếm | 5 · Thiên/đỏ | icKey(kt_thiennhat) / engine nội bộ, giữ nguyên | {"dmg":41,"cd":0.34,"swing":0.16,"range":77,"arc":2.15,"knock":205,"stun":0.25,"critBonus":0.06,"critMult":1.75} | 41 sát thương · +6% chí mạng · chí mạng ×1,75 · nhật quang tê liệt 0,25s |
+| w / kt_thaihubich | Thái Hư Bích Lôi Kiếm | 6 · Hỗn Độn/lấp lánh | icKey(kt_thaihubich) / engine nội bộ, giữ nguyên | {"dmg":44,"cd":0.37,"swing":0.17,"range":80,"arc":2.2,"knock":210,"stun":0.45,"tdLightning":0.2,"tdShock":17,"tdPierceDmg":16} | 44 sát thương · tê liệt 0,45s · 20% lôi lan (17 sát thương) · kiếm khí xuyên 16 sát thương |
+| w / kt_thanhthien | Thánh Thiên Kiếm | 7 · Hồng Mông/lấp lánh | icKey(kt_thanhthien) / engine nội bộ, giữ nguyên | {"dmg":49,"cd":0.4,"swing":0.18,"range":83,"arc":2.3,"knock":230,"leech":0.12,"slow":0.8,"critBonus":0.04,"critMult":1.7} | 49 sát thương · hút máu 12% · làm chậm 0,8s · +4% chí mạng · chí mạng ×1,7 |
+| w / kt_tinhhac | Tinh Hắc Kiếm | 5 · Thiên/đỏ | icKey(kt_tinhhac) / engine nội bộ, giữ nguyên | {"dmg":39,"cd":0.34,"swing":0.16,"range":75,"arc":2.1,"knock":190,"leech":0.08,"critBonus":0.08,"critMult":1.7} | 39 sát thương · hút máu 8% · +8% chí mạng · chí mạng ×1,7 |
+| w / kt_tuloi | Tử Lôi Kiếm | 5 · Thiên/đỏ | icKey(kt_tuloi) / engine nội bộ, giữ nguyên | {"dmg":38,"cd":0.34,"swing":0.16,"range":76,"arc":2.15,"knock":195,"stun":0.4,"tdLightning":0.13,"tdShock":11} | 38 sát thương · tê liệt 0,4s · 13% lôi lan (11 sát thương, hồi 1,2s) |
+| w / td_cuxiao | Cửu Tiêu Lôi Kiếm | 5 · Thiên/đỏ | icKey(td_cuxiao) / engine nội bộ, giữ nguyên | {"dmg":35,"cd":0.36,"swing":0.17,"range":73,"arc":2.1,"knock":185,"tdLightning":0.23,"tdShock":12} | 35 sát thương · 23% tạo điện lan 12 sát thương vào tối đa 2 mục tiêu lân cận (hồi 1,2s). |
+| w / td_hanphach | Hàn Phách Tiên Kiếm | 6 · Hỗn Độn/lấp lánh | icKey(td_hanphach) / engine nội bộ, giữ nguyên | {"dmg":41,"cd":0.39,"swing":0.17,"range":76,"arc":2.2,"knock":190,"tdIce":3} | 41 sát thương · 3 Băng Ấn có cơ hội đóng băng thường 1 giây, Boss chỉ làm chậm 0,4 giây. |
+| w / td_hmdao | Hồng Mông Đạo Kiếm | 7 · Hồng Mông/lấp lánh | icKey(td_hmdao) / engine nội bộ, giữ nguyên | {"dmg":45,"cd":0.39,"swing":0.18,"range":82,"arc":2.2,"knock":210,"tdPierce":1} | 45 sát thương · kiếm khí Hồng Mông xuyên tối đa 2 kẻ địch đứng cùng hướng (hồi 1,5s). |
+| w / hlw0 | Thiết Kiếm | 0 · Phàm | icKey(hlw0) / engine nội bộ, giữ nguyên | {"dmg":18,"cd":0.42,"swing":0.17,"range":60,"arc":2.1,"knock":190} | 18 sát thương · sắt rèn, chuôi gỗ quấn vải |
+| w / hlw1 | Thanh Mộc Kiếm | 1 · Linh | icKey(hlw1) / engine nội bộ, giữ nguyên | {"dmg":22,"cd":0.4,"swing":0.17,"range":64,"arc":2.1,"knock":190} | 22 sát thương · lưỡi lá ngọc, dây leo quấn thân |
+| w / hlw2 | Lam Ngọc Kiếm | 2 · Bảo | icKey(hlw2) / engine nội bộ, giữ nguyên | {"dmg":27,"cd":0.36,"swing":0.17,"range":68,"arc":2.1,"knock":190} | 27 sát thương · thép lam, rãnh ngọc phát sáng |
+| w / hlw3 | Tử Vân Kiếm | 3 · Huyền | icKey(hlw3) / engine nội bộ, giữ nguyên | {"dmg":30,"cd":0.36,"swing":0.17,"range":70,"arc":2.1,"knock":190} | 30 sát thương · lưỡi lượn sóng, mây tím bao quanh |
+| w / hlw4 | Kim Long Trọng Kiếm | 4 · Địa/vàng | icKey(hlw4) / engine nội bộ, giữ nguyên | {"dmg":34,"cd":0.38,"swing":0.17,"range":72,"arc":2.1,"knock":190} | 34 sát thương · đầu rồng ở hộ thủ, phù văn vàng |
+| w / hlw5 | Xích Phượng Kiếm | 5 · Thiên/đỏ | icKey(hlw5) / engine nội bộ, giữ nguyên | {"dmg":38,"cd":0.33,"swing":0.17,"range":74,"arc":2.1,"knock":190} | 38 sát thương · cánh phượng, lưỡi lửa cháy |
+| w / hlw6 | Âm Dương Kiếm | 6 · Hỗn Độn/lấp lánh | icKey(hlw6) / engine nội bộ, giữ nguyên | {"dmg":42,"cd":0.35,"swing":0.17,"range":76,"arc":2.1,"knock":190} | 42 sát thương · hai nửa âm dương, khí xoáy đen trắng |
+| w / hlw7 | Tinh Hà Kiếm | 7 · Hồng Mông/lấp lánh | icKey(hlw7) / engine nội bộ, giữ nguyên | {"dmg":45,"cd":0.37,"swing":0.17,"range":80,"arc":2.1,"knock":190} | 45 sát thương · lưỡi trong suốt chứa cả dải ngân hà |
+| w / hlw8 | Thái Sơ Thiên Quang Kiếm | 8 · Thái Sơ/lấp lánh | icKey(hlw8) / engine nội bộ, giữ nguyên | {"dmg":50,"cd":0.36,"swing":0.17,"range":84,"arc":2.1,"knock":190} | 50 sát thương · lưỡi ánh sáng, cánh thiên quang, vòng hào quang |
+| w / lvw0 | Lôi Mộc chuỳ | 0 · Phàm | icKey(lvw0) / engine nội bộ, giữ nguyên | {"dmg":18,"cd":0.42,"swing":0.17,"range":60,"arc":2.1,"knock":210} | 18 sát thương · gỗ lôi kích, đai sắt thô |
+| w / lvw1 | Thanh Lôi chuỳ | 1 · Linh | icKey(lvw1) / engine nội bộ, giữ nguyên | {"dmg":22,"cd":0.4,"swing":0.17,"range":64,"arc":2.1,"knock":210} | 22 sát thương · trống ngọc lục, sét xanh |
+| w / lvw2 | Bôn Lôi chuỳ | 2 · Bảo | icKey(lvw2) / engine nội bộ, giữ nguyên | {"dmg":27,"cd":0.36,"swing":0.17,"range":68,"arc":2.1,"knock":210} | 27 sát thương · trống lam, sấm chạy quanh vành |
+| w / lvw3 | Tử Điện chuỳ | 3 · Huyền | icKey(lvw3) / engine nội bộ, giữ nguyên | {"dmg":30,"cd":0.36,"swing":0.17,"range":70,"arc":2.1,"knock":210} | 30 sát thương · trống tím, đai vàng, điện tím |
+| w / lvw4 | Ngũ Lôi chuỳ | 4 · Địa/vàng | icKey(lvw4) / engine nội bộ, giữ nguyên | {"dmg":34,"cd":0.38,"swing":0.17,"range":72,"arc":2.1,"knock":210} | 34 sát thương · năm đạo lôi phù khắc quanh trống |
+| w / lvw5 | Thiên Cương Lôi chuỳ | 5 · Thiên/đỏ | icKey(lvw5) / engine nội bộ, giữ nguyên | {"dmg":38,"cd":0.33,"swing":0.17,"range":74,"arc":2.1,"knock":210} | 38 sát thương · trống đỏ thiên cương, sét đỏ |
+| w / lvw6 | Cửu Tiêu Lôi Đình chuỳ | 6 · Hỗn Độn/lấp lánh | icKey(lvw6) / engine nội bộ, giữ nguyên | {"dmg":42,"cd":0.35,"swing":0.17,"range":76,"arc":2.1,"knock":210} | 42 sát thương · sấm chín tầng trời, vành bạc |
+| w / lvw7 | Hỗn Nguyên Lôi Tổ chuỳ | 7 · Hồng Mông/lấp lánh | icKey(lvw7) / engine nội bộ, giữ nguyên | {"dmg":45,"cd":0.37,"swing":0.17,"range":80,"arc":2.1,"knock":210} | 45 sát thương · lôi tổ hỗn nguyên, đai vàng |
+| w / lvw8 | Thái Sơ Lôi Kiếp chuỳ | 8 · Thái Sơ/lấp lánh | icKey(lvw8) / engine nội bộ, giữ nguyên | {"dmg":50,"cd":0.36,"swing":0.17,"range":84,"arc":2.1,"knock":210} | 50 sát thương · trống thiên kiếp, quầng sét vàng |
+| w / uyw0 | Trúc Đào Phiến | 0 · Phàm | icKey(uyw0) / engine nội bộ, giữ nguyên | {"dmg":18,"cd":0.42,"swing":0.17,"range":60,"arc":2.1,"knock":170} | 18 sát thương · quạt giấy hồng phấn, nan ngọc bích |
+| w / uyw1 | Thanh Đào Phiến | 1 · Linh | icKey(uyw1) / engine nội bộ, giữ nguyên | {"dmg":22,"cd":0.4,"swing":0.17,"range":64,"arc":2.1,"knock":170} | 22 sát thương · lụa bạc hà, cành đào non |
+| w / uyw2 | Lam Vân Phiến | 2 · Bảo | icKey(uyw2) / engine nội bộ, giữ nguyên | {"dmg":27,"cd":0.36,"swing":0.17,"range":68,"arc":2.1,"knock":170} | 27 sát thương · lụa trời, nan bạch ngọc, ngọc lam |
+| w / uyw3 | Tử Yên Phiến | 3 · Huyền | icKey(uyw3) / engine nội bộ, giữ nguyên | {"dmg":30,"cd":0.36,"swing":0.17,"range":70,"arc":2.1,"knock":170} | 30 sát thương · lụa tím khói, nan sơn mài, viền vàng |
+| w / uyw4 | Kim Hoa Phiến | 4 · Địa/vàng | icKey(uyw4) / engine nội bộ, giữ nguyên | {"dmg":34,"cd":0.38,"swing":0.17,"range":72,"arc":2.1,"knock":170} | 34 sát thương · lụa kim hoa, nan son đỏ |
+| w / uyw5 | Xích Hà Phiến | 5 · Thiên/đỏ | icKey(uyw5) / engine nội bộ, giữ nguyên | {"dmg":38,"cd":0.33,"swing":0.17,"range":74,"arc":2.1,"knock":170} | 38 sát thương · lụa ráng đỏ, nan vàng ròng |
+| w / uyw6 | Mặc Đào Phiến | 6 · Hỗn Độn/lấp lánh | icKey(uyw6) / engine nội bộ, giữ nguyên | {"dmg":42,"cd":0.35,"swing":0.17,"range":76,"arc":2.1,"knock":170} | 42 sát thương · lụa mực, đào hồng phát quang |
+| w / uyw7 | Tinh Đào Phiến | 7 · Hồng Mông/lấp lánh | icKey(uyw7) / engine nội bộ, giữ nguyên | {"dmg":45,"cd":0.37,"swing":0.17,"range":80,"arc":2.1,"knock":170} | 45 sát thương · lụa trời sao, nan bạc |
+| w / uyw8 | Thái Sơ Đào Hoa Phiến | 8 · Thái Sơ/lấp lánh | icKey(uyw8) / engine nội bộ, giữ nguyên | {"dmg":50,"cd":0.36,"swing":0.17,"range":84,"arc":2.1,"knock":170} | 50 sát thương · lụa thái sơ, đào hoa vạn kiếp |
+| w / hdw0 | Trúc Mộc Điệp Trâm | 0 · Phàm | icKey(hdw0) / engine nội bộ, giữ nguyên | {"dmg":18,"cd":0.42,"swing":0.17,"range":60,"arc":2.1,"knock":170} | 18 sát thương · trâm gỗ trúc, bướm lửa cam |
+| w / hdw1 | Thanh Huỳnh Điệp Trâm | 1 · Linh | icKey(hdw1) / engine nội bộ, giữ nguyên | {"dmg":22,"cd":0.4,"swing":0.17,"range":64,"arc":2.1,"knock":170} | 22 sát thương · bướm ngọc lục, chuỗi ngọc bích |
+| w / hdw2 | Lam Diễm Điệp Trâm | 2 · Bảo | icKey(hdw2) / engine nội bộ, giữ nguyên | {"dmg":27,"cd":0.36,"swing":0.17,"range":68,"arc":2.1,"knock":170} | 27 sát thương · bướm lửa lam, thân bạc |
+| w / hdw3 | Tử Điệp Trâm | 3 · Huyền | icKey(hdw3) / engine nội bộ, giữ nguyên | {"dmg":30,"cd":0.36,"swing":0.17,"range":70,"arc":2.1,"knock":170} | 30 sát thương · bướm tím, thân vàng, ngọc tím |
+| w / hdw4 | Kim Điệp Trâm | 4 · Địa/vàng | icKey(hdw4) / engine nội bộ, giữ nguyên | {"dmg":34,"cd":0.38,"swing":0.17,"range":72,"arc":2.1,"knock":170} | 34 sát thương · bướm hồng hoả, thân sơn son, bướm bay quanh |
+| w / hdw5 | Xích Viêm Điệp Trâm | 5 · Thiên/đỏ | icKey(hdw5) / engine nội bộ, giữ nguyên | {"dmg":38,"cd":0.33,"swing":0.17,"range":74,"arc":2.1,"knock":170} | 38 sát thương · bướm lửa vàng đỏ, ngọc huyết |
+| w / hdw6 | U Minh Điệp Trâm | 6 · Hỗn Độn/lấp lánh | icKey(hdw6) / engine nội bộ, giữ nguyên | {"dmg":42,"cd":0.35,"swing":0.17,"range":76,"arc":2.1,"knock":170} | 42 sát thương · bướm u minh tím hồng, thân bạc |
+| w / hdw7 | Tinh Hà Điệp Trâm | 7 · Hồng Mông/lấp lánh | icKey(hdw7) / engine nội bộ, giữ nguyên | {"dmg":45,"cd":0.37,"swing":0.17,"range":80,"arc":2.1,"knock":170} | 45 sát thương · bướm lửa trên nền tinh hà |
+| w / hdw8 | Thái Sơ Hỏa Điệp Trâm | 8 · Thái Sơ/lấp lánh | icKey(hdw8) / engine nội bộ, giữ nguyên | {"dmg":50,"cd":0.36,"swing":0.17,"range":84,"arc":2.1,"knock":170} | 50 sát thương · bướm lửa thái sơ vàng trắng, bầy bướm lửa |
+| w / tay | Tay không | 0 · Phàm | icKey(tay) / engine nội bộ, giữ nguyên | {"dmg":12,"cd":0.45,"swing":0.17,"range":56,"arc":2.1,"knock":140} | Chưa có pháp khí |
+| a / none | Áo vải | 0 · Phàm | icKey(none) / engine nội bộ, giữ nguyên | {"ap":0,"block":0} | Không có hộ thể |
+| a / a2 | Linh bào | 1 · Linh | icKey(a2) / engine nội bộ, giữ nguyên | {"ap":50,"block":0.6} | 50 hộ thể · chặn 60% sát thương |
+| a / a4 | Huyền giáp bào | 3 · Huyền | icKey(a4) / engine nội bộ, giữ nguyên | {"ap":110,"block":0.6} | 110 hộ thể · chặn 60% sát thương |
+| a / a6 | Huyền Vũ giáp | 4 · Địa/vàng | icKey(a6) / engine nội bộ, giữ nguyên | {"ap":180,"block":0.65} | 180 hộ thể · chặn 65% sát thương |
+| a / a7 | Thanh Liên bào | 4 · Địa/vàng | icKey(a7) / engine nội bộ, giữ nguyên | {"ap":120,"block":0.7,"regen":1.5} | 120 hộ thể · chặn 70% · hồi 1,5 khí huyết mỗi giây |
+| a / a5 | Lôi phù pháp y | 4 · Địa/vàng | icKey(a5) / engine nội bộ, giữ nguyên | {"ap":150,"block":0.7} | 150 hộ thể · chặn 70% sát thương |
+| a / a8 | Long Lân Thiên giáp | 5 · Thiên/đỏ | icKey(a8) / engine nội bộ, giữ nguyên | {"ap":250,"block":0.75,"regen":2} | 250 hộ thể · chặn 75% sát thương · hồi 2 khí huyết mỗi giây |
+| a / a9 | Cửu Long Huyền Thiên giáp | 5 · Thiên/đỏ | icKey(a9) / engine nội bộ, giữ nguyên | {"ap":320,"block":0.72,"regen":1} | 320 hộ thể · chặn 72% sát thương · hồi 1 khí huyết mỗi giây |
+| a / td_clgiap | Cửu Long Thần Giáp | 5 · Thiên/đỏ | icKey(td_clgiap) / engine nội bộ, giữ nguyên | {"ap":270,"block":0.72,"regen":1,"tdShield":80} | 270 hộ thể · khi máu dưới 30% tạo 80 lá chắn trong 5 giây, hồi 35 giây. |
+| a / td_thaihu | Thái Hư Tiên Y | 6 · Hỗn Độn/lấp lánh | icKey(td_thaihu) / engine nội bộ, giữ nguyên | {"ap":300,"block":0.74,"regen":2,"tdDodge":0.12} | 300 hộ thể · 12% giảm thêm 30% sát thương nhận vào. |
+| a / td_tsthap | Thái Sơ Trấn Thiên Tháp | 8 · Thái Sơ/lấp lánh | icKey(td_tsthap) / engine nội bộ, giữ nguyên | {"ap":360,"block":0.75,"regen":1,"tdBarrier":120} | 360 hộ thể · kết giới 120 điểm khi máu dưới 35%; tối đa 2 lần/trận, hồi 50 giây. |
+| b / small | Túi vải | 0 · Phàm | icKey(small) / engine nội bộ, giữ nguyên | {"slots":6} | 6 ô |
+| b / big | Túi trữ vật | 2 · Bảo | icKey(big) / engine nội bộ, giữ nguyên | {"slots":12} | 12 ô |
+| b / mid | Huyền văn nang | 3 · Huyền | icKey(mid) / engine nội bộ, giữ nguyên | {"slots":14} | 14 ô |
+| b / ring | Tu Di giới | 4 · Địa/vàng | icKey(ring) / engine nội bộ, giữ nguyên | {"slots":20} | 20 ô |
+| b / tech | Càn khôn đại | 4 · Địa/vàng | icKey(tech) / engine nội bộ, giữ nguyên | {"slots":16} | 16 ô |
+| b / cosmos | Hỗn Nguyên Càn Khôn đại | 5 · Thiên/đỏ | icKey(cosmos) / engine nội bộ, giữ nguyên | {"slots":26} | 26 ô |
+| b / td_tiengioi | Càn Khôn Tiên Giới | 6 · Hỗn Độn/lấp lánh | icKey(td_tiengioi) / engine nội bộ, giữ nguyên | {"slots":29} | 29 ô chứa, thay túi trữ vật thường. |
+
+### D. Nguồn nhận trước/sau cổng
+Các roll mới thực hiện KHI boss chết, không gọi lúc genMap; thêm item vào xác boss, phải nhặt và thoát để đem về, không tự vào kho khi còn raid. Loot cũ/rương boss vẫn giữ nguyên. Mỗi roll nhóm chia đều, hai roll đỏ/chaos độc lập nên có thể cùng trúng.
+
+| Nguồn mới | Đỏr5 | Hỗn Độnr6 | Ghi chú |
+|---|---:|---:|---|
+| Huyền Âm lão tổ / HTĐ |2%|0|Trước ks; mỗi món đỏ trong6 món =0,333333%|
+| Huyết Viêm Cổ Ma / Cốc |3%|0|Trước ks; mỗi món đỏ=0,5%|
+| Thạch Quỷ Trấn Quan / ks chân |12%|0,5%|mỗi đỏ2%, mỗi chaos0,1%|
+| Huyết Ma Tướng / ks lưng |12%|0,5%|như chân|
+| Ma Tổ phân thân / ks đỉnh |12%|2%|mỗi đỏ2%, mỗi chaos0,4%|
+
+Nhóm đỏ: hlw5 (loot wConv đổi sang dòng nhân vật đang chơi), s25_rs1, s25_rs2, a8, a9, td_clgiap. Hai thương mới dùng được cho4 nhân vật, không bị WRET quy đổi. Nhóm chaos: s25_hdk,s25_hds,s25_hdg,s25_hdg2,s25_hdt. Native chaos/r7/r8 vẫn có luyện khí/nguồn cũ và thêm vào pool wheel toàn danh mục; không xoá loot legacy. Côn Khư rương Ma Tổ vốn có nhánh hỗn độn; KHÔNG cộng tỷ lệ mới rồi gọi đó là tổng mọi nguồn (nhiều nhánh độc lập).
+
+### E. Đăng nhập liên tiếp — đường bảo đảm
+- Chỉ thêm save.login25={last,streak,best,claimed}; save cũ thiếu trường được khởi tạo, không đổi field cũ. Ngày lịch Asia/Ho_Chi_Minh; mỗi ngày tính một lần khi vào hub/hiện thành tựu online. Cùng ngày không cộng; cách1ngày cộng; bỏ ngày về1; thời gian lùi không cộng. Đồng hồ client, không phải chống gian lận server.
+- best là chuỗi tốt nhất để giữ quyền nhận mốc đã đạt nhưng chưa bấm; không phải cộng dồn các ngày rời rạc. claimed mỗi mốc một lần, không reset khi đứt chuỗi.
+- Ngày7: dòng pháp khí native r5 phù hợp nhân vật đang chọn (hlw5/lvw5/uyw5/hdw5). Ngày14: Long Lân Thiên giáp a8 r5. Ngày21: Cửu Long Huyền Thiên giáp a9 r5 (lựa chọn nâng cấp, không ép gate).
+- Đủ14 ngày liên tiếp chắc có cặp đỏ; vẫn phải đạt Nguyên Anh và đủ2,5tr LT để vào ks. Không yêu cầu đánh boss may rủi hay chi LT quay. Quà vào kho ngay khi Nhận. Nếu mất đồ sau đó, các nguồn boss/quay vẫn còn; không nhân bản lại quà đã nhận.
+- UI trong Thành tựu: tiến độ từng mốc, nút Nhận/Đã nhận/Chưa đạt44px, bố cục wrap390px. Không tạo thành tựu khác ngoài3mốc này.
+
+### F. Vòng quay PHÁP BẢO RIÊNG — Vạn Bảo Luân
+- Hai lựa chọn tại màn vòng quay: Ngũ Sắc Thiên Y / Pháp Bảo. Ngũ Sắc giữ nguyên WSEG, giá3tr/30tr, ngoại trang/pity/giải cũ. Không đưa trang bị vào WSEG.
+- Wheel mới3tr LT/1lượt,30tr/10lượt: cùng nhịp chi phí đã quen, không phải thanh toán tiền thật. Không pity chung, không hứa bảo đảm đỏ. Roll/prize tạo đủ trước khi trừ LT để không mất phí vì thiếu pool. Đồ trùng cộng số lượng, không tự bán. Rút pháp khí hợp nhân vật đang chọn.
+- Lý do tỷ lệ: đa số LT/đan/vàng duy trì nhịp quay, đỏ1% là hiếm; chaos0,1% thấp hơn10lần; Hồng Mông0,001% thấp hơnchaos100lần; Thái Sơ0,0001% thấp hơnr7mười lần. Không dùng cực hiếm làm điều kiện bắt buộc để đi tiếp. Mặt luân minh hoạ, xác suất theo bảng, không theo diện tích trang trí. Tất cả **tạm chờ đợt rà tổng**.
+
+| Giải | Trọng số /1.000.000 | Xác suất |
+|---|---:|---:|
+|500.000 LT|350000|35%|
+|1.000.000 LT|300000|30%|
+|med3 ×3|38989|3,8989%|
+|Trang bịr4|300000|30%|
+|Trang bịr5|10000|1%|
+|Trang bịr6|1000|0,1%|
+|Trang bịr7|10|0,001%|
+|Trang bịr8|1|0,0001%|
+
+Pool động theo toàn danh mục active native +7món mới, đúngrank, vũ khí hợp nhân vật; các item cùng nhóm chia đều. Ví dụ Lăng Phong: r4=6món, r5=7,r6=8,r7=1,r8=2. r6 gồm Âm Dương Kiếm,2món vũ khí nguồn,Thái Hư Tiên Y,2giáp nguồn,Càn Khôn Tiên Giới,túi nguồn. Các nhân vật khác thay bằng dòng tương ứng.
+
+### G. Cửa hàng và gate — không tự đổi5khu
+- Catalog shop pháp khí/pháp y/ngọc cùng Hàng hôm nay đều chỉ <=r4 (fixture20 pháp khí,5 pháp y,4ngọc). Giá0/craft không tự thành nguồn mua đỏ. Trang bị mới craft=true/price0, chỉ nhận qua thưởng/loot.
+- Nạp hiện bán vật liệu/bảo hộ/vé/LT/đan, KHÔNG có món trang bị đỏ/hỗn độn trực tiếp. Không đụng thanh toán/nạp; vật liệu đột phá có rank hiếm không được giả là trang bị. Ngoại trang là mỹ phẩm, giữ riêng theo chỉ thị giữ Ngũ Sắc. Ràng buộc “shop tối đa vàng” ở đây áp dụng TRANG BỊ/pháp bảo đeo, không xóa các hệ vật liệu đột phá hay mỹ phẩm cũ ngoài phạm vi.
+- Gate runtime (đã tính override cuối file): Thất Tinh realm0,maxr3; Huyết Ảnh realm1,không min/max gear; HTĐ realm3,minr3; Cốc realm3,minr4; ks realm4,minr5 ở CẢ vũ khí và áo. Phí0/0,4tr/1tr/1,5tr/2,5tr. Thất Tinh capLuyện Khí, Huyết Ảnh capTrúc Cơ theo code; không nới cap.
+- So với nguồn/đề xuất không có lý do đủ mạnh để đổi gate cũ. Lỗi vòng kín r5 trướcks được sửa bằng boss HTĐ/Cốc +đăng nhập; không hạ gate để né lỗi.
+
+### H. XƯƠNG SỐNG gốc — nguyên tắc chủ game duyệt, số tạm
+Cột dự kiến KHÔNG phải gate đang chạy. Các tầng hiện có là khu vực trong cùng bản đồ, không thêm cổng mới. Các khu dự kiến chưa có nội dung, chưa bán vé/chưa mở UI entry.
+
+| Cảnh giới/giai đoạn | Khu/tầng | Điều kiện vào | Nhận ở giai đoạn | Cần cho mắt xích kế / đường kín |
+|---|---|---|---|---|
+|Phàm Nhân|Thất Tinh / dược viên–thần y cốc|0LT; gear<=r3|r0–3, linh thảo/đan Luyện Khí|Luyện Khí mở Huyết Ảnh không đòi tier cao; vàng mua shop sau khi đủ LT|
+|Luyện Khí|Thất Tinh và Huyết Ảnh ngoài|Thất Tinh cap1; Huyết Ảnh0,4tr,realm1|r2–4; vật liệu Trúc Cơ lấy trước khi vượt cap Thất Tinh|Không đòi đỏ; dự trữ Thất Tinh Lộ/Giao Vương Nang trước đột phá|
+|Trúc Cơ|Huyết Ảnh9vùng/dị tượng|0,4tr; cap2; gearkhôngmin|r3/4, vật liệu Kim Đan|Kim Đan+vũ khí/áor3 vào HTĐ; vàng từshop/loot đủ vào Cốc|
+|Kim Đan|HTĐ Liệt Hoả/Huyền Băng; Cốc ngoại/nội|HTĐ1tr+r3;Cốc1,5tr+r4|vàng, đỏ hiếm2/3%;login7/14 chắc cặpđỏ|Nguyên Anh+cả2slotr5+2,5tr vào ks; không buộc quay|
+|Nguyên Anh|ks chân/lưng/đỉnh|2,5tr+cặpđỏ;3boss|đỏ tốt hơn;chaos0,5/0,5/2%;rươngcũ|Hóa Thần dự kiếnHư KhôngT1 chỉ cầnr5,chaoskhuyến nghị; không buộc rollchaos|
+|Hóa Thần|Hư Không Tiết ĐiểmT1 DỰ KIẾN|~4tr+cặpr5,chaoskhuyến nghị|r6; dự kiếnmảnh bảo đảm chọn1slotr6/10boss|TrướcT2 cho đủ2slotr6 qua20boss, không khóa bởi RNG|
+|Luyện Hư|Hư Không Tiết ĐiểmT2 DỰ KIẾN|8tr+cặpr6|r6 ổn định,r7hiếm;vật liệuHợp Thể|Thiên UyênT1 yêu cầur6 thôi;không ép r7 cực hiếm|
+|Hợp Thể|Thiên Uyên Biên ThànhT1 DỰ KIẾN|12tr+cặpr6|r7;dự kiếnmảnh chọnslotr7/25boss|50boss bảo đảm cặpr7 trướcT2|
+|Độ Kiếp|Thiên Uyên Biên ThànhT2 DỰ KIẾN|18tr+cặpr7|r7,r8cực hiếm;vật liệuThiên Tiên|Vạn Mộc chỉ cầur7;không ép r8cực hiếm|
+|Thiên Tiên|Vạn Mộc Linh LâmT1/T2 DỰ KIẾN|25tr+cặpr7;r8khuyến nghị|endgame r8;dự kiếnmảnhchọnslotr8/50boss|Không có cảnh giới thứ11 trong task;không dựng content|
+
+Các pity/mảnh ở3khu dự kiến CHỈ là thiết kế cho khi dựng khu; KHÔNG thêm item/biến/cơ chế pity vào game ởv25. Quay được tiercao sớm là giải may mắn, không cần để vượt gate đang có. Nếu sau này đổi gate, phải giữ đường nhận đủ tier ở bướcN trước bướcN+1.
+
+### I. Chuỗi đột phá — THIẾT KẾ, chờ bước sau triển khai
+Giữ nguyên code đột phá hiện hành trong lần này. Bảng lấy LT/p/công thức runtime làm mốc đối chiếu; phân vùng/chứng vật/Đạo quả bên dưới là dự kiến bước sau, chưa thu/tiêu thêm gì từ save.
+- Dự kiến chứng vật đã nhận diện tiêu1món khi đột phá, không dùng trang bị đang mặc. Chỉ1vàng giai đoạn sớm; đỏ từsauKim Đan. Phó bản giai đoạnN phải có nguồn bảo vật loạiđó, không chỉ có áo/vũ khí.
+- Dự kiến Đạo quả tiêu1 ởcácđột phá từTrúc Cơ→Kim Đan; phó bản cùng giai đoạn có nhiệm vụ lặp bảo đảm1quả/5boss. Không phụ thuộc nhậnquả sau thành công mới cónguyênliệu trước thành công. Đây là thiết kế mới, KHÔNG thay DAOQUA buff hiện tại ởv25.
+- Dự kiến nguồn theo công thức sẵn có, đổi vùng chứ không tự tạo tên nguyên liệu rồi coi đã triển khai. Nếu tên mô tả kế hoạch khác tên engine, ID/cột công thức là chuẩn.
+
+| Đột phá | LT/p đối chiếu hiện hành | Công thức theoID hiện hành | Chứng vật/Đạo quả DỰ KIẾN | Vùng nguồn DỰ KIẾN | Nhịp LT và thời gian |
+|---|---|---|---|---|---|
+| Phàm Nhân → Luyện Khí | 3,000,000 LT; p hiện hành 85% | Luyện Khí linh dược (tcthao) ×2 → Luyện Khí đan | 0 món; Đạo quả 0 | Thất Tinh Môn: dược viên; vật liệu dự trữ từ boss và ban đêm | mô hình 0.262 tr/phút; LT kỳ vọng ~14 phút, chưa tính chờ nguyên liệu |
+| Luyện Khí → Trúc Cơ | 6,000,000 LT; p hiện hành 70% | Thất Tinh Lộ (tt_lo) ×3; Giao Vương Độc Nang (gv_nang) ×2 → Trúc Cơ quả | vàng đã nhận diện ×1; Đạo quả 0 | Thất Tinh Môn khi còn Luyện Khí; dự trữ trước khi vượt cap | mô hình 0.342 tr/phút; LT kỳ vọng ~26 phút, chưa tính chờ nguyên liệu |
+| Trúc Cơ → Kim Đan | 12,000,000 LT; p hiện hành 55.00000000000001% | Huyết Linh Chi (hlchi) ×3; Huyết Liễu Tâm (hl_tam) ×1; Âm Hồn Tinh Phách (ah_phach) ×1 → Kim Đan linh dịch | vàng đã nhận diện ×1; Đạo quả 1 | Huyết Ảnh Cấm Địa: boss và dị tượng | mô hình 0.342 tr/phút; LT kỳ vọng ~64 phút, chưa tính chờ nguyên liệu |
+| Kim Đan → Nguyên Anh | 25,000,000 LT; p hiện hành 40% | Huyết Nguyệt Hoa (hn_hoa) ×3; Linh Bảo Tàn Phiến (lb_phien) ×3 → Nguyên Anh đan | đỏ đã nhận diện ×1 (bảo vật, không tiêu trang bị đang dùng); Đạo quả 1 | Huyền Thiên Điện / Lạc Ma Cốc: boss và dị tượng giai đoạn Kim Đan | mô hình 0.853 tr/phút; LT kỳ vọng ~74 phút, chưa tính chờ nguyên liệu |
+| Nguyên Anh → Hóa Thần | 45,000,000 LT; p hiện hành 34% | Huyết Trì Tinh Tuỷ (ht_tuy) ×3; Hư Không Thạch (hk_thach) ×2 → Hóa Thần huyền đan | đỏ đã nhận diện ×1 (bảo vật, không tiêu trang bị đang dùng); Đạo quả 1 | Côn Khư Sơn: chân / lưng / đỉnh | mô hình 0.415 tr/phút; LT kỳ vọng ~319 phút, chưa tính chờ nguyên liệu |
+| Hóa Thần → Luyện Hư | 70,000,000 LT; p hiện hành 28.000000000000004% | Linh Mạch Tinh (lm_tinh) ×5; Huyết Vũ Kết Tinh (hv_tinh) ×4 → Luyện Hư linh châu | đỏ đã nhận diện ×1 (bảo vật, không tiêu trang bị đang dùng); Đạo quả 1 | Hư Không Tiết Điểm T1 (dự kiến) | mô hình 0.8 tr/phút; LT kỳ vọng ~313 phút, chưa tính chờ nguyên liệu |
+| Luyện Hư → Hợp Thể | 100,000,000 LT; p hiện hành 22% | Thụ Yêu Căn (ty_can) ×5; Đạo Vận Kết Tinh (dv_tinh) ×3 → Hợp Thể đạo thai | đỏ đã nhận diện ×1 (bảo vật, không tiêu trang bị đang dùng); Đạo quả 1 | Hư Không Tiết Điểm T2 (dự kiến) | mô hình 1.2 tr/phút; LT kỳ vọng ~379 phút, chưa tính chờ nguyên liệu |
+| Hợp Thể → Độ Kiếp | 140,000,000 LT; p hiện hành 17% | Đan Lô Hoả Tinh (dl_tinh) ×3; Lôi Kích Mộc (lk_moc) ×2; Cửu U Hồn Sa (cu_sa) ×2 → Độ Kiếp lôi châu | đỏ đã nhận diện ×1 (bảo vật, không tiêu trang bị đang dùng); Đạo quả 1 | Thiên Uyên Biên Thành T1 (dự kiến) | mô hình 1.8 tr/phút; LT kỳ vọng ~458 phút, chưa tính chờ nguyên liệu |
+| Độ Kiếp → Thiên Tiên | 200,000,000 LT; p hiện hành 12% | Thiên Môn Toái Ngọc (tm_ngoc) ×4; Tiên Hạc Linh Vũ (tv_vu) ×3 → Thiên Tiên ấn | đỏ đã nhận diện ×1 (bảo vật, không tiêu trang bị đang dùng); Đạo quả 1 | Thiên Uyên Biên Thành T2 (dự kiến) | mô hình 2.6 tr/phút; LT kỳ vọng ~642 phút, chưa tính chờ nguyên liệu |
+
+**Chỗ đứt hiện hành cần bước kế tiếp sửa:** công thứcTrúc Cơ dùng vật liệuThất Tinh trong khi bản đồ capLuyện Khí: phải farm trước khi lênTrúc Cơ; không thể quay lại ởrealm cao. Nhiều nguyên liệu cao đang mô tả nguồn dị tượngHuyết Ảnh, nhưng capHuyết Ảnh=Trúc Cơ; không được coi tiến trình cao đã kín ởruntime. Thiết kế gắn vùng mới chuyển các nguyên liệu cao vềHTĐ/Cốc/ks và3slotdựkiến như bảng. V25 KHÔNG tự nới cap/đổiđộtphá; đây là gapđãchỉra chờbướcsau, không giấu đi.
+
+### J. HP/dmg/mật độ và căn cứ farm
+Snapshot engine seed1; realm0/1/3/3/4 theo giai đoạn. Dmg là thuộc tính rawenemy, chưa nhâncácmultiplier/giảmtrừ/đònđặcbiệt. Boss/biến thể có thể đổi theo seed; đây KHÔNG phải mọi seed đều có cùngboss. Mật độ là số đối tượng sinh ban đầu trong toànmap, không phải sốđịch đang kíchhoạt/màn hình.
+
+| Khu | Realmfixture | Sốđịch;HP;dmgraw | Tổnggiá danhnghĩa món trongcontainer sinhsẵn |
+|---|---|---|---|
+| Thất Tinh Môn | Phàm Nhân | quái: 26; HP 32–416; dmg 9–29<br>tu sĩ: 2; HP 73–149; dmg 13–18<br>boss: 1; HP 1200–1200; dmg 26–26 | 17,477,500 LT / 115 món sinh sẵn |
+| Huyết Ảnh Cấm Địa | Luyện Khí | quái: 27; HP 124–395; dmg 17–24<br>tu sĩ: 4; HP 143–179; dmg 19–19<br>boss: 1; HP 1560–1560; dmg 26–26 | 30,030,000 LT / 147 món sinh sẵn |
+| Huyền Thiên Điện | Kim Đan | quái: 53; HP 46–311; dmg 8–24<br>tu sĩ: 6; HP 305–513; dmg 29–29<br>boss: 1; HP 2300–2300; dmg 34–34 | 30,322,500 LT / 192 món sinh sẵn |
+| Lạc Ma Cốc | Kim Đan | quái: 30; HP 180–340; dmg 16–22<br>boss: 1; HP 3000–3000; dmg 30–30<br>tu sĩ: 4; HP 230–280; dmg 22–22 | 95,340,000 LT / 195 món sinh sẵn |
+| Côn Khư Sơn | Nguyên Anh | boss: 3; HP 3600–6200; dmg 38–50<br>tu sĩ: 6; HP 370–420; dmg 28–28<br>quái: 114; HP 380–760; dmg 24–34 | 58,187,500 LT / 147 món sinh sẵn |
+
+Mô hình THAM KHẢO, không phải farm người thật: giả sử lấy ra20% tổnggiá danhnghĩa, thànhcông75%, trừphívào, thời gian10/12/15/15/15phút. Thu ròngkỳvọng/trận≈2,62/4,10/3,55/12,80/6,23tr tương ứng0,262/0,342/0,237/0,853/0,415tr/phút. Không cộng lootbossmới, không lấy hếtmap vượtgiớihạntúi, chưa trừđan/sửachữa/giámđịnh; khônghứathu nhập thật. Bảngđộtphá chọn Cốc choKim Đan→Nguyên Anh, HuyếtẢnh choTrúc Cơ→Kim Đan. Thời gianLT kỳ vọng=LT/(rate×p), chỉphầnLT, chưa phải tổngthờigian xongnguyênliệu.
+
+**Dấu hiệu cần rà tổng:** Cốc seed1giádanhnghĩa95,34tr cao hơnks58,1875tr dù gate thấp hơn; HTĐ tốcđộmôhình thấp hơnHuyếtẢnh vì phí/15phút. Không vội đổireward/quái để “làmđẹp bảng”. Nhịpfarmthực tếiPhone chưađo; cầntelemetrytựnguyện/phiêntestchủgame ởbướcsau. 3khu chưa dựng chỉ dự kiếnLT/phút0,8/1,2/1,8/2,6 theo cácgiaiđoạnsau;HP/dmg/mậtđộCHƯATHIẾTKẾ, khôngbịa làstatsđangchạy.
+
+
+### K. Harness v25
+- Cú pháp:22/22 script inline. Snapshot JSON:50/50, seed1–10 ×5khu giống v22 (grid, floor, enemy, container/loot, exit, trap, SECRET, KSD, CC). Cùng save và HQZ ban đầu. Lần thử bị lệch riêng Huyết Ảnh do fixture HQZ đã mutate khi đo thống kê; đã khôi phục cùng điều kiện và chạy lại đủ50, không đổi production để né test.
+- Nguồn:7/7 entry match toàn bộ field literal; icon/sprite trang bị copy đúng biểu thức nguồn. Native75 entry không ghi đè.
+- Boss200.000 roll/nhánh: HTĐ4039đỏ; Cốc6030đỏ; ks sub23898đỏ/989chaos; ks đỉnh23923đỏ/3933chaos. Hook tdBossDrop thật với RNG0,01 ra đỏ ởHTĐ/Cốc/ks, chaos chỉ đỉnh (2% so với0,5%). Không gộp loot legacy thành tỷ lệ mới.
+- Wheel1.000.000 roll theo8 nhóm:350596 /299052 /38972 /300304 /10038 /1026 /12 /0. Không quan sát Thái Sơ trong mẫu không có nghĩa giải bị loại: test biên0,9999999 chọn đúng r8 và grant đúng. Tổng trọng số1.000.000;8 biên chọn đúng8giải. Trừ phí/hoànLT/cộng đồ đúng. WSEG/pity ngoại trang không sửa. Vé trang bị đỏ/hỗn độn hiếm cũ vẫn dùng pool catalog động nên có thể ra7 món bổ sung; không tạo vé tuần đỏ mới.
+- Save cũ thiếu login25 chạy normalize không lỗi; chuỗi1/7/14/21 đúng; cùng ngày không cộng; bỏ ngày reset1; nhận7/14/21 đúng; nhận lặp bị chặn. Quà ngày7 theo dòng nhân vật, ngày14 đủ áođỏ.
+- Đeo/đổi4cặp rs1+a8,rs2+a9,hdk+hdg,hds+hdg2 không bị quy đổi; gateks đạt; snapshotr5/r6 encode/decode đúng; popup độc lập giữ hotfixv24.
+- Combat fixture: hdk100damage bổ sung40 xuyên500AP/500khiên; rs2 đánh địch30/100HP cho140%; hdg sống qua đòn chết, hồi35%HP, full420AP, inv2,5s, flag một lần. Các passive khác có adapter theo nguồn; không coi đây là test mọi hoạt ảnh trên iPhone.
+- Bổ sung guard handler mua chính và danh mục túi: từ chối rank>4 cả khi UI tương lai đưa nhầm món lên shop; giữ nguyên mua vàng trở xuống.
+- UI390px không tràn ngang;3nút nhận mốc; click tabPhápBảo/quay giả trừ3tr và trả giải; CSS chốt nút quay/tab/claim tối thiểu44px. Chat giữ36emoji/filter/4field/marker/footer v24. Không có fixture giới hạn ngày vì chủ game đã gỡ.
+- Fixture cô lập network, cloud writer giả, tắtRAF/timer và canvas pixel giả. Không QA/login/chat/Firestore thật; không chứng nhậnFPS, Safari iOS hoặc rules máy chủ. Các kiểm sau deploy phải đối chiếu lại nguồn live.
+
+### L. Checklist iPhone của chủ game
+1. Gửi tin thường; nếu lỗi đọc nguyên code/message hiển thị. Task chưa xác nhận write thật trên iPhone.
+2. Túi đầy: chọn dấu✓, nút Chèn luôn thấy kể cả khi bàn phím mở; Bỏ món giữ nháp; gửi rồi mở popup.
+3. Farm boss HTĐ/Cốc:2/3% là hiếm, vài trận không rơi không chứng minh lỗi; phải nhặt và thoát.
+4. Theo dõi mốc ngày HCM, nhận7/14 đủ cặp đỏ; thử gateks với NguyênAnh và2,5trLT.
+5. Kiểm tabPhápBảo riêng, giá/giải NgũSắc không đổi; khoe đồđỏ/hỗnđộn và đọc chỉ số popup.
+
+V25 giữ nguyên hotfix v24.1/TK26 và204 entry từ điển snapshot bất biến. Tin thường đã được chủ game xác nhận gửi thật ởv24; khoe đồ đã thu gọn, vẫn chờ xác nhận máy thật, không tự coi permission-denied đã hết.3slot phó bản mới chỉ ở bảng, không triển khai nội dung.
