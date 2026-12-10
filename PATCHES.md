@@ -741,3 +741,29 @@ Nguồn sinh scav/guard/slime/tiger/snake ngẫu nhiên theo vùng: vùng gần 
 ### Chủ thử iPhone sau khi Pages lên
 - Mở từ trang chủ / Thêm vào Màn hình Chính, gửi câu thường và emoji; thử một vật phẩm vừa loot/nguyên liệu/đan, kiểm màu tên và popup. Nếu còn lỗi, chép đúng dòng trạng thái gồm code/message; không cần tạo nick QA. Không có hạn mức tin/khoe hằng ngày nữa.
 - Phần trang bị, vòng quay PHÁP BẢO RIÊNG, thành tựu, shop tối đa vàng và bảng xương sống/đột phá thiết kế được tách sang v24 theo chỉ thị; vòng ngoại trang không đổi ở v23.
+
+
+## PHỤ LỤC v24 — VÁ NÓNG khoe bảo vật trên iPhone (10/12/2026)
+
+Bản này CHỈ sửa flow khoe đồ; phần trang bị/tiến trình, vòng quay Pháp Bảo và đăng nhập đang chuẩn bị được chuyển sang v25, chưa có trong v24.
+
+### Lỗi xác định và tái hiện
+- Ảnh iPhone thật: túi có đủ loại, chọn món có viền nhưng không thấy nút chèn. Code v23 có nút, không phải thiếu renderer.
+- \#cwPk trong pane worldchat thiếu class cw-pk. CSS flex/max-height không áp dụng, lưới đẩy footer xuống ngoài viewport. Fixture túi đầy 120 mục: nút y=2844.78..2884.78, overflow visible.
+- Viền hồng tím dày là .cw-pki.on (chọn) dùng cùng màu hiếm; không phải chỉ màu phẩm chất.
+
+### Vá nóng
+- Thêm class đúng; picker chuyển thành dialog độc lập dưới body, flex chiều cao theo visualViewport (kể cả bàn phím), lưới cuộn riêng, footer không co.
+- Chọn có viền TRẮNG và dấu ✓, aria-pressed, dòng tên đã chọn. Nút Chèn vào tin luôn ở footer, disabled khi chưa chọn. Có Đóng và Hủy / Quay lại.
+- Chèn quay về composer, giữ lời nháp, snapshot/màu tên không đổi. Thêm thanh đính kèm và Bỏ món: chỉ bỏ token/snapshot, không xoá lời nháp. Sau gửi cập nhật thanh đính kèm.
+- Không thay transport: vẫn name/realm/text/t; marker TK23 và whitelist snapshot giữ nguyên; không thêm giới hạn ngày, không đổi lọc từ/emoji/realm/danh hiệu.
+- Không đổi save, auth, Firestore/rules, thanh toán, các map/gate/quái/loot hay ngoại trang.
+
+### Harness và giới hạn
+- Cú pháp 22/22 inline scripts trước commit; copy ngược editor khớp toàn bộ sau chuẩn hóa CRLF.
+- Tái hiện lỗi v23 như trên; sửa thử: 120 mục vẫn thấy footer y773..817 trong khung cao844; mô phỏng bàn phím còn476px: footer y409..453, grid cuộn riêng, không tràn ngang.
+- Chọn → nút enabled, aria-pressed=true; chèn giữ lời nháp; Bỏ món giữ lời; chọn rồi Hủy đóng picker, không chèn. Có preview tên đúng phẩm chất.
+- Writer giả lập chỉ nhận4 trường; tiếng Việt thường/không dấu không bị chặn nhầm, từ tục rõ bị chặn;36 emoji giữ nguyên.
+- Không đăng nhập thật, không tạo QA, không gửi Firestore/chat thật. Fixture cô lập network, tắt animation/timer, canvas pixel giả; không phải chứng nhận Safari/iPhone thật hoặc hiệu năng. Gửi tin thường v23 vẫn chờ chủ game xác nhận thiết bị thật.
+- Kiểm tiếp trên nguồn hotfix cuối: 50/50 snapshot (5 khu × seed1–10) giống v22; metadata encode/decode roundtrip đúng cả text và snapshot,4 trường wire; link phẩm chất đúng.
+- Khung chính xác390×844: nút y777..821, scrollWidth390. Writer giả: read-connected=false vẫn gửi1lần, xoá nháp, mở khóa; permission-denied giữ nháp, mở khóa, hiện lỗi. Không phải write thật.
