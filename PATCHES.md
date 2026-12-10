@@ -1043,7 +1043,7 @@ V25 giữ nguyên hotfix v24.1/TK26 và204 entry từ điển snapshot bất bi�
 - Không đụng Firestore/rules/Console, thanh toán, thư mục game/, domain khác, auth/remember trang chủ, wheel/Ngũ Sắc Thiên Y, thành tựu 7/14/21, shop trần r4, logic chat v25. Save chỉ thêm hk26={bosses,claimed}, thiếu trường tự hiểu 0.
 
 ### 2. Nguồn đối chiếu nguyên văn và chuyển thể
-Nguồn: https://github.com/wiisaymem/pham-nhan-tu-tien/blob/51be0d31e24b9bfaab611003fd0869a46dc4d146/index.html ; object dt.hk và Au/Qc/Ou/Iu/ju/Bu cùng xử lý generic boss6. Lấy Git tree/blob base64; không lấy sprite/ảnh/hiệu ứng từ repo nguồn.
+Nguồn: https://github.com/wiisaymem/pham-nhan-tu-tien/blob/cdc3f0ec55a50ad26f4d7c11ac4f3afbd58a55b5/index.html (Git blob dữ liệu: 51be0d31e24b9bfaab611003fd0869a46dc4d146) ; object dt.hk và Au/Qc/Ou/Iu/ju/Bu cùng xử lý generic boss6. Lấy Git tree/blob base64; không lấy sprite/ảnh/hiệu ứng từ repo nguồn.
 
 Nguyên văn dt.hk.desc:
 > Nút không gian nơi Nhân Giới chạm vào thượng giới, bị vây giữa hư không vô tận. Phong bạo không gian quét qua theo từng đợt: đứng ngoài Định Không Trụ sẽ bị xé thân. Khe nứt không gian đóng mở thất thường, bước vào là bị cuốn sang nơi khác. Hư không thú thoắt ẩn thoắt hiện, lách ra sau lưng con mồi. Hư Không Thú Vương canh giữ tiết điểm giữa bản đồ, ba hộ vệ canh ba góc: phải hạ cả 4 boss thì truyền tống mới mở. Cần Hoá Thần, pháp khí và pháp y Thiên phẩm (đỏ) trở lên. 15 phút.
