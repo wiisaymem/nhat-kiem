@@ -2012,3 +2012,16 @@ GitHub web editor chuẩn hóa CRLF thành LF; chuỗi ký tự trang trí gốc
 - Existing v45 title renderer, v43 layout, metadata codec, four-field Firestore payload, throttle, session guards and online saves are unchanged. No Firebase Console or game login was used.
 - Isolated mocks extracted actual functions: different account and in-game names; title present; no title; 160-character name; malformed name/title; v45 parsing and malformed suffix fallback. Writes used an in-memory callback only.
 - All 24 inline scripts parsed before save. Root index.html is untouched. Build label and root version.txt are 46.
+
+
+## v47 - 2026-12-11 - Scoped robe colors for all four characters
+
+- Baseline: main v46, commit 868009e3c4602dde97b0b3009f3c70cea8d1277d; HTML SHA-256 e5f3d2d51624416845d182f32d44ec71608688ac0653cc80c9aa08c36dbe3302.
+- Only the three-character HSL robe block from Ngoai trang.zip is added to js/ngoai-trang-langphong.js. Existing Lang Phong recoloring and SKINFX code before and after that block are retained.
+- HTML exposes curOutfit, scopes explicit character/outfit rendering with try/finally, hooks loivan/uyen/hoadiep sheets and both cached/direct draw paths, and separates frame caches by outfit. Empty previews use the original outfit, not the local equipped outfit. Source-image identity owns recolor caches.
+- Static hub portrait and raid HUD receive a coalesced source-ready signal for one repaint after late image loading. No new animation loop or HUD layout change. Unscoped NPC/monster rendering is not recolored.
+- OUTFITS, WSEG, PB25, rates, pity, existing FX wrappers, run-sheet fallback, chat renderer, realm backgrounds, sessions, guards and online-save logic are unchanged. Existing decorative character sequences are preserved. Root index.html and receiving repository are untouched.
+- Before saving: all 24 inline scripts and the module compiled. Exact candidate shader ran against decoded source PNG pixels for Thanh Van, Bang Tam and Dai Bang palettes. All three added characters changed robe pixels, with zero protected-upper-zone pixel differences and zero alpha differences across their full sheets. Lang Phong outputs match the previous module exactly.
+- 26 isolated hook checks cover cached/direct draws, removal, original previews, no-scope NPCs, image identity, scope restoration after exceptions, per-character portrait routes with/without titles, and one coalesced hub/HUD readiness repaint.
+- Limits: no authenticated gameplay, real chat, Firestore write or Firebase Console access; no physical iPhone performance test. Protected coordinate masks are pixel-checked, but full semantic segmentation of every accessory on every animation frame is not independently established.
+- Integration guide steps for replacing OUTFITS, re-adding scripts/TT pack/FX wrappers and changing run fallback were deliberately skipped: already present or outside this color-only scope. Build label and root version.txt are 47.
