@@ -1763,3 +1763,18 @@ Scope: only material sources and specified ma entry/fee/r5 rolls; coc gains one 
 - Historical prior-version comments and plot dialogue are retained as history/story, not used as current entry or drop instructions. No real raid, game-owner sign-in, physical iPhone play, Firebase Console, rules change or Firestore write was performed. Statistical live drops, multiplayer and real-device gameplay remain untested.
 
 Game intended UTF-8 bytes: 2613452. SHA-256: fa7fb50ae8a681cad9efeeda981eff43fb588c1886c56f7fc9be04506243c8db.
+
+## V40 - Rank name and title colors (2026-12-11)
+
+Scope: presentation only for the existing three-row Thien Bang layout. Ranking records, positions, score formulas, realm progression, dungeon gates/fees/loot, shop, mini-games and all v34-v39 gameplay and security logic are unchanged.
+
+- Names retain nk22Identity and the existing rlc0-rlc9 realm classes, with font-weight 700. Removed the v37 forced-white color, text-fill and background overrides; no new realm palette. Solid realm colors and the existing clipped gradients remain intact.
+- Title text remains the existing v37 plain-text field; no schema or write changes. nk40TitleHTML resolves REALMS.tt, ACH.t, the flying-sword title and STIER/SEASONS. Ordinary titles reuse their existing q/rlc classes. Canvas titles rl4-rl9 reuse DH[id].ink, the same ink used by dhDraw. Unknown title text stays white; absent title stays absent.
+- All 31 ACH definitions, ten realm titles, the flying-sword title and three seasonal tiers have existing colors. No known title definition without a color was found. Unrecognized legacy/custom text is white by design.
+- The visible build marker, root game entry link and client version.txt advance to 40.
+
+Isolated tests before saving: all 24 inline script blocks parse successfully. Actual rank renderer and CSS tested with realm 0-9, colored realm/achievement/season titles, empty title, unknown title, missing legacy fields and long labels. Names use exact existing solid/gradient realm colors and weight 700; rl4-rl9 titles match DH ink; achievement/season colors match their existing classes; missing title row is absent; unknown title is white; legacy records do not throw. At 390px the mock has no horizontal overflow and retains the three-row list layout on the dark panel.
+
+The original decorative-character sequence is unchanged. No new CJK or Cyrillic text is added. No game-account sign-in, Firebase Console access, rules change or Firestore write was performed. Physical iPhone rendering and real-account multiplayer remain untested.
+
+Game intended UTF-8 bytes: 2614141. SHA-256: 883532a30ba2257d9ae856cea35fb783dd4573a62a53cb6b44aa9df43261f6b7.
