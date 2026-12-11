@@ -2088,3 +2088,67 @@ Nguồn chính: js/linh-thu-10-data.js, dòng3–12 (mỗi dòng một pet), và
 4. Test plac145%, ho175% qua4s, plong200% qua3s; kiểm tra slow/freeze/stun và các buff đúng bảng, pcv hồi5% sau6s.
 5. Thoát/mở lại hoặc chuyển thiết bị theo quy trình save cũ: pet mới đã chọn vẫn được giữ; không giảm tiền khi mở sẵn.
 6. Hồi quy ngoại trang v45–47, hai map gốc và chat theo thao tác chơi bình thường; không yêu cầu thay rules. Báo lỗi kèm pet/map/ảnh/nhãn version.
+
+
+---
+## Phụ lục v49 — 12/12/2026: Ấp trứng, đổi điểm, 3 tab và thu nhỏ linh thú
+
+### Phạm vi và căn cứ
+- Tiếp nối v48 (PR #8, squash f1bb02dc6e3a2bd5ad86ffe21d66d3d88bcef6dd). Gói 02. Thú.zip không có tỉ lệ nhận/ấp: toàn bộ tỉ lệ ATK/SP của gói vẫn giữ nguyên. Các số kinh tế bên dưới là thiết kế mới được chủ game chốt trong hội thoại 12/12/2026, không giả nhận là số trong gói art.
+- Chỉ thay HTML game, version.txt gốc + client, nối thêm phụ lục này. Không thay chat, Firestore rules, code riêng hai map Thất Tinh Môn/Huyết Ảnh hoặc module ngoại trang v45–47. Khối NK48_FX và các hàm combat v48 giữ nguyên byte.
+
+### Ba tab / tỉ lệ công khai
+1. Ấp trứng: trứng giữa màn (tái sử dụng art noan_kim), nút Ấp giữa bên dưới, CSS rung + sét rồi hiện thú, bảng tỉ lệ và túi 10 ô ở cuối. Trứng trùng thông báo chuyển điểm. Có hỗ trợ giảm chuyển động cho rung.
+2. Linh thú: 10 thú art + 3 thú cũ được chủ game yêu cầu đưa lại: Hoả hồ, Tiên hạc, Kim Thiềm, bậc Thường xanh. Chưa có ghi Chưa có; đã có Xuất trận / Cho nghỉ bằng petOn/petClick. Các loại noãn cũ khác vẫn ẩn, code còn nguyên.
+3. Cửa hàng: trứng 10.000.000 LT, túi tối đa10; thiếu LT hoặc đầy túi bị chặn. Hai phù tăng tỉ lệ giá50 Tiên Ngọc/món, dùng1 lần/1 trứng. Tiên Ngọc chưa triển khai nên nút mua khóa với nhãn Chờ hệ Tiên Ngọc, không lấy LT thay thế, không tự tạo ví Tiên Ngọc.
+
+| Bậc | Số thú | Cơ bản/bậc | Mỗi thú cơ bản | Trùng nhận |
+|---|---:|---:|---:|---:|
+| Thường xanh |3|75%|25%|1 điểm|
+| Vàng |3|23%|23/3% (7,6667% hiển thị)|3 điểm|
+| Thiên phẩm/Đỏ |4|1,8%|0,45%|8 điểm|
+| Hỗn Độn |3|0,2%|0,2/3% (0,0667% hiển thị)|20 điểm|
+
+- Chia đều trong bậc, UI ghi rõ số làm tròn. Random thực bằng crypto.getRandomValues, không suy từ phần trăm đã làm tròn.
+- Phù Thiên phẩm cộng5 ĐIỂM phần trăm vào Đỏ; phù Hỗn Độn cộng3 ĐIỂM phần trăm vào Hỗn Độn, trừ từ Thường. Chọn cả hai:67% /23% /6,8% /3,2%. Tối đa1 phù mỗi loại mỗi trứng, chỉ dùng khi thực có vật phẩm; lưu số lượng riêng sẵn để nối hệ Tiên Ngọc sau, không phát miễn phí.
+- Đổi điểm:2 thú Vàng khác nhau và1 thú Đỏ ngẫu nhiên, ổn định theo ngày và đổi lúc00:00 giờ Việt Nam; giá30 điểm/Vàng và45 điểm/Đỏ. Đã có thì khóa đổi, không mất điểm. Không đổi sang Hỗn Độn.
+
+### Thích nghi save và hệ cũ
+- pets/petOn giữ đúng schema cũ; trạng thái mới chỉ bổ sung save.petEgg49 {eggs, points, goldCharm, chaosCharm, last}. Luồng persist/cloud JSON hiện có được dùng nguyên, không đụng rules hoặc dữ liệu tài khoản thật trong kiểm thử.
+- nk48Sync không còn phát đủ10 cho save mới. Save đã có từ v48 giữ đủ sở hữu; không thu hồi hay tái phát bù. Không đặt lại tiền, petOn, thú lịch sử hoặc trường save không liên quan.
+- Bỏ danh sách thanh lý PET_GONE cho fox/crane để cleanup cũ không xóa/hoàn tiền hai thú vừa đưa lại; giữ nguyên thân hàm làm đường quay lui. Khôi phục registry/UI/trang bị/spawn đúng3 thú cũ, giữ cơ chế cảnh báo của Hoả hồ, nhặt đồ của Tiên hạc, Kim Thiềm hiện có; không tự bịa % combat mới.
+- Ấp trừ trứng/phù, trao sở hữu hoặc điểm và persist đồng bộ trước hoạt ảnh1giây. Busy lock chống bấm đôi. last lưu kết quả để không mất phần thưởng khi đóng/mở trong hoạt ảnh. Không tự xuất trận thú mới.
+- Khung/chữ/icon dùng style game; phù dùng icon td_thienco có sẵn, không thêm asset icon. Card/hero xem bộ sưu tập giữ kích thước dễ nhìn; chỉ thú đi theo trong sảnh/bí cảnh được thu nhỏ.
+
+### Tỉ lệ render / vị trí thực tế
+- Tham chiếu player fallback48×60, PLAYER_SCALE0,82 =>39,36×49,2 world units. Giới hạn thân thú =1/3 hộp này:13,12×16,4, giữ tỉ lệ ảnh (không kéo méo thú ngang thành cao).
+- World caller truyền sentinel0,3; KHÔNG hiểu đây là hệ số ảnh thực0,3. Atlas vẫn tính dw/dh nền với scale1,35 cũ rồi nhân size49=min(13,12/dw,16,4/dh) toàn context. Vòng chân/bóng/aura/mote cùng thu; shadowBlur cũng nhân size49 riêng vì blur canvas không theo CTM. UI preview không áp thu nhỏ thế giới.
+- 1.080 lượt đo 10 thú ×idle/walk/attack ×hai hướng ×18 thời điểm: cạnh thân đo5,5593–13,3462 world units, luôn trong13,12×16,4; blur lớn nhất1,8097. Đây là hộp tham chiếu, không cam kết mọi tướng/sprite có phần nền trong suốt đều cùng kích thước nhìn thấy. Tướng HD thường khoảng40–51 world units.
+- Theo sau bên trái: tx=P.x-38-P.dx*4, ty=P.y+12-P.dy*6; spawn(-38,+6). Sau nội suy chặn x<=P.x-34 để không cắt qua người khi quay gấp. Renderer neo đúng pet.x/pet.y; combat dùng cùng tọa độ, không lệch vị trí giả.
+-3 thú cũ dùng hộp13,12×16,4 tương tự; giữ tỉ lệ sprite, không xóa cơ chế cũ.
+
+### Trước / sau
+| Mục | v48 | v49 |
+|---|---|---|
+| Menu |1 bộ sưu tập10 thú|3tab,13thú gồm3Thường xanh|
+| Nhận thú |mở sẵn10|ấp trứng/save mới; giữ quyền sở hữu save cũ|
+| Kinh tế |chưa có trứng/điểm|10triệu LT/trứng,10ô,đổi điểm/dailyshop|
+| Trùng |không có ấp|+1/3/8/20điểm|
+| Phù |chưa có|50Tiên Ngọc,khóa mua chờ hệ tiền tệ|
+| Thân thú thế giới |atlas scale1,35, gần60px|fit13,12×16,4,cùng scaleFX|
+| Theo sau |38/22, có thể cắt qua|flank38±4,clearance34|
+| ATK/SP |bảng gói +thích nghi v48|nguyên byte,không cân bằng lại|
+
+### Kiểm thử và giới hạn
+-25 inline script biên dịch thành công.46 kiểm tra mock:cap10/trừ10triệu/thiếu tiền; trừ trứng/chống bấm đôi; sở hữu/trùng/điểm; JSON save roundtrip giữ trường khác; phù 1lần/tỉ lệ;8 mốc random; cửa hàng2Vàng+1Đỏ/ngàyVN/đổi30–45/chặnđãcó; cleanup không xóa/hoàn; save mới không tự unlock; equip/rest3cũ+1mới với8persist;8hướng clearance; combat v48 nguyên byte; đảo patch khôi phục v48 (chuẩn hóa newline khi GitHub editor lưu).
+-1.080 lượt render thật atlas qua stub đo drawImage/transform, cả3mode/hai hướng. 390px:3tab clientWidth=scrollWidth=390, không phần tử tràn;13thẻ/10ô.
+-GitHub editor chuẩn hóa newline phần chèn; blob được đọc lại để đối chiếu ứng viên. Không dùng screenshot canvas bị che sau đăng nhập làm chứng nhận từng pixel. Chưa test iPhone vật lý, gameplay online hay ghi save thật; không gửi chat thử.
+
+### Checklist iPhone cho chủ game
+1. Mở lại link live, thấy v49. Save cũ giữ tiền/ngoại trang/sở hữu; không bị thu hồi10thú v48. Tài khoản mới không tự có10thú.
+2. Luyện Khí: mở Linh thú,3tab cùng style game;390px không tràn; đủ13thẻ và10ô trứng, thiếu thú ghi Chưa có.
+3. Mua trứng:trừ đúng10triệu, tối đa10; thiếu tiền/đầy túi không trừ. Phù50Tiên Ngọc đang khóa đúng thông báo.
+4. Ấp:rung,sét,kết quả; mỗi lần chỉ mất1trứng, bấm nhanh không mất2; đóng/mở vẫn giữ kết quả. Trùng nhận đúng1/3/8/20điểm, không tự đổi petOn.
+5. Cửa hàng có2Vàngkhác+1Đỏ;giá30/45điểm;đãcó không đổi;trongngày khôngđổi hàng,kế ngàyVNđổi danh sách.
+6. Xuất trận/Cho nghỉ rồi vào bí cảnh:thú nhỏ khoảng1/3hộpnhânvật, theo trái không đè người, idle/walk/attack/FX đồng bộ;đánh trúng đúng vị trí. Kiểm tra cả3thúcũ.
+7. Thoát/mở lại hoặc chuyển thiết bị theo save cũ:trứng,điểm,thú đã có,petOn giữ. Đổi thú nhiều lần không cộng dồn buff. Test hồi quy v45–47/chat/hai map bằng chơi bình thường, không thay rules.
