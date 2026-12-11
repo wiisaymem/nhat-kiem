@@ -1488,3 +1488,24 @@ Parse22inline scripts bằng Acorn8.14.1 không thực thi game. Fixture hàm ch
 
 ### Mốc commit game đã đọc lại
 Game commit f62ee54b59f8c57957846b4023206df775098172, blob c2fa857b4c198f3f2be89160353a4f8e04bb8981, 2.526.241 byte. GitHub lưu toàn bộ 1.831 xuống dòng theo CRLF; bỏ CR thì khớp chính xác buffer đã kiểm thử (2.524.410 byte LF). Đọc lại blob và parse/compile đủ22script thành công. Chưa dùng kết quả này thay cho xác minh live; kiểm byte live thực hiện sau đủ3file.
+
+
+## V30 - Art quai cho sau pho ban - 2026-12-11
+
+Pham vi: chi thay nguon ve quai; giu nguyen bao ve hostname, phien dang nhap, Firestore sessions, save online, cong thuc dot pha, le phi, base ti le, shop, mini-game va loot v29. Khong lay game offline trong zip. Hai map That Tinh Mon va Huyet Anh Cam Dia khong doi. Tu si nguoi giu art cu.
+
+Nguon art: handoff/tien_kiem_lac_gioi.zip, file quai_vat_pho_ban.html. Tich hop rieng hai IIFE COC_HQ va THIEN_KS_HQ, doi ten export thanh NK30_COC va NK30_TK de cach ly. Bake 24 khung moi che do idle/walk/attack, canvas 96 x 96; cache mot lan theo loai quai, hang doi tung loai, fallback art cu khi chua san sang. Khong ve lai hinh nang moi frame. Toc do 8 fps, boss 7 fps, lat ngang va tint trung don giu trong engine. Khong cat sheet.
+
+PNG nguyen trong handoff/bai-nop/: ma_fire-v30.png, ma_ice-v30.png, ma_guard-v30.png, ma_wisp-v30.png, ma_twin-v30.png, ma_boss-v30.png. Moi file 2304 x 288, 24 cot x 3 hang, o 96. Da doi chieu tung byte voi PNG xuat goc; link game dung query pixels=original-v30 de tranh ban cache 2048 cu.
+
+Phan bo de de go/doi tung slot:
+- Huyen Thien Dien: htd_banghoho -> ma_guard (Am Binh, HP 150 / sat thuong 15); htd_dungthach -> ma_ice (Ho Phap Thach Tuong, 260/22); boss -> ma_boss (Huyen Am lao to, 2300/34, giu 4 chieu).
+- Hu Khong Tiet Diem: Thu Vuong -> ma_boss; Hu Anh Ma Quan -> ma_guard; Tinh Ha Cu Thu -> ma_ice; Liet Khong Yeu Hoang -> ma_fire; hu khong thu hkv -> ma_twin; ho ve -> ma_guard; quai trieu hoi -> ma_wisp.
+- Lac Ma Coc (canvas): hhq -> coc_corpse; hdx -> coc_leech; hvm -> coc_rift; hac -> coc_guard; hlty -> coc_skull; boss -> coc_boss.
+- Con Khu Son (canvas): stone -> ks_sentinel; shade -> phantom; elite -> ks_yeti; general -> wolf; boss tang 2 -> boss_ice; boss tang 1 va 0 -> boss_sword.
+- Thien Uyen Bien Thanh (dung lai nhom Coc, canvas): ho ve -> coc_guard; tinh anh tiger -> coc_leech; boss tuIndex 0/1/2 -> coc_boss/coc_guard/coc_skull.
+- Van Moc Linh Lam (nhom Thanh Van, canvas): Thu Yeu -> thien_tree; Mang Xa -> thien_snake; Thu Hoang -> thien_boss.
+
+Moi chi so khac giu v29; day la gan hinh vao slot co san, khong doi ten/chi so/AI theo ten mau nguon. Khong tao them loai quai, khong thay cau truc map. Chua dung cac mau du hoac hai mau bo sung HTD ma_scorpion/ma_crow; chua bo sung bo 14 con 128 x 128 theo spec cu. Human/cult art giu nguyen.
+
+Kiem tra truoc luu: 34 khoi script qua Acorn; doi chieu toan bo noi dung editor. Bo phan ngoai block art V30 va mot dieu kien render khop nguyen van v29. Trang chu doi link v=29 sang v=30; trang xem thu khong sua them theo lenh moi nhat.
