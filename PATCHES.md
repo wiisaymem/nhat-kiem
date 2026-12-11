@@ -1509,3 +1509,69 @@ Phan bo de de go/doi tung slot:
 Moi chi so khac giu v29; day la gan hinh vao slot co san, khong doi ten/chi so/AI theo ten mau nguon. Khong tao them loai quai, khong thay cau truc map. Chua dung cac mau du hoac hai mau bo sung HTD ma_scorpion/ma_crow; chua bo sung bo 14 con 128 x 128 theo spec cu. Human/cult art giu nguyen.
 
 Kiem tra truoc luu: 34 khoi script qua Acorn; doi chieu toan bo noi dung editor. Bo phan ngoai block art V30 va mot dieu kien render khop nguyen van v29. Trang chu doi link v=29 sang v=30; trang xem thu khong sua them theo lenh moi nhat.
+
+
+## V31 - Ngoai trang bon nhan vat - 2026-12-11
+
+Nguon: nhat-kiem-nop/ngoai_trang_module_pack.zip, commit edb0ab5, ngay 2026-12-11. Zip 10160 byte: HUONG_DAN_TICH_HOP.md 4655 byte; js/ngoai-trang-langphong.js 24644 byte; js/outfits-data.js 2704 byte. Da doc toan bo ba file, tu compile hai JS, khong phat hien Firebase/auth/session/save/localStorage/mat khau/thanh toan hay gui du lieu ra ngoai. Canvas save/restore chi la trang thai ve. Khong sua repo nhan bai.
+
+Gan theo guide: chep nguyen module vao lac-gioi-2d-client/js/ngoai-trang-langphong.js; script src truoc </body>. Luu ban du lieu goc tai lac-gioi-2d-client/js/outfits-data.js de doi chieu, KHONG chay file nay nhu mot script gan lai const. Noi dung bang OUTFITS duoc thay truc tiep trong js/game.js nhung san o lac-gioi-2d-client/index.html. Expose window.__TT_PACK={TT_SK,TTI,ttImg} ngay sau ttImg trong block js/hanlap.js.
+
+Phan tu noi them theo yeu cau chu game: ntChar31/ntView31 cho chon rieng 4 nhan vat trong Tu; ntEquip31 ghi bo mac rieng, hanlap giu save.outfit cu, ba nhan vat con lai dung save.outfitWear[ch]. Quyen so huu van la save.outfits, mua/mac/go van qua handler cu va persist() cu. Khong tao localStorage hay cloud writer moi. normalizeSave khong loai truong nay; toan bo save van duoc serialise boi luong cu theo tai khoan.
+
+Bang ve: ntAvatar31 -> ntBody cho hanlap; ba nhan vat khac -> ntFx31(back -> renderer cu -> front). Gan trong renderNT, csHero (Chon phai/chan dung), drawHub va local player battle. Trong tran hanlap van dung hlDrawPlayer/ntBody; loivan/uyen/hoadiep duoc boc SKINFX.back/front quanh drawPlayer cu. Khong thay renderer NPC, AI hay map. Palette ao moi chi danh cho Lang Phong theo goi goc; ba nhan vat con lai giu hinh than nhan vat va deo FX cua bo dang mac theo guide. Mau ao khong duoc tu ve che them cho ba nhan vat nay.
+
+Hieu nang: giu cache anh nhuom TTI cua module (tao mot lan); Tu cap nhat toi da khoang 24 khung/giay va bo qua canvas ngoai khung nhin. Cac hieu ung ve dung vong lap gioi han cua module. Chua do FPS tren iPhone that.
+
+### OUTFITS cu -> moi
+Gia theo LT trong game. Dau '-' la chua co trong v30. Khong bo bo cu nao.
+
+| ID | Ten | Pham cu -> moi | Gia cu -> moi |
+| --- | --- | --- | --- |
+| mecngoc | Mac Ngoc An Si | r4 -> r4 | 4000000 -> 4000000 |
+| tukim | Tu Kim Dao Bao | r5 -> r5 | 6000000 -> 6000000 |
+| bachy | Bach Y Kiem Tien | r5 -> r5 | 8000000 -> 8000000 |
+| hoalien | Hoa Lien Tan Nhan | r6 -> r5 | 10000000 -> 10000000 |
+| huyety | Huyet Y Ma Ton | r6 -> r5 | 12000000 -> 12000000 |
+| thanhvan | Thanh Van Dao Bao | - -> r4 | - -> 4500000 |
+| uminh | U Minh Anh Vuong Bao | - -> r4 | - -> 5500000 |
+| bangtam | Bang Tam Han Bao | - -> r5 | - -> 7000000 |
+| thanhlong | Thanh Long Chien Bao | - -> r5 | - -> 8500000 |
+| tuloi | Tu Loi Thien Ton Bao | - -> r5 | - -> 13000000 |
+| tinhhai | Tinh Hai Luan Hoi Bao | - -> r5 | - -> 15000000 |
+| phuonghoang | Loi Don Han Lap Y | - -> r6 | goi ghi 18000000, KHONG ap dung mua |
+| daibang | Kim Si Dai Bang Bao | - -> r6 | goi ghi 20000000, KHONG ap dung mua |
+| hondon | Hon Don Chi Ton Bao | - -> r6 | goi ghi 22000000, KHONG ap dung mua |
+
+Theo xac nhan moi nhat, ca ba bo r6 VAN HIEN trong Tu va co preview FX cho bon nhan vat, nhung CHUA MO. Khong mua, khong quay, khong su kien; curOutfit va equip handler deu chan r6 ke ca du lieu cu/nhap san co flag. Renderer da san sang de xem truoc, khong mo quyen mac r6 o dot nay.
+
+### Van Bao Luan PB25
+Giu phi 3000000 LT/luot, 30000000 LT/10 luot, kiem tra online/phien/raid/busy cu, pool trang bi va cac giai cu. Them 6 bo moi r4/r5. Tong trong so van 1000000. Chi giam trong so giai 500000 LT tu 350000 xuong 341500 de danh 8500 cho ngoai trang; cac trong so giai cu khac giu nguyen. Ti le moi:
+
+| Giai | Ti le moi |
+| --- | ---: |
+| 500000 LT | 34.15% |
+| 1000000 LT | 30% |
+| Dai Hoi Xuan dan x3 | 3.8989% |
+| Trang bi vang r4 | 30% |
+| Trang bi do r5 | 1% |
+| Trang bi Hon Don r6 (KHONG phai ngoai trang) | 0.1% |
+| Trang bi Hong Mong r7 | 0.001% |
+| Trang bi Thai So r8 | 0.0001% |
+| Thanh Van Dao Bao r4 | 0.3% |
+| U Minh Anh Vuong Bao r4 | 0.3% |
+| Bang Tam Han Bao r5 | 0.0625% |
+| Thanh Long Chien Bao r5 | 0.0625% |
+| Tu Loi Thien Ton Bao r5 | 0.0625% |
+| Tinh Hai Luan Hoi Bao r5 | 0.0625% |
+| TONG | 100% |
+
+Trung bo moi: ntSt()[id]=true, mo so huu trong Tu de mac ngay cho nhan vat da chon; khong tu doi bo dang mac. Trung bo da co: r4 doi 400000 LT, r5 doi 800000 LT. Xu ly tung giai theo thu tu nen lap trong cung lan quay 10 cung doi trung dung. Ket qua hien ten bo va so LT doi trung. Khong them ngoai trang r6 vao PB25.
+
+Vong Ngu Sac Thien Y WSEG cu giu du 10 o va trong so: Huyet Y 1; 1 trieu LT 18; ve x1 12; Hoa Lien 1; 2.5 trieu LT 10; Bach Y 1.6; ve x2 5; Tu Kim 1.6; 5 trieu LT 6; Mac Ngoc 2.5. Giu bao hiem 30 va hoan trung 30% gia cu. Can gioi han catalog/count/pity cua WSEG theo chinh 5 ID WSEG, khong doc ca OUTFITS mo rong, tranh index -1 va tranh vo tinh mo duong nhan r6. Khong thay he thong quay khac.
+
+Kiem truoc luu: 22 khoi script inline (35 the script tong cong: 22 inline +13 src) compile thanh cong; module goc compile thanh cong; 20 block inline khac va 12 script src cu khop nguyen van v30, chi thay block hanlap/game theo pham vi tren va them script src. Harness tach rieng khoi ngoai trang/rulet da kiem mac/go va thu tu back/body/front cho ca4, moi bien PB25, tong1000000, khong r6 outfit, quay10 lan trung Thanh Van/Bang Tam (1 mo +9 doi trung). Khong chay hay bo qua guard dang nhap trong harness.
+
+Khong sua lop bao ve, auth, sessions, ham persist/cloudSave/nkWriteLocal, dot pha, le phi, base ti le, shop khac, mini-game, loot, hai map goc That Tinh Mon va Huyet Anh Cam Dia; ngoai le la OUTFITS va luong quay/mac da duoc yeu cau. Trang chu chi doi ?v=30 thanh ?v=31. Ket qua doi chieu byte main/live va commit thuc te duoc bao sau deploy, khong ghi truoc ket qua chua quan sat. Chua choi thu that tren iPhone, chua ket luan ve do dep hay FPS thiet bi.
+
+Da doc lai commit game b83c53436cc57e95d6f410571a3bd9976d252eef va raw main kem cache-busting: 2598366 byte, khop tung byte voi blob dinh sua. SHA-256 28db207e8126f0ef907d0a9eb932dc7f45012e9f5277c8c6c7b7b42feb10d873. Ban raw main khong query co luc con cache v30; da doi chieu lai raw truc tiep co query. Live can kiem sau khi cap nhat root v31.
