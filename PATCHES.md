@@ -1723,3 +1723,21 @@ Game commit 4c42eabf53a3b1f376218148c9715aa441484945,2605158 byte CRLF, SHA-256 
 - Preserve score/rank/order, realtime listener behavior, drawHub, 8-frame 12fps FX, viewport gating, LRU, protections, sessions, online saves, maps, formulas, loot, shop and V34 zoom/cache behavior. Actual iPhone visuals/FPS and authenticated cloud dh sync were not tested.
 - Embedded version/root link are 37; version.txt is 37 plus LF and must advance with every deployment.
 - Game commit: 8db6065e128d5d127eb5ec6c9b28382c44e1b42d. Bytes: 2610891. SHA-256: 932c908a9268768c7f14f0cbe1079a0f85f1cbb77cb612cc1af5cab4569feec2.
+
+
+## V38 - Visible raid entry feedback and preparation backgrounds (2026-12-11)
+
+### Raid entry feedback
+- Move the existing toast host outside the hidden HUD, retain the in-raid queue, and mirror lobby feedback in warn, hbWarn and prepFeedback. Fixed positioning, live status and pointer-events:none keep feedback visible without intercepting taps.
+- gateErr now aggregates the existing gateOk/gateWhy checks for BOTH weapon and armor. Messages identify the slot, current RANKS name and numeric rank, and required minimum/maximum name and rank. Existing GATE and REALM_REQ values are unchanged, including KS realm >= 4 and both slots >= 5. Preparation summary, lobby and hub share the same gate result.
+- The async deploy handler catches map/audit exceptions from all buttons forwarding to it, displays visible feedback, and logs the full error/stack. Existing map generation and audit before spending are unchanged; no catch-side refund or database write was added.
+- KS preparation exit description now says three floors and all three bosses, not the obsolete one boss plus three cultivators.
+
+### Preparation scenery
+- Lightweight static CSS radial/linear gradients change with the selected map: KS stone red, HTD gold, Coc purple, Hu Khong teal, Thien Uyen deep blue, Van Moc green, and distinct original-map tints. Opaque dark panels retain contrast. No new image, animation, canvas loop or touch-blocking layer.
+- Preserve every pre-existing decorative glyph from v37 exactly, as clarified by the owner. New patch strings use Latin-script text; numerical gameplay data was not changed.
+
+### Validation and boundaries
+- All 24 inline script blocks compile before saving. Isolated mock uses the patched gateErr/gateWhy, toast, deploy handler and actual startRaid pre-generation/spending prefix; external services, rendering and persistence are stubbed. Ten assertions passed: weapon rank, armor rank, both ranks, lobby toast and warning, realm, money, map/audit throw with zero spending, successful map then exact fee, in-raid toast, other-map maximum-rank gate.
+- A 390px static preparation mock confirms readable warning/button and tint switching; it is not a full game or physical iPhone play test. No game-owner account login, Firebase Console, rules, Firestore writes or real raid was used. Full gameplay, multiplayer and real-device regression remain untested.
+- Game commit: 09d23b3ac62533ee222b045ae1f99b7ad80361e5. Bytes: 2612597. SHA-256: 5603243007b7f79129acad96e8e2fdb04cb39aad1463ead54e417ea3c1e734d1.
