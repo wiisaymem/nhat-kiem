@@ -1368,3 +1368,123 @@ Môhình loot fixture seed1–10:giádanhnghĩa43hòm TB291441500LT,min191282500
 ### 7. Triển khai và checklist iPhone
 Thứtựgame→phụlụcnày→rootCHỈhrefv27→v28. Mỗicommitrefetchtree,kiểmcúpháptấtcảscriptinline;khôngRESTPOST. HashPATCHES/root,PagesHTTP200,12packvàđốichiếutừngbytevớiblobcommitsẽbáoriêngSAUkhiquan sát,khôngghitrướckếtquả.
 ChủthửiPhone:trangchủVàoGamev28/ghinhớnhưcũ;ThiênTiên/cặp7/hóađơn16tr+extras;vàomộtlần;vòngspring/vinevà4telegraph;gom3tâmhoặcboss→nhặtđồ→đứngđàn;menuchính3cơduyên/0lượtmờ/đếmriêng/khoeđồmới;xoaymáy/bànphímmở/standaloneẩnnền,mấtmạngkhiRAMcònkhôngthuphílại. OSgiếthẳnRAMkhôngphảilưunguyêntrận. Testcảmgiác/FPS/Safari làgiớihạnthiếtbị,chủkhôngcầnlạiharnesssố.
+
+
+## PHỤ LỤC v29 — Loot lấy cảnh giới làm xương · 11/12/2026
+
+### Phạm vi và cách đọc
+Chỉ sửa client chính và nguồn rơi trên sáu phó bản tự làm. Hai map gốc Thất Tinh Môn / Huyết Ảnh Cấm Địa không sửa. Không đổi công thức, LT, base, mini-game, cổng, phí vào, combat, shop max r4, backend/rules, thanh toán, dữ liệu lưu hay bảo vệ HTTPS/hostname/session. Không đăng nhập game, không tạo QA và không phát request Firestore.
+Đây là **thiết kế xác suất v29 đã rà tĩnh và kiểm thử hàm cô lập**, không phải số đo farm iPhone. Các tỷ lệ dưới là mỗi lần nguồn được tạo, không phải tỷ lệ nhặt thành công/thoát. Trang bị thật mang tiền tố g:; bảo vật đỏ ITEMS.r=5 KHÔNG tự biến thành trang bị và không mở cổng Côn Khư.
+
+### 1. Bản đồ cảnh giới — công thức, phí, base GIỮ NGUYÊN
+Giá LT đang có hiệu lực lấy BAL.realmLt, không dùng LT lịch sử trong literal REALMS. Tên dùng REALMS[index].n.
+
+| Từ → đích | Vật phẩm tiêu | Công thức nguyên liệu | LT / base |
+|---|---|---|---|
+| 0 Phàm Nhân → 1 Luyện Khí | tcdan, Luyện Khí đan | tcthao ×2 | 3.000.000 / 85% |
+| 1 Luyện Khí → 2 Trúc Cơ | ndqua, Trúc Cơ quả | tt_lo ×3 + gv_nang ×2 | 6.000.000 / 70% |
+| 2 Trúc Cơ → 3 Kim Đan | abld, Kim Đan linh dịch | hlchi ×3 + hl_tam ×1 + ah_phach ×1 | 12.000.000 / 55% |
+| 3 Kim Đan → 4 Nguyên Anh | htdan, Nguyên Anh đan | hn_hoa ×3 + lb_phien ×3 | 25.000.000 / 40% |
+| 4 Nguyên Anh → 5 Hóa Thần | lhdan, Hóa Thần huyền đan | ht_tuy ×3 + hk_thach ×2 | 45.000.000 / 34% |
+| 5 Hóa Thần → 6 Luyện Hư | htchau, Luyện Hư linh châu | lm_tinh ×5 + hv_tinh ×4 | 70.000.000 / 28% |
+| 6 Luyện Hư → 7 Hợp Thể | dtthai, Hợp Thể đạo thai | ty_can ×5 + dv_tinh ×3 | 100.000.000 / 22% |
+| 7 Hợp Thể → 8 Độ Kiếp | dkchau, Độ Kiếp lôi châu | dl_tinh ×3 + lk_moc ×2 + cu_sa ×2 | 140.000.000 / 17% |
+| 8 Độ Kiếp → 9 Thiên Tiên | ptan, Thiên Tiên ấn | tm_ngoc ×4 + tv_vu ×3 | 200.000.000 / 12% |
+| 9 Thiên Tiên | Không còn bước tiếp | Không thêm vật phẩm/cảnh giới giả | Không có |
+
+Đây là base trước hỗ trợ; không sửa tdChance, đạo quả, giám định, trợ lực và mini-game. Không đổi phần chi phí/tiêu bảo vật phụ đã có trong engine.
+
+### 2. Đối chiếu nguồn TRƯỚC — nguyên liệu từng bước
+- tcthao: dược viên Thất Tinh Môn, pnHarvest(garden) cho 1 cây; recipe thực là 2 cây, mô tả cũ có chỗ ghi 3 không phải công thức đang chạy.
+- tt_lo: Thất Tinh Môn, quái không boss/không cult ban đêm 28% thêm 1. gv_nang: boss qt=docgiao + qtBoss cho 1, 35% thành 2. Thất Tinh Môn là nguồn chủ đích; Cốc v19 dùng lại docgiao nên ăn nhầm nhánh này.
+- hlchi: cây Huyết Linh Chi ở Huyết Ảnh. hl_tam: Huyết Liễu Mẫu Thụ cho 1, 30% thành 2. ah_phach: dị tượng Âm Hồn gom đủ 5 hồn tinh cho 1.
+- hn_hoa: hạ quái không boss/không cult khi dtCur('nguyet'), 30% thêm 1; lb_phien: e.lbBoss cho 1, 40% thành 2. Hai nguồn là dị tượng cũ, không có nguồn boss HTĐ/Cốc trực tiếp ổn định cho công thức này.
+- ht_tuy: kết thúc dị tượng Huyết Trì còn sống cho 1, 35% thành 2. hk_thach: giám định đồ thật r5+ có 30% mỗi món, là cơ duyên ngoài phó bản. Côn Khư cũ không có nguồn recipe chuyên biệt.
+- lm_tinh: thu hoạch Linh Điền/động phủ cho 1–3 theo tổng cấp; Hư Không mỗi boss cũ 15% thêm 1, rương vua có 1. hv_tinh: Huyết Vũ, quái 30%; Hư Không mỗi boss 15%, rương vua 1.
+- ty_can: Hoàng Linh Thụ Yêu leader cho 2, elite 60% thêm 1. dv_tinh: mini-game đạo vận >=75% cho 1, >=92% cho 2. Thiên Uyên cũ mọi boss cho ty_can cố định và các roll TU27_MATS: ty .4, dv .3, dl/lk/cu .2 mỗi loại, tm .15, tv .12; ba rương boss lần lượt [ty,ty,dv], [dl,lk,cu], [tm,tm,tv] — đủ ba bước nhưng trộn tầng ngay khi còn Luyện Hư.
+- dl_tinh: luyện đan thành Cực phẩm cho 1. lk_moc: boss Huyết Liễu khi realm>=7. cu_sa: Âm Hồn khi realm>=7. tm_ngoc: Huyết Liễu realm>=8 cho 1 (40% thành 2), Linh Bảo boss realm>=8 có 45% thêm 1. tv_vu: đạo vận >=90% khi realm>=8, 1 hoặc 2 khi >=97%.
+- Huyết tế đàn Huyết Ảnh gọi hmMat(2), chọn đều nguyên liệu recipe cảnh giới kế tiếp; cây hlchi (pnHarvest kind tc) có 40% gọi hmMat(1). Đây là nguồn tổng quát có chủ đích trên MAP GỐC, giữ nguyên. Khi đang Luyện Khí có thể ra tt_lo hoặc gv_nang; đây cũng là nguồn độc nang ngoài boss. Khi Trúc Cơ, có thể ra hlchi/hl_tam/ah_phach.
+- Vạn Bảo Luân WSEG: ngoại trang, LT và vé; nhánh Pháp Bảo PB25: LT, thuốc, trang bị r4–8, không có các nguyên liệu recipe trên. Không lấy vòng quay làm nguồn bắt buộc cho đột phá. Shop trang bị tối đa r4 giữ nguyên; không thêm nguyên liệu recipe vào shop. Các gói cấp vật tư/nạp và công cụ quản trị không phải nguồn rơi PvE, không thay đổi/thử giao dịch.
+
+### 3. Phân phó bản đúng tầng — TRƯỚC → SAU
+| PB / cổng cảnh giới / trang bị | Nguồn recipe sau v29 |
+|---|---|
+| Thất Tinh Môn: 0–1, tối đa r3 | Giữ nguyên tcthao cho 0→1; tt_lo/gv_nang cho 1→2. Chỉ đọc. |
+| Huyết Ảnh: 1–2, tối đa r3 | Giữ nguyên hlchi/hl_tam/ah_phach cho 2→3; tế đàn phụ trợ theo realm. Chỉ đọc. |
+| HTĐ: 3+, r3+ | 0 nguồn boss recipe riêng → boss 1 lb_phien, 35% thêm 1. Hòm và quái có hn_hoa/lb_phien. |
+| Cốc: 3+, r4+ | gv_nang 1–2 → hn_hoa 1, 35% thêm 1. Hòm và quái có hn_hoa/lb_phien. |
+| Côn Khư: 4+, r5+ cả hai món | 0 nguồn riêng → boss chân/đỉnh 1 ht_tuy, boss lưng 1 hk_thach; mỗi boss 35% thêm 1 cùng loại. Hòm/quái chia đều hai loại. |
+| Hư Không: 5+, r5+ | Mỗi boss lm/hv 15%/15% → 35%/35% độc lập. Giữ 1lm+1hv rương vua, thêm nhánh hòm/quái. Trang bị r6 dùng vào Thiên Uyên. |
+| Thiên Uyên: 6+, r6+ | Trộn cả 7 vật liệu bất kể realm → lọc theo realm: 6=[ty,dv], 7=[dl,lk,cu], >=8=[tm,tv]. Mỗi boss bảo đảm pool[0] +35% mỗi loại trong pool. Mỗi rương boss 3 nguyên liệu, xoay theo chỉ số boss, chỉ lấy đúng pool. Hòm/quái có nhánh riêng cùng pool. Trang bị r7 cho cổng Vạn Mộc. |
+| Vạn Mộc: 9, r7+ cả hai món | Không có đột phá sau Thiên Tiên, không phát recipe thấp giả. Giữ mmtam/vnlm/thtam/tmlc và chuỗi nhiệm vụ, thêm trang bị r5/r6/r7 theo bảng. |
+
+“Hòm” áp dụng đúng các type crate/cabinet/vault/safe/chest/bosschest/cache/secret tạo lúc genMap; không áp dụng bones, herb, tcnode, icenode, xác quái hay phát sinh sự kiện sau đó. Mỗi hòm HTĐ/Cốc/KS/HK/TU có 6% THÊM 1 nguyên liệu chọn đều trong pool (riêng rương boss TU giữ 3 ô recipe, không cộng thêm 6%). Quái không boss và không cult có 1,5% thêm 1 cùng pool. Các xác boss dùng nhánh boss, không cộng nhánh quái. MM không có pool recipe.
+Trong sáu map tự làm, btmKill không chạy nhánh vật liệu cũ theo hình quái/dị tượng; btmDrop chỉ nhận vật liệu trong pool map, tránh Huyết Nguyệt/Huyết Trì phát nhầm tầng. Nguồn ngoài phó bản (giám định, đan, đạo vận, động phủ) vẫn là phụ trợ như cũ; không đổi công thức mini-game. Hai map gốc gọi lại nguyên hàm cũ.
+
+### 4. Boss Cốc và toàn bộ nguồn độc nang
+“ttt” = **Thất Tinh Môn**, boss **Vạn Độc Giao Vương**. Tên đúng là **Giao Vương Độc Nang** (gv_nang), không có item tên “Độc Nan”. Là nguyên liệu giai đoạn Luyện Khí, dùng 2 nang +3 Thất Tinh Lộ để luyện Trúc Cơ quả.
+Nguồn rơi trước v29: (1) boss Giao Vương ở Thất Tinh Môn, 1 hoặc 2 (35%); (2) Huyết Viêm Cổ Ma tại Cốc do cùng qt=docgiao, cùng lượng; (3) Huyết tế đàn Huyết Ảnh hmMat(2) khi người chơi Luyện Khí, mỗi ô 50% chọn nang; (4) thu cây Huyết Linh Chi ở Huyết Ảnh, 40% gọi hmMat(1) khi Luyện Khí, nên xác suất nang hiệu dụng 20%. Không thấy ID gv_nang trong bảng hòm tĩnh, WSEG/PB25 hay shop. Các hàm cấp vật tư tổng quát lấy recipe không phải “rơi”.
+Sau v29 chỉ BỎ nguồn (2). Các nguồn (1)/(3)/(4) giữ nguyên. Cốc thay bằng **Huyết Nguyệt Hoa ×1 chắc chắn, 35% thêm ×1**; EV 1,35 Hoa/boss. Không phát trọn đan: cần ghép với Tàn Phiến (hòm/quái cùng map hoặc boss HTĐ), vẫn tôn trọng công thức 3+3 và phí/base. Boss HTĐ thiên về Tàn Phiến, boss Cốc thiên về Nguyệt Hoa, tránh hai boss chung một drop đặc trưng.
+Màu Cốc: bộ sprite/16 frame/kích thước/shape/AI như cũ, tạo canvas cache đổi tông từ xanh độc–tím sang **đỏ huyết trầm/đỏ ma**, filter grayscale+sepia+saturate8+hue310+brightness.85; hạt/mảng sáng #ff405a, tối #a01034, kỹ năng #e52d50/#ffd2cd. Không đổi palette QT.docgiao hay QCF.docgiao chung, nên Giao Vương map gốc không đổi màu.
+
+### 5. TRANG BỊ thật — tỷ lệ TRƯỚC → SAU
+Tỷ lệ mỗi HÒM/XÁC, KHÔNG phải mỗi ô roll bảo vật. Mỗi rank là phép thử độc lập, có thể cùng r5+r6/r7. Các nhánh mới không nhân luck/pet, không nhân số ô xác; roll bảo vật cũ vẫn giữ luck/pet và +10% tương đối ở Cốc. Pool mới chỉ pháp khí/pháp y cùng rank, loại túi để phần thưởng dùng được cho cổng; wConv giữ dòng nhân vật. Không thay cửa hàng, không phát thẳng vào save.
+
+| PB | Hòm thường r5 | Hòm boss r5 | Xác boss r5 | Quái thường r5 thêm |
+|---|---|---|---|---|
+| HTĐ | 0 → 2% | 0 → 12% | 2% → 20% | 0 → 0,3% |
+| Cốc | 0 → 2,5% | 0 → 15% | 3% → 25% | 0 → 0,4% |
+| KS | 0 → 3% | 0 → 20% | 12% → 25% mỗi boss | 0 → 0,5% |
+| HK | 0 → 3,5% | 0 → 20% | 16% → 20% | 0 → 0,6% |
+| TU | 0 → 4% | 0 → 22% | 25% → 28% | 0 → 0,7% |
+| MM | 0 → 4,5% | 0 → 25% | 0 → 0 (giữ ưu tiên r6–7) | 0 → 0,8% |
+
+| PB / nguồn | r6 trước → sau | r7 trước → sau |
+|---|---|---|
+| KS xác boss | boss phụ .5%, chính2% → giữ nguyên (pool GEAR25_CHAOS cũ) | 0 →0 |
+| HK hòm thường / hòm boss | 0→1% / 0→15% | 0→0 |
+| HK xác phụ / vua | 3%→5% / 8%→10% | 0→0 |
+| TU hòm thường / boss | 0→1,5% / 0→18% | 0→0,15% / 0→3% |
+| TU xác mỗi boss | 24%→28% | 2%→3% |
+| MM hòm thường / boss | 0→2% / 0→22% | 0→0,3% / 0→6% |
+| MM xác boss | 35%→40% | 12%→15% |
+Các ô không nêu ở HTĐ/Cốc/KS giữ 0 nhánh mới. Thưởng chọn r6 Hư Không / r7 TU và MM, số boss tích lũy, mốc 10/25/30, điều kiện thoát giữ nguyên. Hòm Thiên Đạo lồng trong đồ và tỷ lệ mở nhóm 0/4/5/6/7/8 không sửa; KHÔNG đánh đồng tỷ lệ nhóm bảo vật với trang bị thật.
+
+**Nguồn quái/tu sĩ có sẵn phải tính riêng:**
+- HTĐ: tu sĩ nguồn tier2 có 6% phx (trừ vai tank) +4% a8 độc lập; vai tank không có phx. Sau cộng 0,3% nhánh mới, xác suất có ít nhất một r5 là 10,03072% với vai không tank, 4,288% với tank; trước 9,76% /4%. Không cộng nhầm vào quái thường không vũ khí. Các tu sĩ được map khác dùng botWk phụ thuộc realm.
+- Cốc: bốn tu sĩ v19 cầm r4, không r5 sẵn; sau thêm0,4%. Không đổi vũ khí đang đánh/AI.
+- KS: tại cảnh giới cửa vào Nguyên Anh index4, botWk ra r4/r5/r6 mỗi1/3. V29 giữ r5 1/3, BỎ món r6 native đã tạo trong xác tu sĩ (không sửa vũ khí combat); sau độc lập +0,5% cho tổng r5 33,6667%. Boss vẫn có nhánh r6 .5%/2% riêng như trên.
+- HK: tại index5, botWk ra r5/r6/r7 mỗi1/3. Giữ r5 vàr6, bỏ r7 native; tổng r5 sau 33,7333% với +0,6%. Khi người chơi tăng realm, phân bố botWk gốc đổi; không được dùng 1/3 cho mọi realm.
+- TU: tại index6, native r6/r7/r8 mỗi1/3. Giữ r6; chỉ giữ 6% số món r7 đã roll (hiệu dụng2%/tu sĩ ở index6), bỏ r8. Sau thêm0,7%r5; các nhánh hòm/xác boss cấp r7 theo bảng. Ở index7, r7 native cũng1/3 nên hiệu dụng2%; index8+ native r8 bị bỏ, r7 qua hòm/boss/cơ duyên.
+- MM index9: botWk bị cap8 nên native cầm r8 rồi chết rơi r8 100% ở sáu tu sĩ — trái mô tả v28 “không r8”. V29 bỏ món r8 ở danh sách xác, KHÔNG sửa vũ khí combat. Mới thêm0,8%r5; r6/r7 chính ở hòm/boss/cơ duyên. Không khẳng định bản v28 thật sự không r8 chỉ vì phụ lục cũ ghi vậy.
+Những giới hạn native chỉ nằm trên danh sách đồ rơi của tu sĩ sáu map tự làm; không xóa vật phẩm đã sở hữu, không sửa save, không thay map gốc. Không tự “hạ cấp” r8 thành một r7 bảo đảm gây tràn đồ.
+
+**Vì sao các con số này:** HTĐ/Cốc cần giải nghẽn cặp r5 trước KS, nên thêm nhánh2–2,5% mỗi hòm thay vì nhân tỷ lệ bảo vật .88%; xác boss20–25% chứ không bảo đảm. Với20hòm+bảo rương+1boss, chưa tính tu sĩ/quái, cơ hội >=1r5 xấp xỉ53,0% HTĐ và61,6% Cốc/lượt; hai lượt tương ứng77,9%/85,3% (độc lập, nhặt/thoát đầy đủ). Không hứa đúng món/cặp sau hai lượt. KS tăng nhẹ hơn vì đã có3boss và nguồn native r5; HK/TU tăng r6; TU r7 vẫn hiếm, MM mới thiên r6–7. Mỗi quái chỉ0,3–0,8% thêm r5, tránh lượng đông biến thành bảo đảm.
+
+### 6. Hai map gốc — CHỈ ĐỌC
+| Map | Hòm thường / boss (trang bị r5 trực tiếp) | Quái/boss | Recipe / quyết định |
+|---|---|---|---|
+| Thất Tinh Môn | Không có nhánh g:r5 trực tiếp trong lootFor/chestLoot | Boss cầm hammer/r4 armor, tu sĩ botWk ở tram r0–2, không nhánh r5 v29 | tcthao, đêm tt_lo, Giao Vương gv_nang; giữ nguyên |
+| Huyết Ảnh | Không có nhánh g:r5 trực tiếp trong lootFor; bảo vật r5 không là trang bị | Cửa index1–2; botWk ra tối đa r4, boss cầm shock/a5(r4); giữ nguyên | hlchi/hl_tam/ah_phach + hmMat tùy realm; giữ nguyên |
+Hộp thưởng lồng/giám định/cơ duyên ngoài map là đường khác, không gán xác suất trực tiếp vào hòm vật lý. Huyết Ảnh drop/luck còn scale theo cảnh giới; không dùng một tỷ lệ bảo vật cố định để tuyên bố toàn bộ r5 của mọi nguồn.
+
+### 7. Kinh tế — cập nhật trạng thái “phân bố tạm”
+Giữ loot nền, giá bán, phí vào, cổng, số ô, phí giám định và mọi mini-game. Cốc vẫn +10% tương đối từv27; ô xác boss hệ số2 giữ nguyên, không nhân thêm hai lần tỷ lệ g:. Không bán r5/r6 ở shop. V29 thêm nguồn recipe để farm thật trong cùng giai đoạn, tránh bắt chờ thời tiết/hoạt động ngoài; vật liệu nên giữ luyện đan, không giả định bán chúng thành thu nhập chắc chắn.
+Mốc mô hình PATCHES cũ để so: TTM .262tr/phút, HuyếtẢnh .342; HTĐ .237, Cốc .853, KS .415 (snapshotv25, chưa có đủ boss/địch v27); HK .7498–.8331; TU1.14–1.27; MM2.1477–2.3864. Đây không phải telemetry. TU công thức đúng dùng20%hiện thực ×75%thắng, không80%.
+Mặt bằng giá danh nghĩa pool pháp khí/pháp y của Hàn Lập lấy CW26_BANK: r5 TB8,1667tr (6món), r6 TB27tr (6món), r7 TB43tr (hlw7+tu27_hmy). Khác nhân vật có pool khác, giá định danh không đảm bảo giá bán. Với **một đơn vị so chuẩn =10hòm thường+1hòm boss+10quái thường+1xác boss**, chỉ r5 thêm so với nhánh trực tiếp cũ tạo EV: HTĐ .53món=4,3283tr, Cốc .66=5,39tr, KS .68=5,5533tr, HK .65=5,3083tr, TU .72=5,88tr, MM .78=6,37tr. Áp dụng20%×75%/15phút chỉ tương đương +.0433/.0539/.0555/.0531/.0588/.0637trLT/phút cho đơn vị so chuẩn, **không phải dự báo tổng lượt có đúng số nguồn này**. Chưa tính r6/r7, recipe, đồ bị lọc hoặc vật tư; không cộng các delta này máy móc vào snapshot cũ để giả tổng mới đã đo.
+Trần r6/r7 tăng vừa phải như bảng, đồng thời bịt native r6 tạiKS/r7 tạiHK/r8 tạiTU-MM; loot tự bán thực tế không nhất thiết tăng cùng mọi nhánh. Lý do quan trọng để không “nhân gấp10 mọi tỷ lệ”. Nguyên liệu boss Cốc EV giá danh nghĩa 2,7tr độc nang →6,75tr Nguyệt Hoa (+4,05tr), nhưng là vật tư giữ luyện htdan chứ không cộng như tiền thu về.
+**Trạng thái mới:** phân bố v29 đã rà nguồn, công thức/tier và xác suất bằng hàm; các mốc LT/phút cũ là đường cơ sở lịch sử, KHÔNG tái xác nhận thành thu nhập v29. Đo LT/phút ròng và nhịp sống sót Safari/iPhone vẫn cần playtest chủ game; chưa có telemetry tự nguyện. Không khẳng định đã rà tổng kinh tế bằng một mô phỏng ít nguồn.
+
+### 8. CHỜ ANH DUYỆT / giới hạn nghiệm thu
+1. Không tìm thấy thiếu nguồn ba bước thấp trên hai map gốc: đủ cây/đêm/boss/dị tượng. Nhưng mô tả cũ có chỗ nói3cây trong khi recipe2; không sửa mô tả map gốc ởv29 theo lệnh bất động.
+2. Huyết Ảnh vẫn có nguồn hmMat tổng quát và phụ trợ ngoài phó bản vẫn còn. Nếu muốn CẤM hoàn toàn farm vật liệu cao ở map thấp, phải duyệt sửa map gốc/nguồn phụ trợ; v29 chỉ bảo đảm mỗi bước có đường farm cùng tầng và lọc sáu map tự làm.
+3. Không tạo phó bản mới cho Hợp Thể/Độ Kiếp: dùng Thiên Uyên theo pool realm, giữ cổng6+ như giao nhiệm vụ. Muốn mỗi cảnh giới một map/cổng độc lập cần duyệt riêng.
+4. Chưa thay cơ chế giám định/bảo vật dùng đột phá, chưa sửa shop/vòng quay/gói nạp, chưa phát hay xóa vật phẩm của người chơi. Không thử thanh toán.
+5. Chưa test đăng nhập thật, trận co-op thật, Safari/iOS FPS hay màu trên màn iPhone. Test hàm cô lập và parse không phải kiểm định chạy toàn bộ game trên máy chủ thật.
+
+### 9. Kiểm chứng trước triển khai
+Đọc3blob qua Git Data tree/blob API từmain b1f36132a4e0d32b99708e7a12f999d0122ac08a; blobgame cce21d0df29272267ee090abbc04fd1848ae5a03, PATCHES833006e8b6f095601c7557d89f8ca6f05a8d8d54, root45595c7c7ef4aa05ced2de0a806ceb95511ff203. SHA trong bàn giao ban đầu là commit từng file, không nhầm với blob.
+Parse22inline scripts bằng Acorn8.14.1 không thực thi game. Fixture hàm chỉ dùng dữ liệu giả trong tabGitHub, không load game/session/save/Firestore:44kiểm pool/delegate,10000kill bossCốc không gv_nang,300000roll trang bị boss HTĐ/Cốc/KS khớp20/25/25% trong sai số. Kiểm native r6KS/r7HK/r8TU-MM bị loại đúng, không sửa combat. Re-fetchmain trước mỗi lần commit, không upload WIP. Root chỉ đổi đích location.href từ?v=28 sang?v=29. Kiểm cuối blob/live từngbyte và SHA được báo trong bàn giao sau deploy (không ghi trước kết quả chưa quan sát).
+
+### Mốc commit game đã đọc lại
+Game commit f62ee54b59f8c57957846b4023206df775098172, blob c2fa857b4c198f3f2be89160353a4f8e04bb8981, 2.526.241 byte. GitHub lưu toàn bộ 1.831 xuống dòng theo CRLF; bỏ CR thì khớp chính xác buffer đã kiểm thử (2.524.410 byte LF). Đọc lại blob và parse/compile đủ22script thành công. Chưa dùng kết quả này thay cho xác minh live; kiểm byte live thực hiện sau đủ3file.
