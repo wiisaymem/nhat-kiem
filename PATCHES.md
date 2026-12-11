@@ -2002,3 +2002,13 @@ Bỏ nk44PortraitTick và lời gọi từ drawHeroPortraits. Hub dùng thời g
 ### Kiểm tra cách ly
 24 script inline biên dịch thành công. CSS thật trong fixture390x844: header556-592, slots600-642, map654-698, nút708-756, cảnh báo766-802, không tràn ngang. Landscape844x390 giữ bố cục cũ. Sáu gradient đúng màu/khung. Scaling một lần, cập nhật tuBase;22 ca ngưỡng roll trang bị và các ngưỡng vật liệu qua kiểm. Roster4 tên mới; chat có/không suffix, lỗi và HTML được escape; khóa nạp0 redirect. Avatar cùng key không vẽ thêm, đổi char/outfit vẽ lại, time0. Chưa chơi thật trên iPhone, chưa đọc tin kênh live.
 GitHub web editor chuẩn hóa CRLF thành LF; chuỗi ký tự trang trí gốc giữ nguyên. Không đăng nhập game, không gửi chat, không ghi Firestore/rules, không đụng root index.html.
+
+
+## v46 - 2026-12-11 - Chat uses in-game display name
+
+- Diagnosis: CHAT.send passed name from localStorage nkSession to cw22Transmit; this is the account login nickname, not save.nick.
+- CHAT.send now calls nk46ChatName at send time. It uses nk44DisplayName (save.nick, same source as HUD) and appends the equipped title. Invalid non-string names fall back to Dao huu.
+- No historical chat records are rewritten. Old messages retain old names. Verify using a NEW message after updating to v46.
+- Existing v45 title renderer, v43 layout, metadata codec, four-field Firestore payload, throttle, session guards and online saves are unchanged. No Firebase Console or game login was used.
+- Isolated mocks extracted actual functions: different account and in-game names; title present; no title; 160-character name; malformed name/title; v45 parsing and malformed suffix fallback. Writes used an in-memory callback only.
+- All 24 inline scripts parsed before save. Root index.html is untouched. Build label and root version.txt are 46.
