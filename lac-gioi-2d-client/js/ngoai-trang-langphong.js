@@ -104,6 +104,179 @@
     if (typeof window.renderLobby === "function") try { window.renderLobby(); } catch {}
   }
 
+  const CHAR_PALETTES = Object.assign({}, PALETTES, {
+    mecngoc: { hue: 0.44, sat: 0.65, val: 0.68, rgb: [38, 92, 78],   trim: [110, 231, 183] },
+    tukim:   { hue: 0.76, sat: 1.05, val: 0.90, rgb: [139, 92, 246], trim: [250, 204, 21] },
+    bachy:   { hue: 0.50, sat: 0.28, val: 1.32, rgb: [226, 244, 250],trim: [167, 243, 208] },
+    hoalien: { hue: 0.04, sat: 1.25, val: 1.08, rgb: [239, 68, 68],  trim: [253, 186, 116] },
+    huyety:  { hue: 0.98, sat: 1.25, val: 0.85, rgb: [185, 28, 28],  trim: [248, 113, 113] }
+  });
+  const CHAR_OUTFIT_ORDER = Object.keys(CHAR_PALETTES);
+  const sheetBaseCache = new WeakMap();
+  const charSheetCache = new WeakMap();
+  const loivanSheetCache = new WeakMap();
+
+  window.__getActiveOutfitId = function (charKey) {
+    const scope = window.__NK47_OUTFIT;
+    return scope && (!charKey || scope.ch === charKey) ? scope.id : "";
+  };
+  const readySheets = new Set();
+  let readyQueued = false;
+  window.__nk47SheetLoaded = function (ch, sheet) {
+    if (!["loivan", "uyen", "hoadiep"].includes(ch) || (ch === "loivan" && sheet !== "idle_down")) return;
+    readySheets.add(ch);
+    if (readyQueued) return;
+    readyQueued = true;
+    queueMicrotask(() => {
+      readyQueued = false;
+      const chars = [...readySheets];
+      readySheets.clear();
+      for (const key of chars) window.dispatchEvent(new CustomEvent("nk47-sheet-ready", { detail: key }));
+    });
+  };
+
+  function getBasePixels(img) {
+    let entry = sheetBaseCache.get(img);
+    if (entry) return entry;
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    if (!w || !h) return null;
+    const sc = document.createElement("canvas");
+    sc.width = w; sc.height = h;
+    const sctx = sc.getContext("2d");
+    sctx.drawImage(img, 0, 0);
+    const data = sctx.getImageData(0, 0, w, h).data;
+    entry = { w, h, data };
+    sheetBaseCache.set(img, entry);
+    return entry;
+  }
+
+  function recolorPixels(charKey, base, pal) {
+    const { w, h, data } = base;
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    cv.naturalWidth = w; cv.naturalHeight = h;
+    const ctx = cv.getContext("2d");
+    const im = ctx.createImageData(w, h);
+    const d = im.data;
+    d.set(data);
+
+    const cellW = charKey === "loivan" ? 384 : (charKey === "uyen" ? 193 : 207);
+    const cellH = charKey === "loivan" ? 370 : (charKey === "uyen" ? 198 : 207);
+    const minPy = charKey === "loivan" ? 180 : (charKey === "uyen" ? 121 : 118);
+
+    for (let y = 0; y < h; y++) {
+      const py = y % cellH;
+      if (py < minPy) continue;
+      const rowOff = y * w * 4;
+      for (let x = 0; x < w; x++) {
+        const i = rowOff + x * 4;
+        const a = d[i + 3];
+        if (a < 10) continue;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const [H, S, L] = rgbToHsl(r, g, b);
+        if (L < 0.12) continue;
+
+        if (charKey === "loivan") {
+          if (H >= 0.03 && H <= 0.11 && L > 0.52 && S < 0.65) continue;
+          const isTrim = H >= 0.08 && H <= 0.17 && S >= 0.30 && L >= 0.42;
+          const isRobe = (H >= 0.45 && H <= 0.72 && S >= 0.22 && L <= 0.62) || (H >= 0.50 && H <= 0.70 && S >= 0.40 && L <= 0.72);
+          if (isTrim) {
+            d[i]     = Math.min(255, Math.round(pal.trim[0] * 0.88 + r * 0.12));
+            d[i + 1] = Math.min(255, Math.round(pal.trim[1] * 0.88 + g * 0.12));
+            d[i + 2] = Math.min(255, Math.round(pal.trim[2] * 0.88 + b * 0.12));
+          } else if (isRobe) {
+            const cL = L < 0.40 ? L * 0.90 : L * 1.12;
+            const tL = Math.min(0.86, Math.max(0.14, cL * pal.val));
+            const tS = Math.min(1.0, Math.max(0.55, S * pal.sat + 0.35));
+            const [nr, ng, nb] = hslToRgb(pal.hue, tS, tL);
+            d[i]     = Math.min(255, Math.round(nr * 0.68 + pal.rgb[0] * 0.32 * L * 1.5));
+            d[i + 1] = Math.min(255, Math.round(ng * 0.68 + pal.rgb[1] * 0.32 * L * 1.5));
+            d[i + 2] = Math.min(255, Math.round(nb * 0.68 + pal.rgb[2] * 0.32 * L * 1.5));
+          }
+        } else if (charKey === "uyen") {
+          if (L < 0.14) continue;
+          if (H >= 0.03 && H <= 0.11 && L > 0.60 && S < 0.65) continue;
+          const fx = x % cellW;
+          const isWhiteCloth = L >= 0.78 && S <= 0.44 && fx >= 72 && (py >= 128 || fx >= 96);
+          const minPinkFx = py < 138 ? 96 : 84;
+          const isDressPink = fx >= minPinkFx && py >= 124 && (H >= 0.86 || H <= 0.04) && S >= 0.24 && L >= 0.25 && L < 0.76;
+          const isTrim = fx >= 95 && py >= 122 && py <= 155 && H >= 0.08 && H <= 0.16 && S >= 0.35 && L >= 0.45;
+          if (isTrim) {
+            d[i]     = Math.min(255, Math.round(pal.trim[0] * 0.85 + r * 0.15));
+            d[i + 1] = Math.min(255, Math.round(pal.trim[1] * 0.85 + g * 0.15));
+            d[i + 2] = Math.min(255, Math.round(pal.trim[2] * 0.85 + b * 0.15));
+          } else if (isDressPink) {
+            const cL = L < 0.42 ? L * 0.90 : L * 1.10;
+            const tL = Math.min(0.85, Math.max(0.16, cL * pal.val));
+            const tS = Math.min(1.0, Math.max(0.55, S * pal.sat + 0.30));
+            const [nr, ng, nb] = hslToRgb(pal.hue, tS, tL);
+            d[i]     = Math.min(255, Math.round(nr * 0.65 + pal.rgb[0] * 0.35 * L * 1.4));
+            d[i + 1] = Math.min(255, Math.round(ng * 0.65 + pal.rgb[1] * 0.35 * L * 1.4));
+            d[i + 2] = Math.min(255, Math.round(nb * 0.65 + pal.rgb[2] * 0.35 * L * 1.4));
+          } else if (isWhiteCloth) {
+            const shade = (L - 0.72) / 0.28;
+            const baseL = Math.min(0.92, 0.58 + shade * 0.28);
+            const [nr, ng, nb] = hslToRgb(pal.hue, Math.min(0.75, pal.sat * 0.55), baseL);
+            d[i]     = Math.round(r * 0.25 + nr * 0.75);
+            d[i + 1] = Math.round(g * 0.25 + ng * 0.75);
+            d[i + 2] = Math.round(b * 0.25 + nb * 0.75);
+          }
+        } else if (charKey === "hoadiep") {
+          if (L < 0.14) continue;
+          if (H >= 0.03 && H <= 0.11 && L > 0.60 && S < 0.65) continue;
+          const fx = x % cellW;
+          const inDressX = py < 135 ? (fx >= 98 && fx <= 138) : (py < 148 ? (fx >= 82 && fx <= 154) : (fx >= 50 && fx <= 172));
+          const isWhiteDress = inDressX && L >= 0.68 && S <= 0.22;
+          const isDressRed = fx >= 82 && fx <= 152 && py >= 122 && (H >= 0.88 || H <= 0.05) && S >= 0.30 && L >= 0.20 && L < 0.68;
+          if (isDressRed) {
+            d[i]     = Math.min(255, Math.round(pal.trim[0] * 0.80 + r * 0.20));
+            d[i + 1] = Math.min(255, Math.round(pal.trim[1] * 0.80 + g * 0.20));
+            d[i + 2] = Math.min(255, Math.round(pal.trim[2] * 0.80 + b * 0.20));
+          } else if (isWhiteDress) {
+            const shade = Math.max(0, Math.min(1, (L - 0.66) / 0.34));
+            const tL = Math.min(0.86, Math.max(0.28, (0.45 + shade * 0.38) * pal.val));
+            const [nr, ng, nb] = hslToRgb(pal.hue, Math.min(0.85, pal.sat * 0.68), tL);
+            d[i]     = Math.round(r * 0.18 + nr * 0.82);
+            d[i + 1] = Math.round(g * 0.18 + ng * 0.82);
+            d[i + 2] = Math.round(b * 0.18 + nb * 0.82);
+          }
+        }
+      }
+    }
+    ctx.putImageData(im, 0, 0);
+    return cv;
+  }
+
+  window.__recolorCharSheet = function (charKey, origImg, outfitId) {
+    if (!outfitId || !CHAR_PALETTES[outfitId] || !origImg || !origImg.complete || !origImg.naturalWidth) return null;
+    const key = charKey + ":" + outfitId;
+    let map = charSheetCache.get(origImg);
+    if (!map) { map = new Map(); charSheetCache.set(origImg, map); }
+    let cached = map.get(key);
+    if (cached) return cached;
+    const base = getBasePixels(origImg);
+    if (!base) return null;
+    const cv = recolorPixels(charKey, base, CHAR_PALETTES[outfitId]);
+    const idx = CHAR_OUTFIT_ORDER.indexOf(outfitId) + 1;
+    cached = { cv, idx };
+    map.set(key, cached);
+    return cached;
+  };
+
+  window.__recolorLoivanSheet = function (origImg) {
+    const outfitId = window.__getActiveOutfitId("loivan");
+    if (!outfitId || !CHAR_PALETTES[outfitId] || !origImg || !origImg.complete || !origImg.naturalWidth) return origImg;
+    let map = loivanSheetCache.get(origImg);
+    if (!map) { map = new Map(); loivanSheetCache.set(origImg, map); }
+    let cv = map.get(outfitId);
+    if (cv) return cv;
+    const base = getBasePixels(origImg);
+    if (!base) return origImg;
+    cv = recolorPixels("loivan", base, CHAR_PALETTES[outfitId]);
+    map.set(outfitId, cv);
+    return cv;
+  };
+
   function drawSparkleStar(c, sx, sy, r, color) {
     c.save();
     c.translate(sx, sy);
