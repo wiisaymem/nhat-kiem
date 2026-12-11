@@ -1741,3 +1741,25 @@ Game commit 4c42eabf53a3b1f376218148c9715aa441484945,2605158 byte CRLF, SHA-256 
 - All 24 inline script blocks compile before saving. Isolated mock uses the patched gateErr/gateWhy, toast, deploy handler and actual startRaid pre-generation/spending prefix; external services, rendering and persistence are stubbed. Ten assertions passed: weapon rank, armor rank, both ranks, lobby toast and warning, realm, money, map/audit throw with zero spending, successful map then exact fee, in-raid toast, other-map maximum-rank gate.
 - A 390px static preparation mock confirms readable warning/button and tint switching; it is not a full game or physical iPhone play test. No game-owner account login, Firebase Console, rules, Firestore writes or real raid was used. Full gameplay, multiplayer and real-device regression remain untested.
 - Game commit: 09d23b3ac62533ee222b045ae1f99b7ad80361e5. Bytes: 2612597. SHA-256: 5603243007b7f79129acad96e8e2fdb04cb39aad1463ead54e417ea3c1e734d1.
+
+
+## V39 - 2026-12-11 - One dungeon per realm: source ladder
+
+Scope: only material sources and specified ma entry/fee/r5 rolls; coc gains one guaranteed lb_phien; dam gains additive drops. Recipes, original decorative characters, access protection, sessions, online saves, v34/v37/v38 features, all other maps, shops and minigames remain unchanged.
+
+### Changes
+- ma / Huyen Thien Dien: effective REALM_REQ.ma 3 -> 2; both equipment slots still require rank >= 3. Fee 1,000,000 -> 600,000 LT in the original map entry and HTD_CONFIG. Existing tram fee is 0, dam fee is 400,000 LT, coc is 1,500,000 LT: retain the approved 600,000 LT.
+- loot29Mats('ma'): hlchi, hl_tam, ah_phach instead of hn_hoa/lb_phien. Eligible chests: 6% one uniformly selected material (2% each). Ordinary non-cult mobs: 1.5% one material (0.5% each). Boss corpse: guaranteed hlchi and 35% one uniform extra material. Existing material filtering and event guards exclude the old ma pool.
+- ma explicit r5 equipment: corpse 8%, boss chest 5%, eligible chest 1%, mob 0.15%. Existing non-tank cult weapon jackpot 6%, gearUp a8 jackpot 4%, and all r3/r4 paths are unchanged.
+- coc boss: guaranteed hn_hoa AND lb_phien. Keep the existing 35% extra hn_hoa roll, rather than changing its probability or pool. No other coc gate, fee or equipment change.
+- dam: call the original btmKill first. Add 15% tt_lo to ordinary non-boss/non-cult monsters. For qt=hlmt and qtBoss add one gv_nang plus 35% one extra. Preserve the original hl_tam guarantee/bonus and all harvest, event, hmMat and map mechanics.
+- Update MAPINFO.ma tag, dynamic ma preparation details and BT_SRC descriptions. Root entry link uses ?v=39; game build label 39; lac-gioi-2d-client/version.txt is 39 plus LF.
+
+### Isolated validation before saving
+- All 24 inline script blocks parse successfully. External script tags have no inline source and were not modified.
+- 30 deterministic loot assertions passed on extracted actual loot29Mats/loot29Chest/loot29Gear/btmKill/gear25Roll with isolated game state and RNG: all three material selections, threshold-below and threshold-equal cases, no old ma chest materials, guaranteed/bonus boss drops, all four ma r5 probabilities, coc guarantees and unchanged extra hoa, dam additive drops and retained hl_tam, ma-only abld supply and dam-only ndqua supply.
+- 8 gate/fee assertions passed using extracted actual gate functions, cost/feeK, deploy handler and startRaid prefix with rendering/external/persistence stubs: realm 2 plus both r3 slots accepted, realm 1 rejected clearly, each inadequate equipment slot rejected clearly, blocked entry spends zero, 600,000 LT cost, insufficient money unchanged, successful mock subtracts exactly 600,000 LT.
+- Four jackpot boundary assertions passed on the original gearUp function: 6% non-tank weapon and 4% a8 armor; gearUp is byte-identical. The source-level inverse-patch check reproduces the full original file. Unchanged source includes all r3/r4 rolls, other maps, recipes, legacy dam sources, login/session/save code and earlier features. The full original decorative-character sequence is preserved; no new CJK/Cyrillic text is added.
+- Historical prior-version comments and plot dialogue are retained as history/story, not used as current entry or drop instructions. No real raid, game-owner sign-in, physical iPhone play, Firebase Console, rules change or Firestore write was performed. Statistical live drops, multiplayer and real-device gameplay remain untested.
+
+Game intended UTF-8 bytes: 2613452. SHA-256: fa7fb50ae8a681cad9efeeda981eff43fb588c1886c56f7fc9be04506243c8db.
