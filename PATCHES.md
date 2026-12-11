@@ -1837,3 +1837,168 @@ Game intended UTF-8 bytes: 2614141. SHA-256: 883532a30ba2257d9ae856cea35fb783dd4
 - Isolated mock: four existing sprite types, each with base/huyety/bachy selection (12 configurations), all selected outfit IDs matched and canvases stayed square. Six actual packed sprite resources loaded. Rename updated both name labels; long-name ellipsis and 390px width check passed. The mock used only rendering modules and fake data, not the game boot/save/auth code. Sword rendering was omitted from this isolated harness; production csHero is unchanged. Pixel comparisons and a visual crop assertion were unavailable in this browser, so crop equivalence was checked from the exact HUD transform, not claimed as a pixel-perfect test.
 - Zalo mock/static checks: three new destinations, original top-right SVG/button unchanged. All 24 nonempty inline script blocks parsed before saving; original decorative character sequence retained exactly. GitHub web editor and branch/PR workflow only, no REST writes.
 - Build label and root version are 44. No game login, real chat message, direct Firestore write, rules edit or real-save test. Actual iPhone viewing check remains: hub outfit portrait, raid name, and the top-right Zalo group link; no chat send is needed.
+
+
+## V45 - 2026-12-11
+
+### Phạm vi và bố cục
+Sửa portrait bằng luồng flex riêng cho hb-dock thay display:contents, bỏ sticky của CTA ở portrait. Header, ô đồ, thông tin, nút và cảnh báo có khoảng cách riêng; landscape giữ CSS cũ. Vệt trắng chưa xác định chắc nguồn; trứng tím nằm trong canvas hero nên chưa đổi.
+
+### Nền tạm
+- Huyền Thiên Điện: #83601b; gradient CSS 155deg qua #18212b đến #0a1018, giữ khung và không thêm ảnh.
+- Lạc Ma Cốc: #552b78; gradient CSS 155deg qua #18212b đến #0a1018, giữ khung và không thêm ảnh.
+- Côn Khư Sơn: #7b2b2c; gradient CSS 155deg qua #18212b đến #0a1018, giữ khung và không thêm ảnh.
+- Hư Không Tiết Điểm: #186369; gradient CSS 155deg qua #18212b đến #0a1018, giữ khung và không thêm ảnh.
+- Thiên Uyên Biên Thành: #1d3d7c; gradient CSS 155deg qua #18212b đến #0a1018, giữ khung và không thêm ảnh.
+- Vạn Mộc Linh Lâm: #21613a; gradient CSS 155deg qua #18212b đến #0a1018, giữ khung và không thêm ảnh.
+
+### Máu / sát thương cơ bản trước và sau
+Không tăng giáp, tốc độ, AI, sát thương hazard hoặc quái triệu hồi về sau. HP và sát thương làm tròn, áp đúng một lần khi tạo map; cập nhật tuBase cho buff cũ. HP tăng nhiều hơn damage để kéo dài giao tranh mà không tăng sốc sát thương.
+
+#### Huyền Thiên Điện
+
+|Loại|HP cũ|HP mới|Damage cũ|Damage mới|
+|---|---:|---:|---:|---:|
+|Tà tu|81|99|12|13|
+|Hộ pháp|169|206|18|19|
+|Yêu linh|46|56|8|9|
+|Hổ tinh|257|314|24|26|
+|Mãng xà|311|379|17|18|
+|Băng Hồ|150|183|15|16|
+|Dung Nham Cự Nhân|260|317|22|24|
+|Tu sĩ 100|321|392|29|31|
+|Tu sĩ 90|289|353|29|31|
+|Tu sĩ 160|513|626|29|31|
+|Tu sĩ 95|305|372|29|31|
+|Tu sĩ 105|337|411|29|31|
+|Hàn Mặc đặc biệt|461|562|29|31|
+|Boss|2300|2806|34|37|
+
+#### Lạc Ma Cốc
+
+|Loại|HP cũ|HP mới|Damage cũ|Damage mới|
+|---|---:|---:|---:|---:|
+|hhq|180|225|16|18|
+|hdx|240|300|18|20|
+|hvm|200|250|17|19|
+|hac|260|325|20|22|
+|hlty|340|425|22|24|
+|Tu sĩ 1/2|280|350|22|24|
+|Tu sĩ 3|250|313|22|24|
+|Tu sĩ 4|230|288|22|24|
+|Boss|3000|3750|30|33|
+
+#### Côn Khư Sơn
+
+|Loại|HP cũ|HP mới|Damage cũ|Damage mới|
+|---|---:|---:|---:|---:|
+|Chân stone|480|586|24|26|
+|Chân shade|380|464|26|29|
+|Chân Tu sĩ 1/2|420|512|28|31|
+|Chân Boss chân|3600|4392|38|42|
+|Lưng stone|480|614|24|27|
+|Lưng shade|380|486|26|29|
+|Lưng elite|680|870|32|36|
+|Lưng Tu sĩ 3|390|499|28|31|
+|Lưng Tu sĩ 4|370|474|28|31|
+|Lưng Boss lưng|4600|5888|44|49|
+|Đỉnh stone|480|643|24|27|
+|Đỉnh shade|380|509|26|30|
+|Đỉnh elite|680|911|32|36|
+|Đỉnh general|760|1018|34|39|
+|Đỉnh Tu sĩ 1/2|420|563|28|32|
+|Đỉnh Boss đỉnh|6200|8308|50|57|
+
+#### Hư Không Tiết Điểm
+
+|Loại|HP cũ|HP mới|Damage cũ|Damage mới|
+|---|---:|---:|---:|---:|
+|Hộ vệ|620|806|30|34|
+|Thú|850|1105|36|41|
+|Triệu hồi (không tăng)|420|420|28|28|
+|Tu sĩ|520|676|32|36|
+|Thú Vương|8000|10400|56|64|
+|Ma Quân|5400|7020|46|52|
+|Cự Thú|5200|6760|45|51|
+|Yêu Hoàng|5700|7410|48|55|
+
+#### Thiên Uyên Biên Thành
+
+|Loại|HP cũ|HP mới|Damage cũ|Damage mới|
+|---|---:|---:|---:|---:|
+|Hộ vệ|780|1030|36|42|
+|Tinh anh|1100|1452|42|49|
+|Tu sĩ|720|950|36|42|
+|Boss x3|9000|11880|60|70|
+
+#### Vạn Mộc Linh Lâm
+
+|Loại|HP cũ|HP mới|Damage cũ|Damage mới|
+|---|---:|---:|---:|---:|
+|Thụ Yêu|950|1283|42|50|
+|Mãng Xà|1300|1755|48|57|
+|Tu sĩ|920|1242|42|50|
+|Thụ Hoàng|15000|20250|72|85|
+
+### Số lượng
+|Map|Trước|Sau|Lý do|
+|---|---|---|---|
+|ma|Mục tiêu tổng 52|56|Thêm nhẹ mật độ, giữ tu sĩ/boss|
+|coc|Sinh ngẫu nhiên hiện tại|Giữ nguyên|Không ép thêm spawn vào địa hình ngẫu nhiên|
+|ks|Chân30, lưng38, đỉnh46|32,40,49|Tổng114 lên121, tăng theo tầng|
+|hk|56 hộ vệ+8 thú|56+14|Tăng nhẹ nhóm phụ|
+|tu|60 hộ vệ+12 tinh anh|60+18|Tăng nhẹ nhóm phụ|
+|mm|78 cây+12 rắn|78+18|Tăng nhẹ nhóm phụ|
+Boss/tu sĩ giữ số lượng cũ. ma là ngưỡng tối thiểu bổ sung, không cắt quái nếu lần sinh đã vượt ngưỡng.
+
+### Trang bị thêm theo rank
+Mỗi ô là phần trăm trước -> sau. Các roll rank độc lập; chọn đều vũ khí/giáp trong pool rank, không phải tỷ lệ từng món.
+|Map|Rương thường|Rương boss|Quái thường r5|Xác boss thêm|
+|---|---|---|---|---|
+|ma|r5 1->1.5|r5 5->7|0.15->0.2|r5 8->10|
+|coc|r5 2.5->3.5|r5 15->18|0.4->0.5|r5 25->30|
+|ks|r5 3->4|r5 20->24|0.5->0.6|r5 25->30; r6 chính2/phụ0.5 giữ|
+|hk|r5/r6 3.5/1->4/1.5|20/15->22/18|0.6->0.7|r5 20->22; r6 thường5->7, vua10->12|
+|tu|r5/r6/r7 4/1.5/0.15->4.5/2/0.25|22/18/3->24/20/4.5|0.7->0.8|r5/r6 28/28->30/30; r7 3->4.5|
+|mm|r5/r6/r7 4.5/2/0.3->5/2.5/0.4|25/22/6->27/24/7.5|0.8->0.9|r6 40->44; r7 15->18|
+Các đường rơi trang bị gốc giữ nguyên: vũ khí đang mang 100% trừ club35%, giáp/túi 100% nếu có; vẫn qua cap rank cũ ma5,coc5,ks5,hk6,tu7,mm7 và lọc native r7 của tu giữ6%. Các jackpot/bảng roll khác không đổi. Bảng trên không cộng gộp thành tổng xác suất mọi đường rơi. Tăng nhẹ rơi để bù thời gian đánh và hỗ trợ cổng tiếp theo, không sửa cổng.
+
+### Nguyên liệu đột phá
+|Map|Pool giữ nguyên|Mỗi loại từ rương thường|Mỗi loại từ quái thường|Boss|
+|---|---|---|---|---|
+|ma|hlchi,hl_tam,ah_phach|2%->3%|0.5%->0.8%|hlchi chắc chắn + roll35%->45% chọn đều pool|
+|coc|hn_hoa,lb_phien|3%->4.5%|0.75%->1.2%|mỗi loại1 chắc chắn; thêm hn_hoa35%->45%|
+|ks|ht_tuy,hk_thach|3%->4.5%|0.75%->1.2%|mỗi boss1 vật liệu theo tầng + thêm cùng loại35%->45%|
+|hk|lm_tinh,hv_tinh|3%->4.5%|0.75%->1.2%|mỗi loại độc lập35%->45%; rương vua chắc1 mỗi loại giữ|
+|tu realm6|ty_can,dv_tinh|3%->4.5%|0.75%->1.2%|pool đầu chắc1; mỗi loại thêm35%->45%|
+|tu realm7|dl_tinh,lk_moc,cu_sa|2%->3%|0.5%->0.8%|như trên|
+|tu realm8+|tm_ngoc,tv_vu|3%->4.5%|0.75%->1.2%|như trên|
+|mm|Không có pool đột phá tiếp|0->0|0->0|Giữ vật phẩm cuối game, không tạo recipe mới|
+Roll vật liệu chung là một món chọn đều: rương6%->9%, quái thường không phải tu sĩ1.5%->2.4%. Rương boss tu vẫn có3 slot đúng pool theo giai đoạn. Không đổi BREAKTHROUGH, thang nguồn v39, realm gate, phí, loot map thấp, shop hoặc minigame. mm là map cuối nên không hứa nguyên liệu N+1 không tồn tại.
+
+### Mock kỳ vọng mỗi 100 lượt hợp lệ
+|Map|Vật liệu rương trước->sau|Vật liệu quái trước->sau|Trang bị rương theo rank trước->sau|
+|---|---|---|---|
+|ma|6->9; mỗi loại2->3|1.5->2.4; mỗi loại0.5->0.8|r5 1->1.5|
+|coc|6->9; mỗi loại3->4.5|1.5->2.4; mỗi loại0.75->1.2|r5 2.5->3.5|
+|ks|6->9; mỗi loại3->4.5|1.5->2.4; mỗi loại0.75->1.2|r5 3->4|
+|hk|6->9; mỗi loại3->4.5|1.5->2.4; mỗi loại0.75->1.2|r5/r6 3.5/1->4/1.5|
+|tu|6->9; chia theo2 hoặc3 loại|1.5->2.4; chia theo2 hoặc3 loại|r5/r6/r7 4/1.5/0.15->4.5/2/0.25|
+|mm|0->0|0->0|r5/r6/r7 4.5/2/0.3->5/2.5/0.4|
+Đây là kỳ vọng toán học, không đảm bảo mỗi100 lượt thực tế.
+
+### Tên tông
+Lăng Phong -> Lạc Vân Tông; Uyển -> Yểm Nguyệt Tông; Hỏa Điệp -> Âm La Tông; Lôi Vân Tử -> Hợp Hoan Tông. Đổi CHARS/ROSTER, lore, hướng dẫn và nhãn nguồn đồ tham chiếu mẫu. Giữ NPC Tô Uyển và save.nick.
+
+### Khóa nạp
+NK45_TOPUP_LOCKED=true chặn napZalo chung, nút cộng HUD, pack và mua gói tháng/quỹ. Các nút trả tiền hiện Tạm khóa; tab và shop đổi tiền game/reward giữ nguyên. Mở lại bằng flag=false rồi tải lại. Không xóa code/dữ liệu.
+
+### Chat
+nk45ChatIdentity tách hậu tố cuối dạng Name«Title», escape tên và dùng nk40TitleHTML cho màu danh hiệu. Không suffix thì không hàng trống; chuỗi lỗi hiển thị an toàn. Giữ preview, khung v43, wire name/realm/text/t, gửi/nhận và throttle. Không sửa tin cũ; renderer hiển thị lại suffix đã lưu. Không đọc kênh qua đăng nhập game hoặc gửi tin thật.
+
+### Avatar tĩnh
+Bỏ nk44PortraitTick và lời gọi từ drawHeroPortraits. Hub dùng thời gian0, cache nhân vật/ngoại trang/rank, redraw khi hiện panel hoặc trạng thái đổi; một lần refresh khi ảnh nguồn tải xong. Giữ crop96x96 và csHero. Không thay cơ chế áo, không filter; mục6 đã bỏ.
+
+### Kiểm tra cách ly
+24 script inline biên dịch thành công. CSS thật trong fixture390x844: header556-592, slots600-642, map654-698, nút708-756, cảnh báo766-802, không tràn ngang. Landscape844x390 giữ bố cục cũ. Sáu gradient đúng màu/khung. Scaling một lần, cập nhật tuBase;22 ca ngưỡng roll trang bị và các ngưỡng vật liệu qua kiểm. Roster4 tên mới; chat có/không suffix, lỗi và HTML được escape; khóa nạp0 redirect. Avatar cùng key không vẽ thêm, đổi char/outfit vẽ lại, time0. Chưa chơi thật trên iPhone, chưa đọc tin kênh live.
+GitHub web editor chuẩn hóa CRLF thành LF; chuỗi ký tự trang trí gốc giữ nguyên. Không đăng nhập game, không gửi chat, không ghi Firestore/rules, không đụng root index.html.
