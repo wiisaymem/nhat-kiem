@@ -2152,3 +2152,49 @@ Nguồn chính: js/linh-thu-10-data.js, dòng3–12 (mỗi dòng một pet), và
 5. Cửa hàng có2Vàngkhác+1Đỏ;giá30/45điểm;đãcó không đổi;trongngày khôngđổi hàng,kế ngàyVNđổi danh sách.
 6. Xuất trận/Cho nghỉ rồi vào bí cảnh:thú nhỏ khoảng1/3hộpnhânvật, theo trái không đè người, idle/walk/attack/FX đồng bộ;đánh trúng đúng vị trí. Kiểm tra cả3thúcũ.
 7. Thoát/mở lại hoặc chuyển thiết bị theo save cũ:trứng,điểm,thú đã có,petOn giữ. Đổi thú nhiều lần không cộng dồn buff. Test hồi quy v45–47/chat/hai map bằng chơi bình thường, không thay rules.
+
+
+## Phụ lục v50 — Linh thú Thiên Bảng, Sảnh và kích thước phó bản (12/12/2026)
+
+### Phạm vi và quyết định kỹ thuật
+- Base v49: b2f2449411ab75161f1db013cfa0b188e390d80b. Nhánh boba/v50-pet-rank-lobby; phát hành qua PR/squash. Chỉ bốn file repo: HTML game, hai version.txt=50, phụ lục này. Lịch sử PATCHES phía trên giữ nguyên.
+- Thiên Bảng: thêm canvas thú độc lập bên cạnh canvas nhân vật; giữ nguyên dữ liệu ch/outfit, nk33RankPlayer/nk33RankFrame và LRU nhân vật. Không nhân bản cache ngoại trang hay chặn hook nhuộm màu tương lai. Chỉ dùng petOn hợp lệ của chính bản ghi; thiếu dữ liệu không đoán thú, kể cả dòng bản thân.
+- Theo chốt chủ game: thú Thiên Bảng là ảnh TĨNH, t=0 (frame idle đầu), không RAF/interval/timeout riêng. IntersectionObserver chỉ vẽ khi hiện; vẽ xong bỏ observe. Sự kiện atlas load thử lại canvas chưa sẵn sàng; đóng bảng disconnect observer.
+- Overlay không đổi footprint mini: dòng 128×104 CSS px; bục 112×91. Canvas riêng 256×208, context scale3, neo (218/3,176/3), hộp thân tối đa19,68×24,6 CSS px. Không đổi chiều cao dòng117px hoặc chặn thao tác chạm.
+- Sảnh: chỉ pets[petOn] thực sự sở hữu mới vẽ, idle theo vòng render sảnh đang có. Neo bên phải cx+34, chân fy+2. Giữ hộp13,12×16,4 world units (1/3 tham chiếu nhân vật39,36×49,2); khi có thú, scale cặp=min(HB.S,canvas.width/112) để không cắt hình ở canvas hẹp/cao. Không thú thì scale cũ nguyên trạng; không thêm lớp phủ nút/chat.
+- Phó bản: chủ game chốt2/3 nhân vật, KHÔNG dùng đề xuất1/2 trước đó. Hộp thân26,24×32,8 world units =2×v49. Giữ aspect; sentinel0,6 chọn factor2 so với sentinel0,3/factor1. Atlas vẫn tính kích thước nền cũ rồi fit hộp, không phải kéo ảnh bằng0,6 trực tiếp. Aura/vòng/bóng/mote/context và shadowBlur cùng scale; ba thú cũ dùng factor2 tương ứng. UI xem thú vẫn lớn như v49.
+- Follow trái: tx=P.x-48-P.dx*4; sau nội suy chặn x<=P.x-44; spawn(-48,+8). Giữ ty theo sau hiện có. Render và đòn thú tiếp tục dùng cùng pet.x/pet.y, không thêm tọa độ combat giả. Khối combat/tick/số liệu v48–49 giữ nguyên byte.
+
+### Dữ liệu BXH và rules đã được duyệt
+- Không thêm trường player save. Chỉ thêm trường tùy chọn bxh.petOn, string key thú đang sở hữu và xuất trận; nghỉ ghi chuỗi rỗng. Dữ liệu cũ thiếu trường vẫn hợp lệ, không vẽ thú.
+- Ghi petOn bằng transaction riêng SAU đồng bộ score/name/outfit/dh; không tạo bản ghi BXH mới chỉ vì thú. Catch riêng và backoff30giây, lỗi không chặn các transaction cũ. Equip thay đổi khi đang bận được xếp đồng bộ lại.
+- Rules Firebase nhat-kiem-dc819: chủ game duyệt diff chính xác qua thẻ trước Publish. Đã Publish thành công và đọc lại bản live khớp nguyên văn; KHÔNG ghi dữ liệu thử.
+- Chỉ sửa validRank34 trong match bxh: hasOnly thêm 'petOn'; dòng dh bỏ dấu chấm phẩy cuối, nối điều kiện (!('petOn' in d) || (d.petOn is string && d.petOn.size() <= 24));. Giữ nguyên ch/outfit/dh, auth/score và mọi phần chat/saves/sessions. Đây là kiểm tra kiểu/độ dài, không phải chứng minh sở hữu phía server từ JSON save; client kiểm pets[petOn].
+- Nguồn rules: https://console.firebase.google.com/u/1/project/nhat-kiem-dc819/firestore/databases/-default-/security/rules . Không chỉnh rules chat.
+
+### Trước / sau
+| Mục | v49 | v50 |
+|---|---|---|
+| Thiên Bảng | chỉ nhân vật mini | thêm thú petOn tĩnh khi có dữ liệu |
+| Cache mini ngoại trang | LRU hiện có | nguyên byte, overlay thú riêng |
+| Sảnh | đường thú trước chưa fit cặp rõ ràng | guard sở hữu + neo bên cạnh + fit112 |
+| Phó bản |13,12×16,4 |26,24×32,8, gấp2 thân và FX |
+| Follow trái tối thiểu |34 |44 world units |
+| Save người chơi |pets/petOn |nguyên schema |
+| Metadata BXH |ch/outfit/dh |thêm petOn tùy chọn, transaction riêng |
+| Combat/ATK-SP, v45–47, chat, hai map gốc |đang chạy |không sửa khối chức năng |
+
+### Kiểm thử và giới hạn
+-25 inline script qua DOMParser biên dịch thành công ở ứng viên cuối. Blob HTML nhánh đọc lại khớp ứng viên sau chuẩn hóa CRLF; đảo toàn bộ24 patch khôi phục nguyên byte baseline v49, chứng minh phạm vi thay đổi hữu hạn. Không dùng regex đếm script nằm trong chuỗi HTML làm số script thực.
+-8 kiểm tra helper tĩnh: vẽ một lần ở t=0; stop disconnect; chờ atlas; load retry; không RAF; không timer; sở hữu đúng; chặn chưa sở hữu. Mock writer5trường hợp: sở hữu ghi1lần; nghỉ ghi ''; chưa sở hữu không ghi key; thiếu dòng không tạo; permission-denied được catch/backoff.
+- Các kiểm tra hình học/render trước đổi lịch tĩnh (giữ nguyên hình học sau đổi):2.160 lượt atlas10thú×3mode×2hướng×18thời điểm×2hộp; thân và blur đúng tỷ lệ2;8hướng clearance44;20trường hợp fit sảnh;17dòng BXH117px không đổi.29assertion mock trước đó kiểm tra oldHTML khi thiếu thú, overlay riêng, LRU/combat byte-identical và guard sảnh; writer nghỉ đã kiểm lại theo chuỗi rỗng.
+- Fixture390px cuối: clientWidth=scrollWidth=390,15overlay thú, không phần tử tràn. Không thay CSS/kích thước dòng khi chuyển từ lịch animation thử nghiệm sang ảnh tĩnh cuối.
+- Chưa test iPhone vật lý, gameplay online hoặc ghi save thật; không gửi chat thử. Canvas screenshot sau đăng nhập bị che nên không khẳng định kiểm tra từng pixel. Các mock không thay thế xác nhận hình ảnh/gameplay của chủ game.
+
+### Checklist iPhone
+1. Mở live và xác nhận v50; save cũ giữ tiền, thú, ngoại trang. Chat và hai map gốc hoạt động như trước.
+2. Xuất trận một thú đã có: Sảnh hiện bên cạnh, idle nhẹ, không cắt hình/đè nút; cho nghỉ hoặc không sở hữu thì không hiện. Đổi thú kiểm tra lại.
+3. Vào phó bản: thú lớn gấp2 bản v49 (hộp2/3 nhân vật), quay8hướng không cắt qua người; bóng/aura và đòn đánh đúng vị trí, không nhân đôi buff.
+4. Thiên Bảng: dòng có dữ liệu petOn hiện đúng thú tĩnh bên nhân vật; dòng cũ thiếu dữ liệu không có thú giả. Cuộn lên/xuống, đóng/mở bảng không chớp/lặp hoạt ảnh thú, nhân vật và ngoại trang mini vẫn bình thường.
+5. Sau đồng bộ và tải lại bảng, xuất trận/cho nghỉ phản ánh đúng; nếu metadata thú lỗi, điểm/tên/ngoại trang vẫn đồng bộ. Không dùng thao tác ghi thử rules lên tài khoản khác.
+6. Màn390px: bục và dòng117px không tràn, chạm/mở bảng vẫn được, Sảnh không che khung chat. Kiểm tra lại3tab trứng/thú/cửa hàng v49 không đổi.
