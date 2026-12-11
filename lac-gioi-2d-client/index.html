@@ -1822,6 +1822,25 @@ Object.assign(BT_SRC,{
 for(const k of ['ma','coc','ks','hk','tu','mm'])MAPS[k].desc+=' v29: hòm và quái có nhánh TRANG BỊ thật riêng, không nhầm với bảo vật đỏ.';
 /* END V29 */
 /* END V28 */
+
+/* V30 HTD ART ONLY: intact 24x3 sheets, original 96px cells. */
+(()=>{
+ const CELL=96,FRAMES=24,bank={};
+ const files={banghoho:'ma_guard-v30.png',dungthach:'ma_ice-v30.png',boss:'ma_boss-v30.png'};
+ for(const key of Object.keys(files)){const im=new Image();im.onload=()=>{if(im.naturalWidth===CELL*FRAMES&&im.naturalHeight===CELL*3)bank[key]=im};im.src=files[key]+'?v=30'}
+ QT.htd_banghoho.n='Âm Binh';QT.htd_dungthach.n='Hộ Pháp Thạch Tượng';
+ const oldNew=htdNewMob;htdNewMob=function(x,y,key){const e=oldNew(x,y,key);e.bname=key==='banghoho'?'Âm Binh':'Hộ Pháp Thạch Tượng';return e};
+ const oldDraw=htdDrawCult;htdDrawCult=function(e,flash){
+  if(!e.htd||!htdOn())return oldDraw(e,flash);
+  const key=e.type==='boss'?'boss':e.htdCreature,im=bank[key];if(!im)return oldDraw(e,flash);
+  const a=htdMotion(e),row=a.attacking?2:a.moving?1:0,fps=e.type==='boss'?7:8,col=Math.floor(e.htdClock*fps)%FRAMES,sc=e.type==='boss'?1.35:1;
+  shadow(e.x,e.y,e.type==='boss'?24:14);if(e.type==='boss')bossUnder(e);
+  ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y+3*PX));if(Math.cos(e.ang)<0)ctx.scale(-1,1);
+  if(flash==='w')ctx.filter='brightness(2.2)';else if(flash==='r')ctx.filter='sepia(1) saturate(5)';
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(im,col*CELL,row*CELL,CELL,CELL,-48*sc,-88*sc,96*sc,96*sc);ctx.restore();return true;
+ };
+})();
+/* END V30 HTD ART ONLY */
 })();
 
 })();
