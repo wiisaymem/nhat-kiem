@@ -1816,3 +1816,14 @@ Game intended UTF-8 bytes: 2614141. SHA-256: 883532a30ba2257d9ae856cea35fb783dd4
 - PASS all 24 inline executable script blocks compile without execution; external scripts are not inline blocks. Editor text copied back and compiled before save, zero syntax errors.
 - PASS original decorative character sequence unchanged; only Latin-script patch strings added. Full branch game blob equals intended source byte for byte, including mixed line endings. Game: 2614460 bytes; SHA-256 ab5e743e52d67e4bb1ab61fd99c2a5b71c2c53f587f269db60ac5a632a8028c0.
 - No game-account login, real save, Firebase Console, rules or Firestore write used. Full authenticated gameplay and physical iPhone standalone/cache behavior remain untested. Owner should check build 42, stone-red KS preparation fading into dark navy, then gold/purple/teal/blue/green on ma/coc/hk/tu/mm. Text, controls and gates should be unchanged.
+
+
+## V43 - World chat message cards (2026-12-11)
+
+- Render-only list layout: sender name and realm badge on the first row, equipped title on its own next row, then message content. No title means no empty title row.
+- Every message has its own subtly bordered card, including consecutive messages from the same sender. Chosen spacing: 10px between cards, 10px card padding, 8px avatar gap, 10px corner radius.
+- Names use existing rlc realm classes and weight 700; unknown realms use white. Chat title rows call the same nk40TitleHTML resolver used by Thien Bang (DH, ACH, STIER, SEASONS); no new title palette.
+- Message body renderer, item-link token and icon markup, transport, Firestore, limits, composer, emoji, send/status text, LT avatar and existing navigation are unchanged. No authentication, session, save, gameplay or preparation-background changes.
+- Isolated 390px mock: title with realm 4, no title, realms 0-9, unknown realm, item-only message, long text, consecutive same/different senders and own message. All 8 assertions passed across 17 messages: row order, absent title row, realm classes, unknown white, item link plus icon markup, independent cards, own-message card and no horizontal overflow. Mock icon painter/catalog were stubs, not a live sprite test.
+- All 24 inline executable script blocks passed syntax parsing before saving. Existing decorative characters retained. GitHub web editor used; no REST writes.
+- No game login, live chat message, direct Firestore write, Firebase Console access or real-save test. Real iPhone composer/keyboard and live item-popup behavior still require a viewing check; prefer existing messages without sending a new one.
