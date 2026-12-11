@@ -1644,3 +1644,48 @@ Cache LRU muc tieu8 cap; cap dang thay duoc pin, cap khong thay bi loai truoc.8 
 Giu nguyen BXH live/name duy nhat/ch/outfit/realm sync va listener V32,14 outfits da cap, guard/dang nhap/sessions/save online, dot pha/le phi/base ti le/shop/mini-game/loot va2 map goc. Khong Firebase Console/rules, khong ghi Firestore truc tiep tu cong cu, khong commit nhat-kiem-nop. Code them khong co ky tu CJK/Cyrillic; khong tao ten file moi.
 
 Game commit 4c42eabf53a3b1f376218148c9715aa441484945,2605158 byte CRLF, SHA-256 dd0889815ec59ba735e397f62b4948a5b71b67e32bbad82134da2656075639d3. Root commit 14383c73698f7b3073207c5bad2964ed4e66a09b,54687 byte LF. Ca hai immutable blob da khop tung byte voi ban dinh sua. Main va live v33 duoc doi chieu trong bao cao sau deploy.
+
+
+## V34 - BXH metadata, rules allowlist, cache va Safari zoom - 2026-12-11
+
+### Chan doan co bang chung
+- Server doc cong khai bang SDK: name van la ten dang nhap, score 20836, realm 3, t 2026-12-11T06:23:10.453Z; ch/outfit chua co. Khong suy ra UID tu email: Firebase Auth UID la opaque.
+- Chan doan co dang nhap theo quyen chu game: 15:33:46-15:33:51 GMT+7, game thu transaction set BXH voi name "Lệ Phi Vũ", ch loivan, outfit phuonghoang, realm 3, score 21123 va serverTimestamp. Hai lan deu permission-denied: "Missing or insufficient permissions." Khong co rule-match excerpt trong loi. Ban ghi server khong doi; diem tang hop le cung bi rollback trong transaction chung. Khong tao diem de test, khong ket luan moi lan ghi tu V32 deu fail.
+- URL ?v=33 khi chan doan da phuc vu blob V34 dau tien (SHA-256 32042a4aed1b493cf811883ace5172fe3cb74a13e80e141989ba6f9447cfed76), dung chung transaction voi V33; query khong phai bang chung version thuc.
+- V33 da co init, persist, visibilitychange foreground va interval 30 giay; session phuc hoi cung di qua init. Khong quy ket sai la hoan toan thieu trigger. Writer cu nam cuoi khoi init chat/save nen loi khoi do co the ngan khoi tao rank.
+- Repo khong co firestore.rules/backend; sau khi chu game uy quyen Console, doc duoc rules that. Nguyen nhan xac dinh: validRank chi chap nhan keys ['name','realm','score','t']; ch/outfit vi pham hasOnly. Name khong bi khoa rieng, score bang nhau van duoc phep boi >=.
+
+### Code dong bo va an toan ghi
+- Tach rank writer thanh async IIFE rieng truoc khoi chat/cloud-save, khong phu thuoc chat khoi tao thanh cong. Kiem tra auth/owner/playSid/kick/deletion nhu cu.
+- Boot sau tai save/xac thuc, foreground visibilitychange, pageshow (BFCache) va online goi nkSyncRank(true) de doc lai. Khong them trigger khi mo Bang. Persist va interval 30 giay giu nguyen.
+- Tach transaction diem va metadata: diem chi update score/t tren ban ghi co san, giu max/nondecrease; metadata doc roi diff name/ch/outfit/realm va chi update cac truong khac+t. Loi moi nhanh bat rieng, khong rollback nhanh con lai. Tao ban ghi moi bang shape co ban truoc.
+- Name duy nhat lay save.nick; ch/outfit lay nhan vat dang chon va curOutfit(ch), realm lay realmLv(). Khong ghi neu du lieu khong khac. Co cooldown 30 giay cho lan thu metadata giong nhau bi loi, tranh spam; trang thai chan doan nkRankSyncState tach score/metadata.
+- Giu rankDone de luong xoa tai khoan doi ghi dang chay. Khong doi cong thuc/diem/sap xep/collection/listener va v33 mini (128x104, 8 khung FX, 12fps, viewport/LRU).
+
+### Rules BXH da duyet va Publish
+- Nguon: Firebase Console > nhat-kiem-dc819 > Firestore (default) > Rules.
+- Sau the duyet Boba, Publish mot lan luc 15:50 GMT+7. Doc lai published rules khop ban duyet; thay khoi BXH moi bang khoi cu cho ket qua khop tung ky tu rules goc. Moi dong ngoai match /bxh/{uid}, gom global validRank, chat, saves, sessions va default deny, giu nguyen.
+- Chi them ham validRank34 cuc bo trong match BXH: van yeu cau name/realm/score/t, cho phep them ch/outfit tuy chon. ch chi hanlap/loivan/uyen/hoadiep; outfit null hoac 14 ID hop le hien co. Giu owner-only create/update, public read va dieu kien score >= score cu. Khong doi quyen doc/xoa, khong mo quyen ghi nguoi khac.
+- Khong co cach luu ch/outfit bang code khi allowlist cu con hieu luc. Khong doi auth/indexes/cau hinh Firebase khac. Tat ca ghi du lieu test qua ham game, khong ghi Firestore truc tiep tu tool.
+
+### Verify live sau Publish
+- 2026-12-11T08:54:32.929Z: doc BXH server fromCache=false, name "Lệ Phi Vũ", ch hoadiep, outfit daibang, realm 3, score 21329; t 2026-12-11T08:53:45.770Z. Ca score va metadata deu synced, khong loi.
+- Chu game da doi nhan vat/outfit so voi lan chan doan: save.ch hoadiep, outfitWear.hoadiep daibang, outfitWear.loivan phuonghoang; Sanh hien Hoa Diep. BXH phai theo gia tri hien tai nay, khong tu doi lai loivan/phuonghoang.
+- Goi nkNetResume (goi persist san co) va nkSyncSave; doc saves server fromCache=false, payload khop toan bo local, timestamp tang den 2026-12-11T08:54:25.665Z. SHA-256 local/remote cung 678a2c298e61f5e83e1f67932c911b733d8d51758913f74e110d9654f841d5c3. Da dang xuat ngay sau verify; 14 outfits van con, khong cap lai.
+
+### Nhan build va cache
+- DOM nho v34 o goc duoi phai game va trang chu, pointer-events:none.
+- version.txt chua "34" va LF (3 byte). Boot fetch cache:no-store; chi khi so server lon hon so nhung moi location.replace URL voi ?v=so-moi. SessionStorage danh dau target de khong lap reload cung version. Loi mang, noi dung sai, bang/nho hon thi khong lam gi.
+- Moi lan deploy tu nay phai tang version nhung trong game/trang chu, href va version.txt cung so. Client truoc V34 khong co checker, can mo link V34 ro rang mot lan; khong hua tu cuu ban standalone cu chua tung tai code moi.
+
+### Chan zoom Safari
+- Viewport them minimum-scale=1, maximum-scale=1, user-scalable=no, giu width/initial-scale/viewport-fit.
+- Gesturestart/change/end passive:false, capture:true, chi preventDefault khi cancelable. CSS touch-action:manipulation cho body/button/role button/canvas; cac rule cu specificity cao hon canvas#game va .act van none, .screen/panel van pan-y. Khong chan touchmove/pointerdown, khong them touch-action:none toan trang. Trang chu/dang nhap goc khong doi scroll.
+- Fixture rieng man 390px: 3 gesture bi chan, touchmove/pointerdown khong bi chan; computed body manipulation, game/act none, screen pan-y; list cuon duoc, khong page error. Chua test gesture/joystick da cham tren Safari iPhone that.
+
+### Kiem thu va blob
+- 6 mock tach ghi qua: boot session cu + metadata cu; foreground; doc lai khong khac thi zero write; thieu truong; metadata denied van ghi diem; diem denied van cap metadata; cooldown khong spam duoc kiem tra trong cung bo test. Khong gui Firestore/chat that trong mock.
+- 5 mock version qua: so lon redirect mot lan, bang/nho/noi dung sai/mat mang khong redirect. Moi script inline duoc kiem cu phap truoc luu.
+- Game commit bff70d2b0092354d7d9c0f464eb2ac0bb4bd6ab4: 2609055 byte CRLF; SHA-256 708699e8801f126f9f70185a339149c80bf7924031b71f9c77df5a9049181f90. Immutable blob khop tung byte ban dinh sua.
+- Root commit df42b6d0873c10dba3d7c08adcc28e5b617e727d: 55875 byte LF, href V34. version.txt commit 2cc35dfe0e5f8d23dac2f6f31f02e4d184d2f9e7. Main va live bon file duoc doi chieu o bao cao cuoi.
+- Chua do FPS/bo nho iPhone, chua choi tran that hay kiem tra dang nhap dai han. Khong sua repo nhat-kiem-nop hay co che game khac.
