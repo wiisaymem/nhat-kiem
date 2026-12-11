@@ -1689,3 +1689,14 @@ Game commit 4c42eabf53a3b1f376218148c9715aa441484945,2605158 byte CRLF, SHA-256 
 - Game commit bff70d2b0092354d7d9c0f464eb2ac0bb4bd6ab4: 2609055 byte CRLF; SHA-256 708699e8801f126f9f70185a339149c80bf7924031b71f9c77df5a9049181f90. Immutable blob khop tung byte ban dinh sua.
 - Root commit df42b6d0873c10dba3d7c08adcc28e5b617e727d: 55875 byte LF, href V34. version.txt commit 2cc35dfe0e5f8d23dac2f6f31f02e4d184d2f9e7. Main va live bon file duoc doi chieu o bao cao cuoi.
 - Chua do FPS/bo nho iPhone, chua choi tran that hay kiem tra dang nhap dai han. Khong sua repo nhat-kiem-nop hay co che game khac.
+
+
+## V35 - Thien Bang row layout (2026-12-11)
+
+- Keep rank at the left and the existing 128x104 drawHub mini beside the identity.
+- Align name and full realm on the top row using a shared 78px realm column. Names wrap rather than truncate; points stay on the final line below the identity.
+- Apply the same layout to the public home rank list. Name 12px, realm 11px, points 11px. Reclaim game list inner margins at narrow widths.
+- Preserve rank data, ordering, score computation, live listeners, metadata sync, mini rendering, 8-frame 12fps FX, viewport gating and LRU cache. Preserve all V34 protection, save, session, cache-bust and gesture behavior.
+- Bump embedded version and root launch link to 35; version.txt is 35 plus LF. Future deploys must update version.txt together with the embedded version.
+- Isolated 390px fixtures checked: no horizontal overflow, aligned single-line full realms, wrapping names, points below, all minis 128x104. Inline script syntax checked. No game login, Firebase Console access, rules or game data changes for V35. Actual iPhone visual/FPS/touch testing not performed.
+- Game commit: 538775db7928188d34968c2db1d540e1a48fedb2. Game bytes: 2610087. SHA-256: ed5f68cae8bf80182ae6096c42fb8c46352300fd384b47de205f7889f389a13c.
