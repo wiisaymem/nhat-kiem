@@ -1614,3 +1614,33 @@ Theo yeu cau chu game, nick wiisaymem duoc cap 14 ID: mecngoc, thanhvan, uminh, 
 Khong sua bao ve/guard, dang nhap, sessions, luong save online, cong thuc dot pha, le phi, base ti le, shop, mini-game, loot, hai map goc That Tinh Mon va Huyet Anh Cam Dia; ngoai le chi quyen MAC bo da so huu va metadata/UI BXH theo yeu cau. Khong commit nhat-kiem-nop. Root vao game doi ?v=31 -> ?v=32.
 
 Game commit a8d2e234cf66aa8b74d47933f106e5b3a06d6789; da doc immutable raw va doi chieu tung byte voi blob dinh sua: 2602055 byte CRLF; SHA-256 207cf66de26fa4cb0630e6f87a6872a52ae252886f96e560e9a6956ffa1148f3. Root commit e103cbc15eace29f58e3dfb5bc9cbb45ad00d3b4, 50609 byte LF, khop tung byte. Main/live duoc doi chieu trong bao cao sau khi deploy, khong ghi truoc ket qua chua quan sat.
+
+
+## V33 - Nhan vat Thien Bang dung duong Sanh, FX bake dong - 2026-12-11
+
+Phan nay thay the quyet dinh mini tinh cua V32 theo phan hoi iPhone va yeu cau moi nhat: mini phai lon hon, mac dung ngoai trang va hieu ung phai chay. Khong cap lai14 bo, khong dang nhap hay thay doi save trong dot V33.
+
+### Nguyen nhan va cach sua
+V32 co CSS .xh-av canvas width/height60px important va border-radius50%, ghi de kich thuoc mong muon va cat canh. Them nua, ttBody co fallback sang sheet goc khi sheet ngoai trang chua ready; cache mot lan co the giu anh fallback khong ao. V33 override ro circle CSS, khong cat tron, va nk33OutfitReady doi dung ID sheet + SKINFX patch san sang truoc khi bake; khong cache fallback goc cho mot outfit.
+
+Tach nk33HubActor tu duong body/outfit drawHub. drawHub va BXH cung goi ham nay: hanlap/loivan dung transform .7 va ntBody/ntAvatar31, uyen/hoadiep dung huong right nhu Sanh. Callback vu khi/trong va LVFX rieng cua Sanh giu nguyen. Bang ve du than + ao + SKINFX back/front (canh, set, lap lanh, vong chan) o do phan giai cao roi moi thu xuong. Khong sua chon phai, trang bi hay save de ve nguoi khac.
+
+Canvas list128x104 CSS, podium112x91 CSS; buffer256x208. Theo he toa do renderer, than nhan vat list khoang64-66px va podium khoang56-58px; phan con lai danh cho canh/FX. Bo cuc ten/canh gioi/diem cho xuong dong doc duoc tren390px. Root trang chu cung dung ham shared voi cac sprite idle goc da crop, metadata va thu tu BXH khong doi.
+
+### FX dong va ngan lag
+nk33RankFrame bake8 khung FX moi cap phai:outfit, body dung idle frame0, phase FX .55 + frame/12 de khong chup tai moc0 co the khong thay set. nk33RankPlayer chay cac khung da bake o12fps, khong goi lai renderer/tao FX o moi frame hien thi. Moi RAF chi bake toi da mot khung de trai chi phi mo bang; sau khi du8 khung chi drawImage cache. Khong outfit chi1 khung, khong lap animation; ban ghi cu khong metadata van hanlap khong outfit.
+
+IntersectionObserver quan ly cac dong dang thay, co kiem rect/hidden va generation/seen de khong tai them dong da roi viewport trong luc await. Dong ngoai viewport khong ve. Dong bang, tab hidden, pagehide: dung observer va cancel RAF. Mo lai dung cache. Animation chi tac dong canvas; ten, diem, sap hang van DOM/text va listener cu.
+
+Cache LRU muc tieu8 cap; cap dang thay duoc pin, cap khong thay bi loai truoc.8 cap co outfit x8 khung x256x208 RGBA tuong duong khoang13MiB buffer anh, chua tinh art goc; man lon co the pin nhieu hon8 cap dang thay. Khong tao timer/loop nen sau khi dong. Root v33 doi href ?v=32 sang ?v=33 va dung cung controller/duong ve, giu load art rieng khong engine/auth/save.
+
+### Kiem chung
+- Compile22 script inline game,2 script root truoc luu.
+-451 assertion mock renderer:4 phai x14 outfit x8 phase, ID/phase/kich thuoc, cho sheet/FX ready, default fallback.
+-7 assertion mock animation: du8 khung, loop chi blit khong ve lai FX, roi viewport dung, tab nen dung, dong dung, khong outfit khong lap, cache static ve ngay khi mo lai trong cua so throttle83ms. Da kiem lai controller sau khi them generation/seen.
+-Fixture iframe art-only khong auth/save/Firestore/chat:8 cap4 phai x default/Hon Don; frames [1,8,1,8,1,8,1,8]; SKINFX.back32 lan va front32 lan, errors rong. Khong dung ket qua mock thay cho do FPS that.
+-Chua do FPS/bo nho that tren iPhone cu, chua nghiem thu truc tiep bang mat tren iPhone, chua test lai metadata production nhieu tai khoan hay dang nhap lau dai. Dot nay khong dong vao writer metadata/rules de vuot gioi han kiem thu.
+
+Giu nguyen BXH live/name duy nhat/ch/outfit/realm sync va listener V32,14 outfits da cap, guard/dang nhap/sessions/save online, dot pha/le phi/base ti le/shop/mini-game/loot va2 map goc. Khong Firebase Console/rules, khong ghi Firestore truc tiep tu cong cu, khong commit nhat-kiem-nop. Code them khong co ky tu CJK/Cyrillic; khong tao ten file moi.
+
+Game commit 4c42eabf53a3b1f376218148c9715aa441484945,2605158 byte CRLF, SHA-256 dd0889815ec59ba735e397f62b4948a5b71b67e32bbad82134da2656075639d3. Root commit 14383c73698f7b3073207c5bad2964ed4e66a09b,54687 byte LF. Ca hai immutable blob da khop tung byte voi ban dinh sua. Main va live v33 duoc doi chieu trong bao cao sau deploy.
