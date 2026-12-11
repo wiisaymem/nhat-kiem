@@ -1575,3 +1575,42 @@ Kiem truoc luu: 22 khoi script inline (35 the script tong cong: 22 inline +13 sr
 Khong sua lop bao ve, auth, sessions, ham persist/cloudSave/nkWriteLocal, dot pha, le phi, base ti le, shop khac, mini-game, loot, hai map goc That Tinh Mon va Huyet Anh Cam Dia; ngoai le la OUTFITS va luong quay/mac da duoc yeu cau. Trang chu chi doi ?v=30 thanh ?v=31. Ket qua doi chieu byte main/live va commit thuc te duoc bao sau deploy, khong ghi truoc ket qua chua quan sat. Chua choi thu that tren iPhone, chua ket luan ve do dep hay FPS thiet bi.
 
 Da doc lai commit game b83c53436cc57e95d6f410571a3bd9976d252eef va raw main kem cache-busting: 2598366 byte, khop tung byte voi blob dinh sua. SHA-256 28db207e8126f0ef907d0a9eb932dc7f45012e9f5277c8c6c7b7b42feb10d873. Ban raw main khong query co luc con cache v30; da doi chieu lai raw truc tiep co query. Live can kiem sau khi cap nhat root v31.
+
+
+## V32 - Live Thien Bang va quyen mac ngoai trang da so huu - 2026-12-11
+
+Pham vi theo xac nhan moi nhat: BXH chi co MOT truong ten la name. Khong them displayName hay mot truong "ten hien tai" thu hai.
+
+### Nguyen nhan va dong bo BXH
+Trong IIFE Firebase cu cua lac-gioi-2d-client/index.html, name lay tu localStorage nkSession (ten dang nhap). pushScore cu bo qua khi score <= saved, va transaction bo qua khi prior >= score. Vi vay doi save.nick khong doi ten tren BXH, ke ca luu lai neu diem khong tang.
+
+V32 sua ngay luong pushScore hien co, van collection bxh va document uid cu. rankMeta lay name = cleanName(save.nick || name) || name; ch tu sel.ch; outfit tu curOutfit(sel.ch); realm tu realm(). Ban ghi co name, ch, outfit, realm, score, t; giu cac truong cu neu co. Chi MOT name duoc luu/hien thi. ch chi nhan hanlap/loivan/uyen/hoadiep; outfit la ID hop le hoac null. Khong doi khoa document, collection hay rules.
+
+Khi dang nhap, persist, doi ten, mac/go ngoai trang, len canh gioi va doi phai, metadata duoc so voi cache. Hai nut chuyen phai o hub truoc day chua persist nay goi persist cu. Metadata khac duoc dong bo ke ca diem khong tang; thay doi metadata bo qua throttle diem 30 giay. Transaction doc ban ghi hien co, so sanh tung metadata va diem; chi tx.set khi thuc su khac. Diem ghi la Math.max(prior, score), khong ha diem cao nhat. Cache chi cap nhat sau transaction thanh cong. Neu metadata doi trong luc ghi, xep mot lan dong bo tiep. Khong co cong cu ghi Firestore truc tiep.
+
+### Listener va UI
+Tai IIFE Firebase, ngay sau const ref=board.doc(user.uid): rankVisible/rankWatch quan ly onSnapshot orderBy score desc limit100 cu. Chi nghe khi #apBoard dang mo va document khong hidden. MutationObserver chi theo doi hidden; dong bang, chuyen nen va pagehide deu go listener va mini observer. Mo lai thi nghe lai. Khong co phan trang hien huu; giu thu tu/limit diem cu. Final IDENTITY22 xhBoard dung ch/outfit cua tung dong thay vi canvas hanlap co dinh. Ten van doc row.name -> nick -> nk22Identity. Bang cu thieu metadata dung hanlap khong outfit.
+
+Trang chu index.html van dung collection bxh, orderBy score desc limit123 va truong name cu. Them mini ben ten, nghe khi khu vuc Thien Bang trong viewport va tab foreground; go khi ra ngoai viewport/nen/pagehide. Khong thay doi cong thuc diem hay cac bang khac.
+
+### Mini va hieu nang
+Trong game: NK32_MINIS/nk32MiniImage cache canvas still 96x112 theo ch:outfit, goi ntAvatar31 o pose idle co dinh. Khong gan data-hero nen khong bi drawHeroPortraits ve moi frame. IntersectionObserver chi ve canvas trong khung nhin, dung lai anh cache cho cac dong trung cap; dong bang/nen go observer va timer. Hien 36x42 o dong va 64x74 o podium.
+
+Trang chu dung lai nguyen ham ve cong khai HLART, SKINFX, uyBody/hdiBody va ntAvatar31 toi thieu tu game, khong nap engine/auth/save. nk32LoadFrames chi doc pack11/pack5 cu va chin nguon sprite can thiet, giai ma bang thuat toan dang dung o nkPreviews, cat DUY NHAT khung idle dau tien; ImageBitmap dong ngay sau crop. Module ngoai trang cu tao palette tren khung 232x232 nho nay, khong nhan ban ca sheet cho thumbnail. Cache canvas theo cap ch/outfit, IO viewport, khong RAF tung dong; hien 34x40. Khong co writer save hay chat trong module mini trang chu. Ten file moi khong phat sinh; code them khong co ky tu CJK/Cyrillic.
+
+### Ngoai trang r6
+curOutfit khong con loai r6 neu da co flag so huu. Tu ngoai trang chi hien CHUA MO cho r6 chua so huu; handler MAC kiem catalog va quyen so huu thay vi chan tat ca r6. Buy guard r6, pool quay/su kien va gia/nguon nhan giu nguyen, khong them cach nhan r6. Bo chua so huu van khoa.
+
+Theo yeu cau chu game, nick wiisaymem duoc cap 14 ID: mecngoc, thanhvan, uminh, tukim, bangtam, bachy, thanhlong, hoalien, huyety, tuloi, tinhhai, phuonghoang, daibang, hondon. Thao tac trong game live v31 qua debug interface san co: ntSt()[id]=true, persist(), nkSyncSave() cu; khong dung Console, rules hay writer Firestore tu tool. So sanh truoc/sau lenh cap: tien, ngoc, canh gioi, stash, gear va bo dang mac khong doi. Server-read saves cua dung user source:server cho fromCache=false, du14 flag=true, serialized payload cloud khop payload game. Timestamp server 2026-12-11T07:26:41.330Z (14:26:41 GMT+7). Sau do dang xuat bang nut trang chu, status Da dang xuat va nkSession rong. Mot nick mot phien: iPhone co the can dang nhap lai.
+
+### Kiem chung va gioi han
+- Compile22 inline script game va2 inline script root; root renderer tach rieng compile thanh cong.
+- Mock co lap10 kiem dong bo: login/rename/ch/outfit/realm/unequip khong can tang diem; giu diem cao nhat; khong ghi khi khong doi; fallback ten/metadata; bo qua diem khong hop le.
+- Mock7 kiem lifecycle listener: dong khong nghe, mo mot listener, khong lap, snapshot cu fallback, dong go, nen go, foreground/pagehide cleanup. Khong gui Firestore hay chat that trong mock.
+- Mock64 kiem so huu/mac cho14 bo tren4 phai va r6 locked/unlocked UI.
+- Iframe co lap art-only, khong auth/Firestore: du8 cached mini (4 phai x default/Hon Don), errors rong, legacy fallback hanlap. Screenshot trong browser co che mask canvas sau khi nhap thong tin rieng, nen KHONG tu nhan da nghiem thu bang mat tren iPhone. Preview ngoai browser khong nap network vi co che bao ve private URL; khong publish trang test.
+- Listener that chi kiem code/cau truc theo yeu cau; chua test live dong bo metadata moi tren nhieu tai khoan, chua ket luan rules chap nhan cac truong moi tren production. Khong doi rules de vuot loi. Chua choi thu iPhone/Safari, do FPS hay xac minh dang nhap lau dai.
+
+Khong sua bao ve/guard, dang nhap, sessions, luong save online, cong thuc dot pha, le phi, base ti le, shop, mini-game, loot, hai map goc That Tinh Mon va Huyet Anh Cam Dia; ngoai le chi quyen MAC bo da so huu va metadata/UI BXH theo yeu cau. Khong commit nhat-kiem-nop. Root vao game doi ?v=31 -> ?v=32.
+
+Game commit a8d2e234cf66aa8b74d47933f106e5b3a06d6789; da doc immutable raw va doi chieu tung byte voi blob dinh sua: 2602055 byte CRLF; SHA-256 207cf66de26fa4cb0630e6f87a6872a52ae252886f96e560e9a6956ffa1148f3. Root commit e103cbc15eace29f58e3dfb5bc9cbb45ad00d3b4, 50609 byte LF, khop tung byte. Main/live duoc doi chieu trong bao cao sau khi deploy, khong ghi truoc ket qua chua quan sat.
