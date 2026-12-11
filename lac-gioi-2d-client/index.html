@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <script>
 /* V34: visible build and no-store version check; one redirect per target per tab session. */
-(()=>{const current=35;const label=()=>{if(document.getElementById('nkBuildVersion'))return;const e=document.createElement('span');e.id='nkBuildVersion';e.textContent='v'+current;e.setAttribute('aria-label','Game version '+current);e.style.cssText='position:fixed;right:max(5px,env(safe-area-inset-right));bottom:max(3px,env(safe-area-inset-bottom));font:10px/1.2 system-ui;color:#a5b5ae;background:#101820c9;padding:2px 4px;border-radius:3px;pointer-events:none;z-index:2147483647';document.body.append(e)};if(document.body)label();else document.addEventListener('DOMContentLoaded',label,{once:true});
+(()=>{const current=36;const label=()=>{if(document.getElementById('nkBuildVersion'))return;const e=document.createElement('span');e.id='nkBuildVersion';e.textContent='v'+current;e.setAttribute('aria-label','Game version '+current);e.style.cssText='position:fixed;right:max(5px,env(safe-area-inset-right));bottom:max(3px,env(safe-area-inset-bottom));font:10px/1.2 system-ui;color:#a5b5ae;background:#101820c9;padding:2px 4px;border-radius:3px;pointer-events:none;z-index:2147483647';document.body.append(e)};if(document.body)label();else document.addEventListener('DOMContentLoaded',label,{once:true});
 (async()=>{try{const r=await fetch(new URL('version.txt',location.href),{cache:'no-store'});if(!r.ok)return;const text=(await r.text()).trim();if(!/^\d{1,6}$/.test(text))return;const latest=Number(text);if(latest<=current)return;const key='nkVersionRedirect';if(sessionStorage.getItem(key)===String(latest))return;sessionStorage.setItem(key,String(latest));const u=new URL(location.href);u.search='?v='+latest;location.replace(u.href)}catch{}})();})();
 </script>
 <script>(function(){window.nkReload=function(reason){try{localStorage.setItem('bct-rlReason',JSON.stringify({reason,at:Date.now()}))}catch{}location.reload()};try{window.nkGameOwner=localStorage.getItem('nkSaveOwner')}catch(e){window.nkGameOwner=null}})();</script>
@@ -130,12 +130,12 @@ body:has(#hub:not([hidden])) #gVer{bottom:calc(var(--nk-chat-strip) + 3px)!impor
 .xh-top .xh-list>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 8px;align-items:center}.xh-top .xh-list .bn{min-width:0}.xh-top .xh-list>li>.bs{grid-column:2;margin-left:136px}
 .nk33-ident{display:flex;align-items:center;gap:8px;min-width:0}.nk33-ident>.nk22-id{min-width:0;white-space:normal;overflow-wrap:anywhere}
 
-/* V35: row identity columns stay aligned; points remain on the final line. */
+/* V36: stack name, full realm badge, then points below. */
 .xh-top .xh-list .nk33-ident{align-items:flex-start}
-.xh-top .xh-list .nk33-ident>.nk22-id{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:4px 6px;align-items:start;align-content:start;flex:1;min-width:0}
+.xh-top .xh-list .nk33-ident>.nk22-id{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 6px;align-items:start;align-content:start;flex:1;min-width:0}
 .xh-top .xh-list .nk22-id>b{grid-column:1;grid-row:1;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.45}
-.xh-top .xh-list .nk22-id>.cw-rl:not(.cw-title-text){grid-column:2;grid-row:1;justify-self:start;white-space:nowrap;font-size:11px;line-height:1.45;margin:0;padding:2px 3px;letter-spacing:0}
-.xh-top .xh-list .nk22-id>:not(b):not(.cw-rl),.xh-top .xh-list .nk22-id>.cw-title-text{grid-column:1/-1;grid-row:2;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.xh-top .xh-list .nk22-id>.cw-rl:not(.cw-title-text){grid-column:1;grid-row:2;justify-self:start;white-space:nowrap;font-size:11px;line-height:1.45;margin:0;padding:2px 6px;letter-spacing:0;background:rgba(128,170,190,.10);border-radius:10px}
+.xh-top .xh-list .nk22-id>:not(b):not(.cw-rl),.xh-top .xh-list .nk22-id>.cw-title-text{grid-column:1;grid-row:3;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .xh-top .xh-list>li>.bs{grid-column:2;margin-left:136px;text-align:left;justify-self:stretch;white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.4}
 
 .xh-top .xh-list{margin-left:-12px;margin-right:-12px}
