@@ -2025,3 +2025,66 @@ GitHub web editor chuẩn hóa CRLF thành LF; chuỗi ký tự trang trí gốc
 - 26 isolated hook checks cover cached/direct draws, removal, original previews, no-scope NPCs, image identity, scope restoration after exceptions, per-character portrait routes with/without titles, and one coalesced hub/HUD readiness repaint.
 - Limits: no authenticated gameplay, real chat, Firestore write or Firebase Console access; no physical iPhone performance test. Protected coordinate masks are pixel-checked, but full semantic segmentation of every accessory on every animation frame is not independently established.
 - Integration guide steps for replacing OUTFITS, re-adding scripts/TT pack/FX wrappers and changing run fallback were deliberately skipped: already present or outside this color-only scope. Build label and root version.txt are 47.
+
+
+## 11/12/2026 — Phụ lục v48: LINH THÚ mới, bảo tồn hệ cũ
+
+### Nguồn và phạm vi
+- Gói art: [02. Thú.zip](https://github.com/wiisaymem/nhat-kiem-nop/blob/7888b1f9c89fed1654e2d760cb16222ecceff38e/02.%20Thu%CC%81.zip), commit “Linh thú mới”, 11/12/2026 23:24 giờ Việt Nam. ZIP 525593 byte; ba tệp: HUONG_DAN_TICH_HOP.md (2347 byte), js/linh-thu-10-data.js (4736 byte), js/linh-thu-10.js (708526 byte).
+- Nền v47: main d989735d26115b84b74ae6c49ce8a7989b6ccfb7; blob HTML ec5a6ccb0133534e02a173f9ca81d3e19ed6127b (2624935 byte). Chỉ tích hợp phần pet, nhãn build và mô tả menu pet.
+- Giữ nguyên chat, Firestore rules, định nghĩa/nội dung riêng hai map Thất Tinh Môn và Huyết Ảnh, module ngoại trang và các tính năng v45–v47. Hook combat dùng luồng chung hiện có, không viết lại map hay chat.
+
+### Trước / sau
+|Hạng mục|v47|v48|
+|---|---|---|
+|Danh mục Linh thú|Kim Thiềm và nhóm linh noãn cũ|10 pet mới: 3 r4/Vàng, 4 r5/Đỏ, 3 r6/Hỗn Độn; giữ tên rank chung của game|
+|Code và sở hữu cũ|PETS/NOAN, save.pets, save.petOn|Giữ code/registry/ownership; chỉ lọc UI, admin catalog, kho, preview và cổng spawn; petOn cũ không bị migration xóa|
+|Nhận pet mới|—|Mở sẵn đủ 10 như syncPets của gói; không dựng gacha/tỉ lệ nhận vì gói không có bảng xác suất nhận|
+|Mang theo / cho nghỉ|petClick + persist hiện có|Tái dùng đúng luồng đó, cùng schema pets/petOn; không tạo định dạng save mới|
+|Hình ảnh|sprite/noãn cũ|Mini-atlas art, viền/hào quang, idle/walk/attack; một route vẽ cho mỗi vị trí|
+|Combat|Hiệu ứng cũ|ATK và hỗ trợ theo bảng dưới; trạng thái phụ chỉ tồn tại trong raid, không ghi vào save|
+|Version|HTML/root 47; client version.txt còn40|Cả HTML, root version.txt và client version.txt thành48|
+
+### Tỉ lệ và thông số chuẩn từ gói
+Nguồn chính: js/linh-thu-10-data.js, dòng3–12 (mỗi dòng một pet), và danh sách ở mục4 của HUONG_DAN_TICH_HOP.md. Khi mô tả data khác logic demo, ưu tiên số ghi rõ trong data.
+|Dòng data / key|ATK áp dụng|SP Main áp dụng|
+|---|---|---|
+|3 / thu|Slow18%; đòn145% theo fallback module|May mắn6%|
+|4 / banggiap|Slow25%; xác suất20% đóng băng1s; đòn90% theo module|Hộ thể5% mỗi5s|
+|5 / hoalong|Thiêu đốt3s; tổng đòn145% theo module|Sát thương chủ nhân5%|
+|6 / pcv|Thiêu đốt3s; choáng0.8s; tổng đòn90% theo module|Hồi máu5% mỗi6s|
+|7 / banghoho|Đóng băng1.4s, slow30%; đòn90% theo module|Lướt xa7%|
+|8 / plac|Đòn145%|Lướt8%, may mắn4%|
+|9 / pkq|Choáng1.2s, slow25%; đòn90% theo module|Hộ thể8%|
+|10 / ho|Tổng đòn175%, thiêu đốt4s|Sát thương9%, hồi máu4%|
+|11 / pho|Đóng băng1.8s, slow35%, choáng1s theo module; đòn90% theo module|May mắn10%, hồi máu6%|
+|12 / plong|Tổng đòn200%, choáng1.5s, thiêu đốt3s theo module|Sát thương10%, hộ thể8%, lướt10%|
+- Giữ giá data: 3.2m/3.6m/4m/6.5m/7.5m/8.5m/9.5m/18m/20m/24m; không thu tiền mở khóa vì gói yêu cầu mở sẵn cả10.
+- NK_PET_TICK trong js/linh-thu-10.js cung cấp fallback: 145% nếu atk chứa dmg, 90% trường hợp khác; tầm260, đòn cách2.6s, khởi động1s, tìm lại0.4s, animation0.55s; slow2.5s; chu kỳ SP5s và cap shield35% máu tối đa. Giữ các số này trừ nơi data chỉ định rõ khác (pcv6s, ho175%, plong200%, các duration/slow cụ thể).
+
+### Thích nghi so với hướng dẫn art
+1. Không dùng đoạn xóa PETS/LT_EL/save.pets hay reset petOn. Gộp data vào registry, lọc danh mục bằng nk48Pet; nk48Sync chỉ thêm khóa sở hữu10 pet mới. Refund fox/crane vốn có từ trước giữ nguyên. Quà Kim Thiềm lịch sử vẫn giữ ownership, nhưng không tự trang bị lại pet bị ẩn.
+2. Nhúng data + phần renderer vào một script inline trước main để sẵn data ngay lần render đầu, phù hợp bundle hiện tại. Không thêm script/canvas hay wrapper vẽ chồng lặp; các route raid, thẻ, sân khấu và Động phủ đều return/else đúng một renderer.
+3. Bỏ combat demo global/window.save/__LT_PACK không tồn tại; đặt adapter trong closure game. Dùng P.maxhp, WS().dmg, enemies, hurtE, persist thực tế. Damage cơ sở lấy cùng công thức đòn thường hiện có trước crit. Pet không crit; không áp lại buff DMG chủ nhân lên đòn pet lần thứ hai.
+4. Buff DMG/luck/dash được đọc động theo P.pet, không nhân vĩnh viễn P.atk/crit/dashSpd. Luck đi vào luồng loot balLuck, không giả thành crit. Dash được tính lại ở mỗi lần lướt, không cộng dồn khi đổi pet.
+5. Hồi máu theo % maxhp, clamp maxhp. Hộ thể theo % maxhp và cap35% của module; refresh shieldT5s để tương thích lá chắn có hạn trong game, không cắt lá chắn khác nếu nó đã cao hơn cap pet. pcv dùng đúng6s ở data thay vì5s demo.
+6. Freeze dùng timer stun thực sự của game. Slow có timer/ratio riêng để giữ18/25/30/35%, không dùng slowT cũ vốn cố định50%. Không thay định nghĩa/AI riêng từng map.
+7. Gói không định mức damage DOT bổ sung (demo chỉ gán trường burn không được game đọc). Theo quyền thích nghi của chủ game, đòn có burn gây đúng TỔNG damage của đòn trong duration3/4s, chia tick1s, thay vì vừa hit đủ% vừa tự cộng thêm một% DOT không có trong gói. Đòn không burn gây damage ngay. Những đòn burn chồng thời gian giữ budget riêng, không mất damage hoặc nhân đôi tổng; cùng đi qua hurtE để tuân thủ giáp/khiên/seal/death hiện có. UI nói rõ tổng damage theo thời gian.
+8. Giữ gate cảnh giới Luyện Khí và hành vi mở trang pet có sẵn; không tạo menu/hiệu ứng ngoài yêu cầu. Cập nhật mô tả menu khỏi câu ấp linh noãn cũ.
+
+### Kiểm thử trước merge
+- Cả25 script inline biên dịch; renderer và data gốc cũng biên dịch độc lập.
+- 61 assertion mock: đủ10 pet, tổng damage (kể cả DOT), đúng slow/freeze với RNG0.19, heal/shield hữu hạn, buff gỡ sạch không cộng dồn, sở hữu/tiền/petOn/trường khác của save cũ bảo toàn.
+- Dùng petClick thật trong mock để mang theo/cho nghỉ cả10 pet: 20 lần persist, JSON roundtrip giữ ownership cũ và pets/petOn cùng schema.
+- Atlas đã load; vẽ thử cả10 pet ở trạng thái attack đều trả true trên canvas riêng.
+- Layout DOM pet tại390px:10 thẻ, scrollWidth390, không có overflow ở hero/grid/card/info. Không phải kiểm thử hiệu năng trên iPhone vật lý.
+- Đảo toàn bộ patch neo trên main script khôi phục nguyên văn baseline; các script khác giữ nguyên trừ build label và script art mới. CRLF được giữ khi lưu GitHub. Sau commit đối chiếu lại raw blob; sau merge phải đối chiếu byte bản Pages với main.
+- Không đăng nhập game, không ghi save người chơi thật, không thử chat hoặc sửa rules. Kiểm thử gameplay online/thiết bị thật vẫn cần chủ game xác nhận.
+
+### Checklist iPhone
+1. Mở lại game tới nhãn v48; tài khoản cũ vẫn đủ tiền/đồ/cảnh giới/ngoại trang, không mất pet ownership lịch sử.
+2. Ở Luyện Khí trở lên mở Linh thú trong Động phủ/Sảnh: đúng10 pet mới, không có thẻ pet cũ;390px không tràn ngang, cuộn chọn đủ10.
+3. Lần lượt Mang theo → vào bí cảnh, kiểm tra đi theo/idle/walk/attack; Cho nghỉ → vào lại không còn pet/buff. Đổi pet nhiều lần không cộng dồn.
+4. Test plac145%, ho175% qua4s, plong200% qua3s; kiểm tra slow/freeze/stun và các buff đúng bảng, pcv hồi5% sau6s.
+5. Thoát/mở lại hoặc chuyển thiết bị theo quy trình save cũ: pet mới đã chọn vẫn được giữ; không giảm tiền khi mở sẵn.
+6. Hồi quy ngoại trang v45–47, hai map gốc và chat theo thao tác chơi bình thường; không yêu cầu thay rules. Báo lỗi kèm pet/map/ảnh/nhãn version.
