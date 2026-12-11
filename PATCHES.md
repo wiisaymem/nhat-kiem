@@ -1700,3 +1700,13 @@ Game commit 4c42eabf53a3b1f376218148c9715aa441484945,2605158 byte CRLF, SHA-256 
 - Bump embedded version and root launch link to 35; version.txt is 35 plus LF. Future deploys must update version.txt together with the embedded version.
 - Isolated 390px fixtures checked: no horizontal overflow, aligned single-line full realms, wrapping names, points below, all minis 128x104. Inline script syntax checked. No game login, Firebase Console access, rules or game data changes for V35. Actual iPhone visual/FPS/touch testing not performed.
 - Game commit: 538775db7928188d34968c2db1d540e1a48fedb2. Game bytes: 2610087. SHA-256: ed5f68cae8bf80182ae6096c42fb8c46352300fd384b47de205f7889f389a13c.
+
+
+## V36 - Three-tier Thien Bang rows (2026-12-11)
+
+- Stack each row identity as: character name, full realm pill badge, then smaller points below. Keep badge left edges aligned across all rows.
+- Preserve rank position and the 128x104 mini beside the identity. Keep full realm names and let long player names wrap without truncation. Use a subtle translucent badge background while retaining existing realm colors.
+- Apply the same three-tier layout to the public home rank list. Only scoped CSS and version numbers change; no data, score, ordering, metadata, realtime listener or mini rendering logic changes. V34/V35 protections, sessions, cloud saves, maps, gameplay, 8-frame 12fps FX, viewport gating, LRU cache and zoom protection remain unchanged.
+- Embedded version and root launch link are 36. version.txt is 36 plus LF; update this file with every future deploy.
+- Isolated 390px fixtures: no horizontal overflow, name then full badge then points, badge column aligned, mini 128x104, game row about 144px and home row 125px. Inline script syntax checked. No game login, Firebase Console access, rules change or game data write in V36. Actual iPhone visual, FPS and touch testing not performed.
+- Game commit: 5b980ffe02f352d00e6ebe70701f7d953dce4823. Game bytes: 2610112. SHA-256: a3a9351b8fdf2d59134fc9bed6c1b33963469435cbd961faf3eb51878af368be.
