@@ -238,6 +238,15 @@ body:has(#hub:not([hidden])) #nkChatStrip{left:50%;right:auto;transform:translat
 #hub .hb-wrap:has(#hbWarn:not(:empty)) .hb-guide,#hub .hb-wrap .hb-guide{inset:auto!important;transform:none!important}
 #hub .hb-wrap .hb-dock .hb-cta #hbWarn{inset:auto!important;grid-area:auto / 1 / auto / -1!important}
 }
+
+@media(orientation:portrait) and (max-height:740px){
+#hub .hb-wrap .hb-dock{gap:4px!important;padding-top:4px!important}
+#hub .hb-wrap .hb-dock .hb-cta{gap:6px!important}
+#hub #hbLoad .hb-prep{min-height:28px!important;font-size:12px!important}
+#hub #hbLoad .hb-slot{flex-basis:36px!important;width:36px!important;height:36px!important}
+#hub .hb-wrap .hb-guide{font-size:11px!important;padding:4px 8px!important}
+#hub .hb-dock #hbGo{min-height:44px!important;padding:8px!important}
+}
 </style>
 </head>
 <body>
@@ -3942,4 +3951,4 @@ function pb54Scatter(sp,key,normals){
 </script>
 
 <script src="js/ngoai-trang-langphong.js"></script></body>
-</html>
+  </html>
