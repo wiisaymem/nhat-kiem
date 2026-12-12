@@ -2410,3 +2410,39 @@ PNG phải khớp nguyên byte từ zip, không resize/reencode. Không thêm 2 
 - Quái rải rộng, không cụm cùng loại (tu ngoại lệ sáu lính cùng loại nhưng xa nhau), không đứng đè cổng/NPC/điểm hồi sinh; tìm lại được vùng tương tự.
 - Đánh từng quái xem có kéo cả cụm/giật lag, thử di chuyển quanh nhà và HUD/nút combat; đặc biệt KS đổi tầng, ma/coc đủ ba mạng mở đường, HK/TU/MM boss chính và cổng về.
 - Kiểm icon iPhone v53 giữ nguyên; Firebase vẫn bản cũ chờ chủ game quyết.
+
+### PHỤ LỤC 12/12/2026 — v55: HUD co giãn (ứng viên, CHƯA PHÁT HÀNH)
+
+- Nhánh boba/v55-hud-layout, nền main e7252c3992da2b36285dc394c0b41e0827f7b502 đã xác minh ngay trước tạo nhánh. Chỉ sửa bốn file được phép: index client, hai version.txt (55 + LF), PATCHES.md gốc. Label Game version/current=52 không đổi.
+- Chỉ thêm khối CSS nk55-hud-layout; không sửa bất kỳ script/handler chat, Firestore, cấu trúc save, combat, linh thú, quái v54, icon v53 hoặc màu viền v52. Không đăng nhập game thật, không gửi chat/ghi save/deploy Firebase.
+
+#### Nguyên nhân và quyết định bố cục
+- Quy tắc cũ nâng đáy hub bằng chiều cao chat, trong khi grid/min-height/padding còn dành chỗ dư; chat nằm dưới HUD. Bỏ phần nâng đáy và min-height dư; dành 46px cuối vùng cuộn cho dòng chat 42px; HUD 78px cộng safe-area đáy. Chat fixed nằm ngay trên HUD, bỏ padding safe-area lặp lại trong chat. Không đổi thứ tự/handler DOM.
+- HUD giới hạn 640px, căn giữa ở màn rộng; vùng nội dung/chat giới hạn 1100px. Không phóng năm nút ra hết bề rộng PC. Giữ màu, icon và cơ chế ẩn sẵn có.
+- Portrait: grid với hero min150px, khoảng hàng4px, dock margin4px 12px 0, padding-top8px/gap8px. Hero bám cuối vùng cảnh; khung canvas cao clamp(88px,100dvh - 560px - safe-bottom,180px), rộng bằng 1.5 lần chiều cao, không quá bề rộng sẵn có.
+- Landscape: hai cột hero bên trái, guide/dock bên phải, header chung cao46px; rows 46px/1fr/auto, gap8px 16px, padding8px/safe-side tối thiểu16px/46px; cap --s=1px để tránh scale thô. Khung hero cao clamp(96px,100dvh - 250px,240px), aspect3/2. Loadout wrap, slot36px; map và Go chung hàng, cảnh báo hàng riêng; Go min44px. Reset inset cũ có specificity cao cho guide/cảnh báo để không nhảy ngược lên.
+- Breakpoint thứ ba: portrait và max-height740px: gap dock4px, padding-top4px, gap CTA6px, prep min28px/font12px, slot36px, guide font11px/padding4px 8px, Go min44px/padding8px. Mục đích vừa màn thấp có safe-bottom34px, không thu nhỏ toàn bộ HUD.
+- Canvas CSS object-fit:contain, giữ backing-size/draw scale đồng nhất trong hubFit; không sửa JS vẽ. drawScene tính đường đất theo hbHero.top + height*0.86, và đảo cảnh cũng đo canvas hero: thay bố cục sẽ kéo nền theo hình học mới, không đổi camera/combat. Đánh giá sprite thực vẫn còn chờ.
+- Panel Kênh thế giới hiện qua openPage(worldchat), không phải overlay riêng; chỉ thêm margin-top:auto và animation dịch từ dưới lên24px trong .cw-p, tắt animation khi prefers-reduced-motion. Không đổi logic mở/gửi/nhận/kết cấu tin.
+- Ngoại lệ màn khác: nk51Hud thuộc hub, có luật ẩn khi hub hidden, sb-fly, mapSel/chSel mở. CSS bố cục giới hạn #hub; riêng animation giới hạn lobby.v-worldchat. Chưa chạy hành trình map/phó bản thật; không khẳng định hồi quy gameplay đã đạt.
+
+#### Bằng chứng và giới hạn kiểm thử Chromium
+Fixture cô lập dùng HTML/CSS thật, body touch sbOn, nội dung giả gồm guide dài, cảnh báo dài, prep và4 slot; không chạy script game. Hình học đo tại sáu viewport:
+| Viewport | HUD top..bottom | Chat top..bottom | Gap cảnh báo-chat | Canvas hero |
+|---|---|---|---|---|
+|390x844|766..844|724..766|8px|270x180|
+|390x667|589..667|547..589|8px|160.5x107|
+|844x390|312..390|270..312|4px|210x140|
+|1366x768|690..768|648..690|4px|360x240|
+|1440x900|822..900|780..822|4px|360x240|
+|1920x1080|1002..1080|960..1002|4px|360x240|
+- Cả sáu không overflow vùng wrap trong fixture; năm tâm nút menu hit-test không bị che. Click giả nhận đủ năm đích, KHÔNG phải xác minh handler game thật.
+- Giả lập env safe-bottom34px: 390x844 HUD732..844/chat690..732, 390x667 HUD555..667/chat513..555, gap8px. Ngang844x390 thêm safe-side44px: HUD278..390/chat236..278, gap4px. Tất cả không overflow; năm tâm nút hit-test đạt. Đây là thay giá trị env trong CSS thử, không phải đo thiết bị iPhone.
+- Hub hidden cho HUD/chat display:none. Chưa chạy động màn map/chọn map/chọn nhân vật/sb-fly. Chưa xác minh mọi độ phân giải/chuỗi nội dung khác; giữ vùng cuộn fallback cho trường hợp vượt chỗ.
+- 25 script inline biên dịch new Function thành công, nội dung từng script nguyên byte so v54. SHA-256 index ứng viên: bc01313926902fb57e6a70279f424d2e217e8f7314aebb398fc9839ee03ba30f. Đảo khối CSS và bỏ hai dấu cách trước thẻ đóng html (artifact editor, không đổi script) trả chính xác byte nền, SHA-256 bb83bbffc98bca59f25deb7dfae54c798d822b486e9609fe2b5805bb5808fd36. CRLF của index được giữ.
+- GIỚI HẠN CHẶN KẾT LUẬN ĐẠT: preview phone Chromium báo pointer:coarse=false; class touch chỉ là fixture. Không phải Safari iPhone. Không chạy renderer sprite/asset/font thật hoặc handler menu/chat thật; chưa xác minh nhân vật nhìn tự nhiên, toàn bộ nút phụ/scene không che nhau, panel chat mở thật hay hồi quy map/phó bản. Screenshot iframe hiện đen nên chỉ có số đo DOM, không coi là render visual đã đạt. Không được trình bày đây là phát hành hoặc đủ kiểm thử bắt buộc.
+
+#### Trước và sau duyệt
+- Cần hoàn tất phần coarse-pointer/visual/runtime còn thiếu trước khi đánh dấu sẵn sàng. PR ghi mọi giới hạn; không squash merge khi chưa có thẻ duyệt của chủ game.
+- Sau merge mới kiểm Pages build success, so từng byte/SHA-256 bốn file live với squash commit. Chưa làm/chưa có squash commit ở thời điểm ghi phụ lục.
+- Checklist iPhone dự kiến: mở Safari dọc và thu/mở thanh địa chỉ; HUD sát safe-area, chat trên HUD, cảnh báo cách4-8px; mở/đóng chat và bàn phím không gửi tin; thử5 nút; nhìn sprite không méo/che, chân khớp đường đất; xoay ngang hai chiều kiểm notch/home indicator; vào/ra map và phó bản đảm bảo HUD sảnh ẩn/hiện đúng; PC thử1366x768 và1920x1080, HUD không tràn rộng; kiểm hai version.txt=55 còn nhãn trong game v52. Chưa đánh dấu các mục này hoàn tất.
