@@ -2198,3 +2198,31 @@ Nguồn chính: js/linh-thu-10-data.js, dòng3–12 (mỗi dòng một pet), và
 4. Thiên Bảng: dòng có dữ liệu petOn hiện đúng thú tĩnh bên nhân vật; dòng cũ thiếu dữ liệu không có thú giả. Cuộn lên/xuống, đóng/mở bảng không chớp/lặp hoạt ảnh thú, nhân vật và ngoại trang mini vẫn bình thường.
 5. Sau đồng bộ và tải lại bảng, xuất trận/cho nghỉ phản ánh đúng; nếu metadata thú lỗi, điểm/tên/ngoại trang vẫn đồng bộ. Không dùng thao tác ghi thử rules lên tài khoản khác.
 6. Màn390px: bục và dòng117px không tràn, chạm/mở bảng vẫn được, Sảnh không che khung chat. Kiểm tra lại3tab trứng/thú/cửa hàng v49 không đổi.
+
+
+## v51 — HUD Sảnh chính, ẩn liên hệ và chuẩn hóa domain (2026-12-12)
+
+- Base: main 5bb77dbee2a4e625ec1b751b65a3699bfe391c4b (v50). Branch: boba/v51-hud-hide-contact.
+- Client: thêm HUD 5 ô theo thứ tự Đột phá / Ngoại trang / Linh thú / Nhiệm vụ / Luyện đan. Tái sử dụng class sbp-i (khung Hành trang) và asset hub_realm / ui_a8 / hub_pets / hub_quest / ui_ding; canvas 32px, chữ 10px để fit 390px. Không vẽ icon mới. data-go dùng handler hubGo cũ, không sửa module chức năng.
+- Các mục menu cũ giữ nguyên code và ẩn bằng CSS nk51-lobby-hud. HUD là con #hub, ẩn khi hub hidden, mở menu đảo, chọn map/nhân vật; không hiện phó bản.
+- Tự quyết định: dành riêng hàng HUD 78px cuối hub bằng flex, vùng hb-wrap cuộn độc lập phía trên; không đặt đè chat hay dock nhập bí cảnh. Giữ nguyên CSS/mã chat.
+- Ẩn reversible #hbCom và link nhóm Zalo bằng CSS (giữ link/handler).
+- File ngoài 4 file chuẩn: root index.html — thêm style nk51-hide-contact ẩn #t2/#p2 và link nhóm, giữ markup và handler; đổi footer © 2026 Nguyễn Hoài Huy thành © 2026 Team Tiên Giới. Client không có dòng bản quyền Nguyễn Hoài Huy tương ứng. Không sửa thông báo bản quyền nguồn/asset khác. Trang chủ hiện chỉ có tab Hướng dẫn/Liên hệ; không tạo hay xóa tab Sự kiện.
+- Whitelist trong client, trước: `WLH.includes(h)||h==="wiisaymem.github.io"`; sau: `WLH.includes(h)||h==="wiisaymem.github.io"||h==="tienkiem.web.app"||h==="tienkiem.firebaseapp.com"`. Giữ nguyên toàn bộ domain/regex cũ và điều kiện HTTPS.
+- Hai version.txt là 51 + LF; nhãn current client = 51.
+
+### Kiểm chứng trước merge
+- 25 script inline executable client biên dịch bằng new Function, không chạy game thật.
+- Client blob nhánh 3c9c7bebbf570626abae584e09a01a83869e0fa3 bằng chính xác patch dự kiến. Đảo 4 phép thay trả nguyên byte UTF-8 v50 (CRLF giữ nguyên): SHA-256 v50 099043b7172f0cd75ba9d55a0bffa6ec57d4a00c3d90d5f21f1dda71c99e0e6f.
+- SHA-256 client v51: 58249751df347e69cfcaf7f394538d81e9b3e4e01f4fda8cbca164768d2a02e2. Sau merge phải kiểm live khớp byte với blob này; dòng này không khẳng định đã deploy.
+- Mock hubGo cũ: realm→realm, nt→nt, pets→shop/pets, daily→deploy/daily, lc→lc.
+- Harness DOM/CSS tách toàn bộ script game và chặn network, viewport 390×844: 5 ô ~71.6px; hàng HUD y724..802; chat y802..844; vùng cuộn y0..724, nút nhập bí cảnh y606..654 với nội dung chuẩn bị/cảnh báo mô phỏng; scrollWidth=390. HUD hidden khi hub hidden; nút Zalo display none. Không dùng tài khoản thật, không ghi save/Firestore, không gửi chat. Đây là mock hình học, không thay thế kiểm Safari thật / luồng game có dữ liệu.
+- Không đụng chat, Firestore rules, save schema, nhat-kiem-dc819, 2 map gốc, code ngoại trang v45–47, combat v48–49, linh thú v49–50.
+
+### Checklist iPhone Safari sau phát hành
+- Reload v51; đủ 5 ô một hàng, icon cũ, bấm mở đúng 5 chức năng (giữ khóa cảnh giới cũ).
+- Cuộn dock/bảng chuẩn bị, nút bí cảnh và chat vẫn dùng được, không chồng HUD; thử xoay ngang/dọc, thanh địa chỉ và safe-area.
+- Rời Sảnh vào phó bản: HUD biến mất; quay lại hiện đúng.
+- Zalo và tab/phần Liên hệ biến mất; Hướng dẫn/các nội dung khác giữ nguyên; footer Team Tiên Giới.
+- GitHub Pages chạy bản v51. Hai hostname Firebase được whitelist từ repo; không tự deploy Firebase trong thay đổi này, kiểm sau khi deploy đúng artifact v51.
+- Trước squash merge phải có approval của chủ game. Sau merge kiểm Pages Actions success và live từng byte/SHA-256; không test tài khoản thật.
