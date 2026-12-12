@@ -2365,3 +2365,48 @@ PNG phải khớp nguyên byte từ zip, không resize/reencode. Không thêm 2 
 ### Phát hành và checklist iPhone
 - Chờ THẺ APPROVAL trước squash merge; sau merge phải kiểm Pages build success và tải live HTTP 200 cache-bust, so từng byte/SHA-256 toàn bộ 7 file đã đổi với squash commit thực tế (không dùng checksum nhánh thay cho live).
 - Trên iPhone: xóa icon cũ khỏi Màn hình chính vì iOS cache icon dai; mở đúng game bằng Safari; Chia sẻ → Thêm vào Màn hình chính; kiểm kiếm tre xanh, mây và chữ TIÊN KIẾM / ONLINE; mở từ icon và xác nhận vào đúng game. Trang chủ dùng icon tương tự nhưng vẫn mở trang chủ, không đổi đường dẫn hay hành vi.
+
+
+## Phụ lục v54 — quái thường lớn hơn và phân bố rải rộng (2026-12-12)
+
+### Phạm vi / quyết định đã được chủ game duyệt bổ sung
+- Nền sau PR #13 (icon v53): main 783aeb45b3765051334ed39a5b9ab33e8804fdb8. Không sửa icon.
+- Kiểm tra nguồn cho thấy cơ cấu ban đầu KHÔNG phải 6/2/1: tram 30, dam 40, ma 59, coc 42, ks 130, hk 80, tu 90, mm 103 tác thể trước nhiệm vụ. Đã dừng hỏi; chủ game chọn B: chuẩn hóa lần sinh ban đầu thành 6 thường / 2 tinh anh / 1 boss; giữ boss chính, bỏ boss phụ và tu sĩ, sửa tối thiểu cổng/nhiệm vụ tương ứng. Quái triệu hồi sau đó vẫn theo logic cũ nên tổng số trong trận có thể tăng.
+- Các map không có sẵn hai tinh anh bản địa (ma/coc/hk/mm): chủ game đồng ý lấy hai quái có maxhp cao nhất, hòa thì dmg cao nhất, làm nhóm tinh anh bảo toàn; KHÔNG gắn type/flag mới hoặc tăng chỉ số/scale. Map tu được đồng ý ngoại lệ sáu lính cùng loại rải xa, không biến hổ tinh anh thành quái thường.
+
+### Hai thay đổi chính và các lựa chọn triển khai
+1. Chỉ sáu quái thường được đánh dấu trong WeakSet được đổi kích thước render. Tất cả nhóm thường tram/dam/ma/coc/ks/hk/tu/mm chọn cùng hệ số **1.10 lần chiều cao thân sprite nhân vật hiện tại**. Đo alpha >16 của hình thân qua chính drawChar, nhân PLAYER_SCALE=.82; cache chuẩn nhân vật một giây thời gian game. Chưa tải ảnh thì dùng chuẩn dự phòng 20*PX*.82. Không đo tên, vũ khí hay hào quang. Hàn Lập trong sandbox đầy đủ tài nguyên: 44.03–46.47 world px theo frame, đích 48.43–51.12. Đây không phải hệ số cố định so với kích thước cũ từng loài.
+2. Scale PB52 dựa chiều cao opaque idle lớn nhất của mẫu; nhánh art NK30 dùng chiều cao opaque idle. Chỉ nhóm thường bỏ trần hiển thị 52 cũ để đạt chuẩn trên; tinh anh/boss vẫn biểu thức scale cũ. Các mẫu, tên, type/QT key, màu viền v52 và thuật toán silhouette 1px bốn hướng giữ nguyên. Cache mask vẫn 64 entry / 524288 pixel; metric chiều cao riêng là WeakMap lưu số, không tăng ngân sách mask.
+3. Chọn sáu cá thể đang tồn tại theo vòng qua từng loại (ưu tiên giữ các mẫu v52 đã được chuẩn bị tên/art trước khi lọc). Giữ hai tinh anh bản địa đầu tiên khi có; nếu thiếu dùng quy tắc maxhp/dmg nêu trên. Giữ boss theo king / boss chính KS, MM / boss đầu tiên; tên lần lượt: Vạn Độc Giao Vương, Huyết Liễu Mẫu Thụ, Huyền Âm lão tổ, Huyết Viêm Cổ Ma, Ma Tổ phân thân, Hư Không Thú Vương, Dị Tộc Thống Lĩnh, Thụ Hoàng Ngàn Năm. Vị trí/chỉ số hai tinh anh và boss được giữ nguyên theo cùng lượt sinh map.
+4. Chọn bố trí có anchor và tie-break seed cục bộ theo tên map, không reseed bộ sinh map/loot gốc. Anchor thường (đơn vị tile): (10,12),(30,12),(50,12),(50,46),(30,46),(10,46); KS: (12,50),(48,50),(12,30),(48,30),(12,10),(48,10), hai thường mỗi tầng. Vì bộ sinh hình học gốc vẫn ngẫu nhiên, tọa độ tuyệt đối có thể dịch khi vào lại nếu chướng ngại đổi; ưu tiên vùng tìm lại ổn định, không hứa cùng một tọa độ qua mọi lần vào.
+5. Lọc điểm bằng tileReach (cho phép cửa có thể mở), hitsWall bán kính32; quái thường cách nhau ít nhất12 tile=576 world px, cách điểm xuất phát/cổng/teleport/cửa nhà/vùng cơ chế ít nhất4 tile=192, cách boss/tinh anh8 tile=384, cách rương1.5 tile=72. COC ở ngoại cốc, giữ riêng cơ chế mở nội cốc. Dự phòng cả vị trí teleport sẽ sinh sau khi hạ boss tại KS/HK/TU/COC. Không tìm được vị trí an toàn thì báo lỗi, không đặt chồng tường làm fallback. Duyệt tối đa720 hoán vị sáu cá thể để tối đa hóa khoảng cách các cá thể cùng loại; tu không có loại thường khác để trộn.
+6. Lọc thêm rương khóa theo boss đã bỏ để không để rương không thể mở; không sửa hàm loot. Nhiệm vụ camp dùng hai quái thường có sẵn gần nhất thay vì sinh thêm quái, NPC con tin giữ nguyên và tránh thường trong4 tile bằng tái rải. Không sửa combat/AI; cờ camp vốn không được AI đọc.
+7. Thay điều kiện đếm boss KS/HK/TU và câu hướng dẫn từ 3/4/3 xuống một boss chính. Sau khi bỏ tu sĩ, yêu cầu ba mạng của ma/coc đếm ba quái thay vì ba tu sĩ, sửa guard endRaid ma tương ứng. Vẫn giữ hai phù mỗi Trấn Ma quan KS, ba hài cốt COC và các cơ chế/nhiệm vụ khác.
+
+### Kiểm thử và giới hạn
+- Nguồn index cuối của nhánh tại fe15f96d70daf3c90a7ff428f09892332f237ec6: 3315251 byte, SHA-256 bb83bbffc98bca59f25deb7dfae54c798d822b486e9609fe2b5805bb5808fd36. Biên dịch bằng new Function toàn bộ **25 script inline** lấy bằng DOMParser: đạt.
+- Đảo 18 phép thay thế trên chính raw index đã commit khôi phục nguyên chuỗi/CRLF và byte bản nền 3308649 byte; SHA-256 nền 72288d8abe6ba34a488aa21a7eaa4a96e248d1e58957ba0b7c187975809f2615. Không có rewrite toàn file sang LF; editor hiển thị LF nhưng raw GitHub vẫn CRLF.
+- Audit cùng lượt genMap trước/sau, hai lần/map, rồi genMissions: tám map đều 6/2/1; mọi trường primitive của cá thể được giữ nguyên (trừ tọa độ/home/wander quái thường và metadata camp), grid không đổi, boss/tinh anh không đổi vị trí; không thường đè tường bán kính32. Khoảng cách thường nhỏ nhất đo được theo thứ tự tram/dam/ma/coc/ks/hk/tu/mm: 864 / 678.8 / 668.6 / 768 / 673.7 / 960 / 913.3 / 875.9 world px. Đây là lấy mẫu, không chứng minh mọi hình học ngẫu nhiên. Không dùng so sánh hai lần gen độc lập vì generator gốc có trạng thái mutable.
+- Sandbox 390px, giả lập coarse pointer, art tải từ Pages công khai, localStorage chỉ trong bộ nhớ và chặn request ngoài GET asset công khai. Không đăng nhập game, không ghi save hoặc chat. Đã xem các map và các sprite đại diện, viền màu còn theo map; HUD/nút combat không sửa và cảnh kiểm tra không bị sprite che. Đây là Chromium sandbox, KHÔNG phải xác nhận Safari iPhone thật.
+- Benchmark render sáu thường/frame, 3 lô x60 frame, luân phiên telegraph/hit và thời gian animation; cùng cá thể/tài nguyên, tắt riêng WeakSet scale để đo baseline scale cũ. Atlas sẵn sàng cả8 map. Số dưới là ms CPU trung bình/frame của drawEnemy sáu cá thể, KHÔNG phải toàn bộ game/frame hay đo AI/combat thực. Đã loại các lượt đo khi asset chưa tải. Không so trực tiếp với số v52 0.83–1.78ms khác harness/máy.
+
+|Map|Baseline 3 lô (ms)|v54 3 lô (ms)|
+|---|---|---|
+|tram|.175 / .112 / .100|.122 / .105 / .098|
+|dam|.140 / .083 / .095|.085 / .087 / .092|
+|ma|.188 / .115 / .137|.133 / .132 / .127|
+|coc|.142 / .088 / .108|.092 / .105 / .088|
+|ks|.153 / .107 / .093|.102 / .088 / .620|
+|hk|.277 / .222 / .217|.248 / .260 / .262|
+|tu|.327 / .288 / .290|.267 / .265 / .277|
+|mm|.257 / .277 / .243|.253 / .247 / .248|
+
+- Có spike KS .620ms trong một lô; không diễn giải là cam kết FPS iPhone. Lượt stress mask riêng trước đó với walk/attack/hit ở bốn map v52 đầu đạt58 entry, cao nhất238506 pixel; lượt idle đủ8 map cao nhất38 entry /339432 pixel. Ngân sách cache gốc được giữ cứng; chưa phải phép đo mọi animation/mọi nhân vật.
+- Giữ nguyên nhãn Game version current=52. Chỉ hai version.txt (root và client) chính xác 54 + LF. Chỉ sửa bốn file: client/index.html, hai version.txt và nối phụ lục PATCHES.md này. Không sửa chat, Firestore/rules/save, module combat/pet/HUD, nhat-kiem-dc819, art/tên/màu v52 hoặc icon v53. Không deploy Firebase.
+- Chỉ được squash merge sau THẺ APPROVAL; sau đó cần kiểm Pages build success và đối chiếu byte/SHA-256 bốn file live với squash commit. Phụ lục này ghi kiểm tra trước merge, KHÔNG tự xác nhận live đã phát hành.
+
+### Checklist iPhone sau phát hành
+- Vào đủ tram/dam/ma/coc/ks/hk/tu/mm: thân sáu quái thường nhỉnh hơn nhân vật khoảng10%, viền không vỡ; pet/tinh anh/boss giữ kích thước cũ.
+- Quái rải rộng, không cụm cùng loại (tu ngoại lệ sáu lính cùng loại nhưng xa nhau), không đứng đè cổng/NPC/điểm hồi sinh; tìm lại được vùng tương tự.
+- Đánh từng quái xem có kéo cả cụm/giật lag, thử di chuyển quanh nhà và HUD/nút combat; đặc biệt KS đổi tầng, ma/coc đủ ba mạng mở đường, HK/TU/MM boss chính và cổng về.
+- Kiểm icon iPhone v53 giữ nguyên; Firebase vẫn bản cũ chờ chủ game quyết.
