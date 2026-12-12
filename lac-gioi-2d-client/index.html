@@ -3854,7 +3854,7 @@ function pb54Pick(pool,n){const buckets=new Map();for(const e of pool){const k=p
 function pb54Scatter(sp,key,normals){
  const reach=tileReach(Math.floor(sp.x/T),Math.floor(sp.y/T),true),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const portals=[sp,...exs,...trafos,...(PN?.nodes||[]),...(KSD?.gates||[]),...(KSD?.pure||[]),...(HKD?.pillars||[]),...(HKD?.rifts||[]),...(MMD?.zones||[])];
- if(CC?.gate)portals.push(CC.gate.inn,CC.gate.out);if(HKD?.node)portals.push(HKD.node);if(MMD?.exit)portals.push(MMD.exit);
+ if(CC?.gate)portals.push(CC.gate.inn,CC.gate.out);if(HKD?.node)portals.push(HKD.node,{x:HKD.node.x,y:HKD.node.y+170});if(key==='tu')portals.push({x:30.5*T,y:32.5*T});if(key==='ks'&&KSD?.altar)portals.push({x:KSD.altar.x,y:KSD.altar.y+170});if(key==='coc'&&CC?.boss)portals.push({x:CC.boss.homeX,y:CC.boss.homeY+170});if(MMD?.exit)portals.push(MMD.exit);
  for(const h of houses)for(const [x,y]of h.doors||[])portals.push({x:(x+.5)*T,y:(y+.5)*T});
  const fixed=enemies.filter(e=>!normals.includes(e)),candidates=[];
  for(let y=2;y<MH-2;y++)for(let x=2;x<MW-2;x++){const p={x:(x+.5)*T,y:(y+.5)*T};if(!reach[idx(x,y)]||hitsWall(p.x,p.y,32)||key==='coc'&&ccIn(p.x,p.y)||portals.some(q=>q&&dist(p,q)<T*4)||conts.some(q=>dist(p,q)<T*1.5)||fixed.some(q=>dist(p,q)<T*8))continue;candidates.push(p)}
