@@ -2418,3 +2418,15 @@ PNG phải khớp nguyên byte từ zip, không resize/reencode. Không thêm 2 
 - Giữ nguyên art/renderer hiện có, phẩm chất r6, luồng xác nhận mua hai lần, trừ tiền, lưu quyền sở hữu và mặc ngoại trang. Không thay cấu trúc save.
 - Chỉ bỏ chặn r6 trong giao diện shop và bộ xử lý mua; không sửa chat, Firestore/rules, combat, linh thú, v52/v53/v54 hay HUD v55. Game version current=52 giữ nguyên.
 - Hai version.txt = 56. Chưa gửi thông báo hộp thư; cần phê duyệt riêng sau khi live.
+
+
+## v57 — 12/12/2026 — Thông báo chung trong hộp thư
+
+- Thêm thông báo chỉ đọc, tự mở toàn bộ nội dung trong hộp thư cho mọi người chơi, kể cả `LGS.on=false` / không có `LG.tok`. Không có quà hoặc nút nhận.
+- ID cố định: `tk-public-v56-chaos-wings-20261212`; không đưa vào `THU.list`, không thay đổi số thư/quà legacy. Không lưu trạng thái đã đọc: nội dung luôn hiện mỗi lần mở, không ghi localStorage/save/Firestore.
+- Ngày hiển thị cố định `12/12/2026 · 20:27 (GMT+7)`, ISO `2026-12-12T20:27:26+07:00`: thời điểm squash phát hành v56 (`0ad5880`), không phải giờ máy người chơi hoặc ngày phát hành v57.
+- Tái sử dụng `#thuOv`, `.th-det`, `.th-tt` và nút đóng có sẵn. Khi legacy tắt chỉ hiện thông báo chung; chỉ gọi luồng fetch cũ khi `thuOn()` đúng. Giữ nguyên byte `THU.list`, `thuFetch`, `thuClaim` và các handler chọn/nhận/đóng cũ. Không thêm listener/icon/HUD.
+- Nội dung: **Đã mở bán 3 cánh Hỗn Độn**. Đã mở bán 3 ngoại trang cánh Hỗn Độn: Lôi Độn Hàn Lập Y, Kim Sí Đại Bàng Bào và Hỗn Độn Chí Tôn Bào. Giá 50.000.000 linh thạch mỗi bộ. Đạo hữu có thể mua tại shop Ngoại trang.
+- Hai `version.txt` = `57\n`; nhãn Game version giữ `current=52`. Chỉ sửa bốn file cho phép; phụ lục này append-only. Không thay chat, rules, cấu trúc save, chiến đấu, linh thú, v54, v53, v52 hoặc hệ mua v56; không đụng PR #15 / nhánh v55.
+- Kiểm kỹ thuật trước commit: 25 script inline biên dịch, CRLF nguyên vẹn (không LF lẻ), đảo bốn thay thế trả lại nguyên byte index gốc. Harness DOM dùng chính hàm hộp thư + CSS gốc ở khung 390px: legacy tắt/không token, mở/đóng/mở lại không trùng, không nút nhận và 0 lời gọi API. Đây không phải test Safari iPhone thật hoặc tài khoản game thật.
+- Sau thẻ duyệt: squash merge, kiểm Pages thành công và đối chiếu SHA-256 live với squash commit.
