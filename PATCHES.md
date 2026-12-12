@@ -2410,3 +2410,11 @@ PNG phải khớp nguyên byte từ zip, không resize/reencode. Không thêm 2 
 - Quái rải rộng, không cụm cùng loại (tu ngoại lệ sáu lính cùng loại nhưng xa nhau), không đứng đè cổng/NPC/điểm hồi sinh; tìm lại được vùng tương tự.
 - Đánh từng quái xem có kéo cả cụm/giật lag, thử di chuyển quanh nhà và HUD/nút combat; đặc biệt KS đổi tầng, ma/coc đủ ba mạng mở đường, HK/TU/MM boss chính và cổng về.
 - Kiểm icon iPhone v53 giữ nguyên; Firebase vẫn bản cũ chờ chủ game quyết.
+
+
+## v56 — Mở bán ba ngoại trang cánh Hỗn Độn
+
+- Mở bán Lôi Độn Hàn Lập Y (phuonghoang), Kim Sí Đại Bàng Bào (daibang), Hỗn Độn Chí Tôn Bào (hondon) cho mọi người chơi: 50.000.000 linh thạch/bộ.
+- Giữ nguyên art/renderer hiện có, phẩm chất r6, luồng xác nhận mua hai lần, trừ tiền, lưu quyền sở hữu và mặc ngoại trang. Không thay cấu trúc save.
+- Chỉ bỏ chặn r6 trong giao diện shop và bộ xử lý mua; không sửa chat, Firestore/rules, combat, linh thú, v52/v53/v54 hay HUD v55. Game version current=52 giữ nguyên.
+- Hai version.txt = 56. Chưa gửi thông báo hộp thư; cần phê duyệt riêng sau khi live.
