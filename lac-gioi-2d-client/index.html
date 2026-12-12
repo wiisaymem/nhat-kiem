@@ -189,6 +189,56 @@ body:has(#hub:not([hidden])) #gVer{bottom:calc(var(--nk-chat-strip) + 3px)!impor
 #sbPan [data-sbk="realm"],#sbPan [data-sbk="nt"],#sbPan [data-sbk="pets"],#sbPan [data-sbk="daily"],#sbPan [data-sbk="lc"],#hub .hb-tile[data-go="realm"],#hub .hb-tile[data-go="nt"],#hub .hb-tile[data-go="pets"],#hub .hb-tile[data-go="daily"],#hub .hb-tile[data-go="lc"]{display:none!important}
 #hub .hb-top button#hbCom.hb-ico,a[href*="zalo.me/g/w17akir699v4cqa9pwdg"]{display:none!important}
 </style>
+<style id="nk55-hud-layout">
+/* V55 presentation only: keep chat handlers, canvas drawing and other screens intact. */
+#hub:not([hidden]){bottom:0!important;padding-bottom:0!important}
+#hub{--nk55-footer:calc(var(--nk51-hud-height) + env(safe-area-inset-bottom,0px));--nk-chat-strip:42px}
+#hub .hb-wrap{min-height:0!important;padding-bottom:46px!important}
+#nk51Hud{flex-basis:var(--nk55-footer);height:var(--nk55-footer);padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+body:has(#hub:not([hidden])) #nkChatStrip{bottom:calc(78px + env(safe-area-inset-bottom,0px));height:42px;padding-bottom:0}
+@media(orientation:portrait){
+#hub .hb-wrap{grid-template-rows:auto auto minmax(190px,1fr) auto auto auto!important;align-content:start;row-gap:4px!important}
+#hub .hb-dock{margin:4px 12px 0!important;padding:8px 0 0!important;gap:8px!important}
+#hub .hb-hero{justify-content:flex-end!important}
+#hub .hb-herow{flex:0 0 auto!important;width:min(100%,270px)!important;height:180px!important;max-height:none!important;align-self:center}
+#hub .hb-herow #hbHero{display:block;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:contain}
+}
+#lobby.v-worldchat .pane[data-pane=worldchat]{position:relative}
+#lobby.v-worldchat .cw-p{margin-top:auto;animation:nk55ChatUp .22s ease-out}
+@keyframes nk55ChatUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#lobby.v-worldchat .cw-p{animation:none}}
+
+/* Landscape keeps two compact columns; desktop shares a bounded 1100px stage. */
+#nk51Hud{width:min(100%,640px);align-self:center}
+body:has(#hub:not([hidden])) #nkChatStrip{left:50%;right:auto;transform:translateX(-50%);max-width:1100px}
+@media(orientation:landscape){
+#hub .hb-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:46px minmax(0,1fr) auto!important;grid-template-areas:"top top" "hero guide" "hero dock"!important;gap:8px 16px!important;width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:8px max(16px,env(safe-area-inset-right,0px)) 46px max(16px,env(safe-area-inset-left,0px))!important;--s:1px}
+#hub .hb-wrap>*,#hub .hb-dock>*,#hub .hb-cta>*{position:relative!important;inset:auto!important}
+#hub .hb-wrap .hb-top{grid-area:top;width:100%!important;height:46px!important}
+#hub .hb-wrap .hb-hero{grid-area:hero;display:flex!important;justify-content:flex-end!important;gap:2px!important;min-height:0}
+#hub .hb-wrap .hb-herow{flex:0 0 auto!important;height:clamp(96px,calc(100dvh - 250px),240px)!important;width:auto!important;aspect-ratio:3/2;max-width:100%!important;max-height:none!important;align-self:center}
+#hub .hb-wrap #hbHero{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain}
+#hub .hb-wrap .hb-guide{grid-area:guide;position:relative!important;inset:auto!important;width:auto!important;margin:0!important;align-self:end;padding:5px 8px!important}
+#hub .hb-wrap .hb-dock{grid-area:dock!important;display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;gap:6px!important;border:0!important}
+#hub .hb-dock #hbLoad{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;width:100%!important;height:auto!important;margin:0!important;padding:0!important;gap:4px!important;border:0!important}
+#hub #hbLoad .hb-prep{flex:1 1 auto!important;width:auto!important;min-height:36px!important;padding:0!important}
+#hub #hbLoad .hb-slot{flex:0 0 36px!important;width:36px!important;height:36px!important}
+#hub .hb-dock .hb-cta{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;width:100%!important;gap:6px!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#hub .hb-dock .hb-map{display:flex!important;width:auto!important;min-width:0!important;min-height:44px!important;padding:0!important}
+#hub .hb-dock .hb-map .t{min-width:0}
+#hub .hb-dock .hb-map .t b{font-size:13px!important}
+#hub .hb-dock .hb-map canvas{width:48px!important;height:30px!important}
+#hub .hb-dock .hb-row{display:flex!important;margin:0!important}
+#hub .hb-dock .hb-mode{display:none!important}
+#hub .hb-dock #hbGo{width:auto!important;min-width:100px!important;min-height:44px!important;height:auto!important;padding:6px 10px!important;font-size:14px!important}
+#hub .hb-dock .hb-cta #hbWarn{grid-column:1/-1!important;width:100%!important;height:auto!important;top:auto!important;margin:0!important;padding:0!important;white-space:normal!important;line-height:1.4!important;font-size:12px!important;background:none!important}
+}
+
+@media(orientation:landscape){
+#hub .hb-wrap:has(#hbWarn:not(:empty)) .hb-guide,#hub .hb-wrap .hb-guide{inset:auto!important;transform:none!important}
+#hub .hb-wrap .hb-dock .hb-cta #hbWarn{inset:auto!important;grid-area:auto / 1 / auto / -1!important}
+}
+</style>
 </head>
 <body>
 
@@ -3892,4 +3942,4 @@ function pb54Scatter(sp,key,normals){
 </script>
 
 <script src="js/ngoai-trang-langphong.js"></script></body>
-</html>
+</html
