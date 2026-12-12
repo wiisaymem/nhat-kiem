@@ -2330,3 +2330,38 @@ PNG phải khớp nguyên byte từ zip, không resize/reencode. Không thêm 2 
 - Chạy/đứng/đánh/trúng đòn/chết, flash trắng/đỏ, facing trái/phải, tên và thanh HP không che sprite; mobScale vẫn áp dụng.
 - Kiểm hit/swing/telegraph v48–49 và overlay linh thú v49–50; HUD 5 ô v51, safe-area, xoay máy không thay đổi. Không sửa chat hay save để kiểm.
 - Thử máy yếu/phó bản đông quái, Low Graphics, đổi map và vào lại nhiều lượt; không tăng cache vô hạn, không giật đáng kể. Thien không xuất hiện thêm; hk/tu/mm giữ nguyên art.
+
+
+## v53 — Icon Màn hình chính iPhone (12/12/2026)
+
+### Phạm vi và nguồn ảnh
+- Base v52: 8f6ae9c39e4952b8e1258c213eee5132f2be6429 (squash PR #12). Nhánh boba/v53-ios-home-icon.
+- Dùng duy nhất ảnh chủ game duyệt; đã xem chữ TIÊN KIẾM (đúng dấu) và ONLINE. Chỉ resize toàn ảnh thành PNG 180×180 bằng Canvas drawImage, imageSmoothingQuality=high; không crop, vẽ lại, đổi màu, thêm chữ hay hiệu ứng. PNG RGB không alpha, giữ nguyên cả góc nền đen có sẵn trong ảnh.
+
+### Thẻ icon cũ / mới và các quyết định
+- Root index.html dòng 5: apple-touch-icon cũ href=assets/logo.png. Thay đúng một thẻ bằng <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-tien-kiem-180.png">.
+- lac-gioi-2d-client/index.html dòng 32: apple-touch-icon cũ là data:image/png;base64 nhúng. Thay đúng một thẻ bằng thẻ tương tự trên, trỏ asset trong thư mục client.
+- Giữ nguyên favicon root assets/logo.png; favicon client PNG 64×64 nhúng; không có shortcut icon riêng trong hai HTML được kiểm.
+- Client đã có manifest.webmanifest với icon-64.png và icon-180.png, tên Nhất Kiếm. Không sửa manifest, favicon hay tạo thêm 32/192/512: Apple touch icon được khai báo riêng, thay manifest sẽ mở rộng phạm vi ngoài icon iPhone yêu cầu.
+- Sao chép cùng PNG sang assets/ root để trang chủ thêm vào Màn hình chính cũng có icon mới.
+- Giữ nguyên mọi byte khác trong hai HTML, bao gồm script và hằng build label current=52 của client. Hai version.txt được đổi đúng 53+LF theo yêu cầu; không khẳng định HUD/build label trong game đã đổi sang 53.
+
+### Asset mới
+| Đường dẫn | Kích thước | Byte | SHA-256 |
+|---|---|---:|---|
+| assets/icon-tien-kiem-180.png | 180×180 PNG RGB, không alpha | 63522 | 102913e92c89b796df44a0c0ab5ec77b80ad43205999da25532c8a24685f4ee4 |
+| lac-gioi-2d-client/assets/icon-tien-kiem-180.png | 180×180 PNG RGB, không alpha | 63522 | 102913e92c89b796df44a0c0ab5ec77b80ad43205999da25532c8a24685f4ee4 |
+
+### Kiểm thử trước phát hành
+- Raw nhánh/commit đã tải HTTP 200. Hai PNG bằng nhau từng byte; IHDR 180×180, color type 2 (RGB).
+- Snapshot 83fbdefbfdb9b41952dca4fb0e6e7c0307a7714e: root 3 script inline và client 25 script inline đều biên dịch bằng Function, không thực thi bootstrap game. Mỗi HTML có đúng một thẻ apple-touch-icon mới, rel/sizes/href được parse đúng.
+- Đảo thay thế đúng một thẻ trong từng HTML khôi phục nguyên byte base v52, kể cả CRLF client. Root base SHA-256 2d587342b36533173c5f06ab69853e9095b1812986c1fcd596d18561250fe702; client base SHA-256 f6cd8b10cd36929a1f39c5f8d1cce8f7f390cb5c74b5472e7baf88e446ba1b84.
+- Root HTML mới: 64699 byte, SHA-256 8832ab036703d164eecf9f44b9831a6fd44ab8a985b0110e172615cab4d5b4a4. Client HTML mới: 3308649 byte, SHA-256 72288d8abe6ba34a488aa21a7eaa4a96e248d1e58957ba0b7c187975809f2615.
+- Hai version.txt mới: mỗi file 3 byte, chính xác 53+LF, SHA-256 877a8799041017f1719854e4e295c6dca56cd1cf1b1914d1bfed9281f7fc2686.
+- Phụ lục này chỉ nối cuối PATCHES.md; không sửa nội dung cũ. Tổng phạm vi 7 file: hai HTML, hai PNG, hai version.txt, PATCHES.md.
+- Không đổi chat/rules/save, Firebase nhat-kiem-dc819, quái/viền v52, combat v48–49, linh thú v49–50, HUD v51 hoặc logic game. Không đăng nhập game thật, ghi save, gửi chat hay deploy Firebase.
+- Các checksum trên là kiểm trước phát hành, KHÔNG phải chứng nhận live. Chưa kiểm thao tác Add to Home Screen trên iPhone thật.
+
+### Phát hành và checklist iPhone
+- Chờ THẺ APPROVAL trước squash merge; sau merge phải kiểm Pages build success và tải live HTTP 200 cache-bust, so từng byte/SHA-256 toàn bộ 7 file đã đổi với squash commit thực tế (không dùng checksum nhánh thay cho live).
+- Trên iPhone: xóa icon cũ khỏi Màn hình chính vì iOS cache icon dai; mở đúng game bằng Safari; Chia sẻ → Thêm vào Màn hình chính; kiểm kiếm tre xanh, mây và chữ TIÊN KIẾM / ONLINE; mở từ icon và xác nhận vào đúng game. Trang chủ dùng icon tương tự nhưng vẫn mở trang chủ, không đổi đường dẫn hay hành vi.
