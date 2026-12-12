@@ -197,10 +197,10 @@ body:has(#hub:not([hidden])) #gVer{bottom:calc(var(--nk-chat-strip) + 3px)!impor
 #nk51Hud{flex-basis:var(--nk55-footer);height:var(--nk55-footer);padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
 body:has(#hub:not([hidden])) #nkChatStrip{bottom:calc(78px + env(safe-area-inset-bottom,0px));height:42px;padding-bottom:0}
 @media(orientation:portrait){
-#hub .hb-wrap{grid-template-rows:auto auto minmax(190px,1fr) auto auto auto!important;align-content:start;row-gap:4px!important}
+#hub .hb-wrap{grid-template-rows:auto auto minmax(150px,1fr) auto auto auto!important;align-content:start;row-gap:4px!important}
 #hub .hb-dock{margin:4px 12px 0!important;padding:8px 0 0!important;gap:8px!important}
 #hub .hb-hero{justify-content:flex-end!important}
-#hub .hb-herow{flex:0 0 auto!important;width:min(100%,270px)!important;height:180px!important;max-height:none!important;align-self:center}
+#hub .hb-herow{flex:0 0 auto!important;--nk55-hero-h:clamp(88px,calc(100dvh - 560px - env(safe-area-inset-bottom,0px)),180px);width:min(100%,calc(var(--nk55-hero-h)*1.5))!important;height:var(--nk55-hero-h)!important;max-height:none!important;align-self:center}
 #hub .hb-herow #hbHero{display:block;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:contain}
 }
 #lobby.v-worldchat .pane[data-pane=worldchat]{position:relative}
@@ -3942,4 +3942,4 @@ function pb54Scatter(sp,key,normals){
 </script>
 
 <script src="js/ngoai-trang-langphong.js"></script></body>
-                                                                                                                                                      </html>
+</html>
