@@ -2226,3 +2226,107 @@ Nguồn chính: js/linh-thu-10-data.js, dòng3–12 (mỗi dòng một pet), và
 - Zalo và tab/phần Liên hệ biến mất; Hướng dẫn/các nội dung khác giữ nguyên; footer Team Tiên Giới.
 - GitHub Pages chạy bản v51. Hai hostname Firebase được whitelist từ repo; không tự deploy Firebase trong thay đổi này, kiểm sau khi deploy đúng artifact v51.
 - Trước squash merge phải có approval của chủ game. Sau merge kiểm Pages Actions success và live từng byte/SHA-256; không test tài khoản thật.
+
+
+## v52 — Nhập art quái phó bản, viền runtime theo map (12/12/2026)
+
+### Nguồn, ngoại lệ và phạm vi
+- Base: 1a5b3ed62cfdb3b6c675c9de0140adb746f84049 (v51).
+- Nguồn art: wiisaymem/nhat-kiem-nop tại 7f3d0770d0e6a38d925ac1d04cc2758f9f245025, file nguyên tên `03. Quái pb.zip`, 4.843.215 byte; SHA-256 `73e5bd83cba6ed917431ea442151b196968ecab05090bbae7d2027b810ec1382`.
+- Đã giải nén/đọc đủ 5 file: HUONG_DAN_TICH_HOP.md, preview_6_phoban.html, assets/quai_6_phoban_atlas.png, js/quai-6-phoban-data.js, js/quai-6-phoban-renderer.js. Không copy nguyên gói hay renderer mẫu vào game.
+- HD chỉ đích danh Thất Tinh Môn (tram) và Huyết Ảnh (dam): đây là ngoại lệ được yêu cầu cho phép thay art/viền hai map gốc, không sửa địa hình/map logic.
+- Do tên/số loại không khớp v51, chủ game đã chọn A trong checkpoint: theo quy tắc hd chia vòng 3 mẫu ở 5 map trùng khóa tram/dam/ma/coc/ks, đổi tên hiển thị nhưng giữ type, QT key, HP, damage, AI, vị trí, số lượng, loot và vai trò hiện có. Không tự bịa quái hoặc vẽ art mới.
+- Thanh Vân U Cốc/thien không tồn tại trong v51: không tạo map, không đổi tên map khác để ghép. hk/tu/mm không có art được hd chỉ định: giữ art v51, chỉ viền runtime.
+- Chỉ thay client index.html, hai version.txt, nối PHỤ LỤC này vào cuối root PATCHES.md và thêm đúng một PNG. Không sửa client/PATCHES.md, chat, rules Firestore, save schema, nhat-kiem-dc819, ngoại trang v45–47, combat v48–49, linh thú/overlay v49–50 hay HUD v51.
+
+### Bảng đối chiếu gói vs mã game hiện hành
+Lưu ý: mô tả UI Côn Khư cũ nói Hàn Lang/Lam Diễm không phản ánh KS21 trong mã; đối chiếu bằng cấu hình spawn hiện hành.
+
+| Map | Game v51 | Gói art | Cách xử lý |
+|---|---|---|---|
+| tram / Thất Tinh Môn | 6 loại QT: Thanh Trúc Linh Miêu, Độc Nhũ Yêu, Bích Lân Xà, Đan Hỏa Tước, Đồng Giác Lộc, Huyết Lang | Trúc Lâm Đào Yêu; Thất Tinh Cổ Mộc Nhân; Thần Y Độc Phong | Chia vòng 3 mẫu trên quái thường, giữ vai trò/chỉ số v51 |
+| dam / Huyết Ảnh Cấm Địa | HQZ: Huyết Ảnh Chu, Huyết Huỳnh Quần, Huyết Đằng Xà, Huyết Vụ Ma; Huyết Liễu Thụ Yêu dùng tinh anh/hộ pháp | Huyết Ảnh Hắc Yêu; Huyết Nha Nham Lang; Huyết Đàm Độc Xà | Chia vòng 3 mẫu trên quái thường, giữ vai trò/chỉ số v51 |
+| thien / Thanh Vân U Cốc | Không có MAPS.thien / Thanh Vân U Cốc trong v51 | Thanh Vân Sơn Tiêu; U Cốc Thạch Viên; Thanh Vân Phiến Linh | Giữ ngoài runtime, không tự ghép map |
+| ma / Huyền Thiên Điện | 2 loại v30: Âm Binh / Hộ Pháp Thạch Tượng (banghoho / dungthach) | Liệt Hỏa Dung Thạch; Huyền Thiên Ma Tu; Huyền Âm Tâm Ma | Chia vòng 3 mẫu trên quái thường, giữ vai trò/chỉ số v51 |
+| coc / Lạc Ma Cốc | 5 loại COC19: hhq, hdx, hvm, hac, hlty | Độc Sương Cổ Thi; Hư Không Độc Trùng; Huyết Chú Quỷ Linh | Chia vòng 3 mẫu trên quái thường, giữ vai trò/chỉ số v51 |
+| ks / Côn Khư Sơn | KS21: Thạch Ma, Ma Binh; giữ riêng Thạch Quỷ Tinh Anh và Ma Tướng | Côn Khư Tuyết Yêu; Hàn Sơn Băng Hồ; Hàn Thiết Huyền Quy | Chia vòng 3 mẫu trên quái thường, giữ vai trò/chỉ số v51 |
+| hk / Hư Không Tiết Điểm | Tiết điểm hộ vệ, Hư không thú (kể cả triệu hồi) | Không chỉ định | Chỉ đổi viền, không nhập quái |
+| tu / Thiên Uyên Biên Thành | Dị tộc hộ vệ; giữ riêng Dị tộc tinh anh (tu27 + tiger, không có cờ elite) | Không chỉ định | Chỉ đổi viền, không nhập quái |
+| mm / Vạn Mộc Linh Lâm | Linh Mộc Thụ Yêu, Linh Mộc Mãng Xà | Không chỉ định | Chỉ đổi viền, không nhập quái |
+
+### Kiểm kê sheet / phương pháp đo
+Atlas PNG nguyên gốc 1024×1300, 286 frame; không phải lưới ô cố định. Đọc PNG IHDR để đo ảnh, đọc rx/ry/w/h từ QUAI_6PB_FRAMES; kiểm từng rectangle không vượt ảnh. Không tự suy đoán chia hàng/cột. Dải dưới đây là min–max của W và H độc lập, không có nghĩa mọi tổ hợp đều tồn tại. Thứ tự số frame: idle/walk/atk/hurt/die. Runtime dùng metadata 15 quái / 238 frame trên 5 map; 3 quái thien chỉ còn pixel trong atlas dùng chung, không có entry runtime.
+
+| Map | ID — tên theo hd | Dải W × H (px) | Frame | Trạng thái |
+|---|---|---|---|---|
+| tram | daoyeu — Trúc Lâm Đào Yêu | 21–51 × 4–44 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| tram | mocnhan — Thất Tinh Cổ Mộc Nhân | 51–71 × 27–73 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| tram | ongdoc — Thần Y Độc Phong | 35–46 × 28–50 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| dam | hacyeu — Huyết Ảnh Hắc Yêu | 55–78 × 38–75 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| dam | nhamlang — Huyết Nha Nham Lang | 45–72 × 26–48 | 2/4/4/2/3 | Kích hoạt theo lựa chọn A |
+| dam | xa — Huyết Đàm Độc Xà | 42–71 × 13–58 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| thien | sontieu — Thanh Vân Sơn Tiêu | 29–48 × 27–46 | 2/4/4/2/4 | Không kích hoạt |
+| thien | thachvien — U Cốc Thạch Viên | 55–70 × 35–76 | 2/4/4/2/4 | Không kích hoạt |
+| thien | phien — Thanh Vân Phiến Linh | 52–67 × 22–71 | 2/4/4/2/4 | Không kích hoạt |
+| ma | dungthach — Liệt Hỏa Dung Thạch | 58–76 × 31–77 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| ma | matu — Huyền Thiên Ma Tu | 32–71 × 23–68 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| ma | tamma — Huyền Âm Tâm Ma | 47–85 × 44–93 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| coc | thi — Độc Sương Cổ Thi | 36–72 × 28–68 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| coc | trung — Hư Không Độc Trùng | 57–88 × 40–77 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| coc | quy — Huyết Chú Quỷ Linh | 57–65 × 37–53 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| ks | tuyetyeu — Côn Khư Tuyết Yêu | 34–70 × 51–62 | 2/4/4/2/3 | Kích hoạt theo lựa chọn A |
+| ks | tmho — Hàn Sơn Băng Hồ | 72–85 × 38–65 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+| ks | tmquy — Hàn Thiết Huyền Quy | 71–83 × 50–71 | 2/4/4/2/4 | Kích hoạt theo lựa chọn A |
+
+### Màu viền quái thường / quyết định trình duyệt
+| Map | Màu hex | Nguồn / lựa chọn |
+|---|---|---|
+| tram / Thất Tinh Môn | #34d399 | Theo hd; runtime trên sprite mới |
+| dam / Huyết Ảnh Cấm Địa | #fb7185 | Theo hd; runtime trên sprite mới |
+| ma / Huyền Thiên Điện | #c084fc | Theo hd; runtime trên sprite mới |
+| coc / Lạc Ma Cốc | #a855f7 | Theo hd; runtime trên sprite mới |
+| ks / Côn Khư Sơn | #67e8f9 | Theo hd; runtime trên sprite mới |
+| hk / Hư Không Tiết Điểm | #818cf8 | Tự chọn hợp tông nền; giữ sprite v51 |
+| tu / Thiên Uyên Biên Thành | #fbbf24 | Tự chọn hợp tông nền; giữ sprite v51 |
+| mm / Vạn Mộc Linh Lâm | #4ade80 | Tự chọn hợp tông nền; giữ sprite v51 |
+- thien: hd đề xuất #38bdf8 nhưng không kích hoạt vì không có map tương ứng.
+- Tinh anh giữ nhánh gốc (tím), boss giữ nhánh gốc (đỏ). Loại trừ boss, cult, elite, leader, ksSub, coc, qtBoss, lbBoss, divineSkin và cả KS21 elite/general và tu27+tiger (Dị tộc tinh anh) dù không có cờ elite. Không sơn đè các đối tượng này.
+- Viền là mask silhouette canvas tạo LÚC CHẠY, cache theo image/crop/màu; vẽ lệch 1px bốn hướng rồi vẽ sprite gốc. Không shadowBlur, không filter blur, không radial-gradient/particle mới, không readback pixel. Không đốt viền vào PNG, không tạo art mới.
+- Cache giới hạn 64 entry / 524.288 pixel (khoảng 2 MiB RGBA), kích thước mask tối đa 128px một chiều; reset khi đổi map/danh sách enemy. Hình gốc vẫn vẽ nếu atlas lỗi/chưa tải; tách flash trắng/đỏ runtime cho hit/telegraph. Scale ổn định theo max frame mỗi loại, cao/rộng tối đa khoảng 52 world px trước mobScale, theo hướng thu gọn của renderer hd.
+- Hook tại drawEnemy; tạm bọc drawImage trong đúng lượt vẽ quái thường, luôn khôi phục bằng finally. hk/tu/mm dùng cùng hook với art cũ. Hiệu ứng combat và overlay thú ở ngoài phạm vi enemy không bị chỉnh; không sửa hàm/module của chúng.
+
+### Asset mới (duy nhất)
+| Đường dẫn | Byte | SHA-256 |
+|---|---:|---|
+| lac-gioi-2d-client/assets/quai_6_phoban_atlas.png | 2406376 | 5f9808e7b40baf4da814ff01c947d1a9e3c7869ce3cb860afdaad0e8e43574e9 |
+PNG phải khớp nguyên byte từ zip, không resize/reencode. Không thêm 2 JS hoặc trang preview của gói; dữ liệu/renderer được tích hợp chọn lọc inline.
+
+### Kiểm thử đã làm / giới hạn
+- 25 script inline biên dịch được. Đảo đúng 4 thay đổi (build label 51→52; gate sprite; top label; module v52) khôi phục nguyên byte HTML base v51, kể cả CRLF. Branch raw đã đối chiếu exact với payload dự kiến.
+- Mock sandbox 390px từ mã nhánh: kiểm hàm drawEnemy thật + module v52, 15 quái mới trên 5 map, toàn bộ 238 frame của 5 trạng thái; 12 trường hợp đặc biệt không đổi dữ liệu. 3 map thiếu art dùng mẫu xám thử màu, không giả nhận đã kiểm đầy đủ art thật của các map đó. Ảnh mock là kiểm render, không phải gameplay thật.
+- Đo lại bằng hàm drawEnemy thật + module ở commit 6afb1be5a9517a8565d3f2d6de93e927241e4df0, 60 quái/120 frame idle đã warm, cùng art trước/sau hook (hk/tu/mm là stub legacy). Baseline là cùng hàm không bọc viền, không phải game v51 đầy đủ. Mỗi sprite thường: 4 silhouette + bản gốc.
+
+| Map | Không viền (ms/frame) | Có viền (ms/frame) | Cache idle |
+|---|---:|---:|---:|
+| tram | 0.36 | 1.78 | 6 |
+| dam | 0.33 | 1.65 | 6 |
+| ma | 0.37 | 1.77 | 6 |
+| coc | 0.35 | 1.64 | 6 |
+| ks | 0.39 | 1.76 | 6 |
+| hk | 0.18 | 0.87 | 1 |
+| tu | 0.18 | 0.83 | 1 |
+| mm | 0.19 | 1.11 | 1 |
+
+- Đây là thời gian CPU gửi lệnh vẽ trong browser thử nghiệm, KHÔNG phải tổng khung hình game, GPU completion hay FPS Safari/iPhone/máy yếu. Không khẳng định không tụt FPS trên thiết bị thật.
+- Stress 140 mask 300×300 với màu khác nhau: cache cuối 13 entry / 212.992 pixel, trong giới hạn 64 / 524.288. Đã kiểm fallback trước khi atlas tải và finally khôi phục drawImage sau lỗi render giả lập. HP/maxHP/dmg/speed không đổi.
+- HTML nhánh 3.367.386 byte, SHA-256 f6cd8b10cd36929a1f39c5f8d1cce8f7f390cb5c74b5472e7baf88e446ba1b84; PNG khớp checksum gốc ở bảng asset; hai version.txt 3 byte 52+LF, SHA-256 6f3e559bbd93fa2f9b25cbd9b5f348a4b20c902d8e6498de5c28d73df8e2f571. Đây là checksum nhánh trước phát hành, chưa phải xác nhận live.
+- Không đăng nhập game/tài khoản thật, không ghi save/localStorage/Firestore, không gửi chat. Mock chỉ fetch source/PNG công khai, không chạy bootstrap game.
+- Hai version.txt chính xác 52 + LF; client build label 52. Root index/HUD v51 không sửa.
+
+### Checklist iPhone Safari 390px / phát hành
+- Sau duyệt: squash merge đúng PR, Pages build success, tải live cache-bust và so từng byte/SHA-256 của HTML, PNG, PATCHES và hai version.txt với merge commit; chưa coi phát hành xong trước các bước này.
+- Kiểm 5 map: đủ 3 mẫu, đúng tên theo hd, không thay số lượng/vị trí/chỉ số/loot. tram/dam thay đổi là ngoại lệ hd nêu đích danh.
+- Kiểm 8 map: viền đúng bảng; tinh anh tím và boss đỏ vẫn art/hiệu ứng cũ, gồm KS21 Thạch Quỷ Tinh Anh/Ma Tướng và Dị tộc tinh anh Thiên Uyên; tu sĩ không bị thay.
+- Chạy/đứng/đánh/trúng đòn/chết, flash trắng/đỏ, facing trái/phải, tên và thanh HP không che sprite; mobScale vẫn áp dụng.
+- Kiểm hit/swing/telegraph v48–49 và overlay linh thú v49–50; HUD 5 ô v51, safe-area, xoay máy không thay đổi. Không sửa chat hay save để kiểm.
+- Thử máy yếu/phó bản đông quái, Low Graphics, đổi map và vào lại nhiều lượt; không tăng cache vô hạn, không giật đáng kể. Thien không xuất hiện thêm; hk/tu/mm giữ nguyên art.
