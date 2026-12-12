@@ -3777,7 +3777,7 @@ const pb52Image=new Image();pb52Image.src='assets/quai_6_phoban_atlas.png';
 const pb52Ids=new WeakMap();let pb52List=null,pb52Map=null,pb52Next=0;
 let pb52Masks=new WeakMap(),pb52Entries=0,pb52Pixels=0;
 function pb52Key(){return Object.keys(PB52_COLORS).find(k=>MAPS[k]===M)||null}
-function pb52Special(e){return !e||e.type==='boss'||e.type==='cult'||!!(e.elite||e.leader||e.ksSub||e.coc||e.qtBoss||e.lbBoss||e.divineSkin||e.ks21Mob==='elite'||e.ks21Mob==='general')}
+function pb52Special(e){return !e||e.type==='boss'||e.type==='cult'||!!(e.elite||e.leader||e.ksSub||e.coc||e.qtBoss||e.lbBoss||e.divineSkin||e.ks21Mob==='elite'||e.ks21Mob==='general'||e.tu27&&e.type==='tiger')}
 function pb52Ready(){return pb52Image.complete&&pb52Image.naturalWidth===1024&&pb52Image.naturalHeight===1300}
 function pb52Prepare(e,key){
  if(pb52List!==enemies||pb52Map!==key){pb52List=enemies;pb52Map=key;pb52Next=0;pb52Masks=new WeakMap();pb52Entries=pb52Pixels=0}
